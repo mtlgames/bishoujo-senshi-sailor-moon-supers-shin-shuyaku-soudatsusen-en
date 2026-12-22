@@ -32,8 +32,5 @@ all 14, and frame counts come from the sector headers. Content: looked at on a f
   text, so a clean plate comes from the original. Text and face icons scroll up over it, by eye at constant speed.
   English can be typeset once as a tall strip and laid over the clean plate, frame by frame, with the original scroll
   speed. The face icons can be cut from the original frames.
-- Every macroblock with text changes, so these frames must be re-encoded. Budget: at most the original sectors of each
-  frame (9-11 x 2016 bytes). All seven together are 2902 frames, about 66 MB of sectors.
-- **Patch size risk:** re-encoded movies are the game's footage in the patch (skill: `patchaudit.py` fails it over its
-  limit). Alternative that carries no footage: skip the movie and scroll engine-drawn text over a still picture. Decide in
-  the phase 5 engine spike.
+- Decided (D13): the movies are not re-encoded (2902 frames, about 66 MB of the game's footage in the patch). The added
+  engine redraws each frame at run time from the clean plate, the English text and the icons: `subs.md`.

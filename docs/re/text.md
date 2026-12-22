@@ -35,8 +35,8 @@ nothing, because the game pads each line with full-width spaces.
   (0x8003C26C, BIOS B0:51) gives a 16x15 1bpp glyph, expanded to 16bpp white (0xFFFF) or transparent (0) and sent to VRAM
   at x + 16 * n. Lines go to VRAM (0x300,0xF0), (0x200,0x1F0), (0x300,0x1F0). It is the only caller of `Krom2RawAdd`
   in `ENDI.B`; the EXE has none.
-- English plan (phase 5): replace the glyph fetch so each 16-pixel cell takes two 8-pixel letters: 32 letters a line, and
-  the text still fits its 36-byte slot. A proportional font in the same strip fits more.
+- English: the routine is replaced by `card_line()` (proportional font, 254 pixels a line) and the pointers lead to strings
+  in the added module, so the 36-byte slots don't limit the text (`subs.md`).
 
 ## Program flow
 
@@ -57,9 +57,7 @@ nothing, because the game pads each line with full-width spaces.
 
 ## Space
 
-- No free space was needed or proven. The report-card lines fit in place at 32 half-width letters.
-- `ENDI.B` ends at 0x800718E0 while `GAME.B`, loaded at the same address, ends at 0x800989E4, so RAM after `ENDI.B` may be
-  free when it runs. **Guess**: its BSS and load buffers are not mapped. Trap-fill it before use.
+- RAM behind `HIRO.B` and `ENDI.B` is free while they run (**verified** by a fill test): addresses in `subs.md`.
 - Disc: `MV/GOMI.Z` (33.8 MB, "trash") is padding at the end of the data track; no overlay names it.
 
 ## Prior work

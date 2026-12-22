@@ -1,0 +1,10 @@
+# group	wrap	line_max	shot	note (sizes and positions: BOXES in tools/subs.py; shots: python -X utf8 tools/torture.py)
+talk	px		work/qa/shots/box_talk.png	before a fight: 304 px x 3 lines under the name plates, y 188-227
+win	px		work/qa/shots/box_win.png	after a won fight: 172 px x 5 lines, lower left under the winner's plate
+lose	px		work/qa/shots/box_lose.png	after a lost fight: 172 px x 5 lines, upper left, beside the winner
+draw	px		work/qa/shots/box_draw.png	after a draw: 304 px x 2 lines at the top, above both portraits
+continue	px		work/qa/shots/box_continue.png	CONTINUE ?: 304 px x 2 lines above the word
+gameover	px		work/qa/shots/box_gameover.png	GAME OVER: 304 px x 2 lines at the bottom
+movie	px		work/qa/shots/box_movie.png	victory movies: 292 px x 2 lines at the bottom of the picture
+scroll	px		work/qa/shots/box_scroll.png	story intro and ruins: 206 px a line beside the icon, at most 6 lines; the whole movie has to fit too
+card	px		work/qa/shots/box_card.png	report card: 254 px, exactly 3 stored lines

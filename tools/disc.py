@@ -186,6 +186,14 @@ def spoken(d):
     return {k: notes for k, notes in lines(d).items() if len({v for _, v in notes}) == len(notes)}
 
 
+def durations(bank):
+    """{line id: seconds} of a bank's spoken lines; speech() without decoding the audio."""
+    d = read(f"SN/{bank}.M")
+    samples = vab(d)
+    return {f"{bank}_{g}_{n:02}": max(start + len(samples[v - 1][1]) // 16 * 28 / samples[v - 1][0] for start, v in notes)
+            for (g, n), notes in spoken(d).items()}
+
+
 def pcm(adpcm):
     out, a, b = [], 0, 0
     for i in range(0, len(adpcm) - 15, 16):

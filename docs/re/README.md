@@ -17,3 +17,4 @@ Addresses are for the dump in `rom.sha1` unless a note says otherwise.
 | `movies.md` | the 14 STR movies: scrolling dialogue, speech, re-encoding | verified, guesses marked |
 | `debug.md` | the debug warp: story, fight and menu globals, screen numbers, what leads to which screen | verified |
 | `voice.md` | speech without text: sound banks, portraits, lip-sync tables | verified, guesses marked |
+| `subs.md` | the added English text engine: hooks, free RAM and VRAM, movies, boxes | verified, not on hardware |

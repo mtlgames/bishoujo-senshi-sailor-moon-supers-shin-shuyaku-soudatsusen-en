@@ -10,13 +10,15 @@ Skill: translate-retro-game (Claude Code: plugin, enabled in .claude/settings.js
 - Setup:    `python -X utf8 tools/check_setup.py` (doctor + smoke on the original disc)
 - Warp:     `python -X utf8 tools/scenes.py [--original] ['talk_mo_.*' ...]` -> savestate + proof shot per scene in `work/states/` (all 217 without a name). Scenes: `tools/debug/scenes.lua`; how it works and the RAM map: `docs/re/debug.md`. Never ask the user to play to a scene
 - Code:     `python -X utf8 tools/mips.py fn ENDI 800686f8` | `refs 8005E448` (listings with resolved addresses; who touches an address)
+- Text fit: `python -X utf8 tools/subs.py check` (every row against its box, then the width gate) | `fit talk "Some text"` (one line). Box shots after a font or engine change: `python -X utf8 tools/torture.py`. Engine: `patch/subs.c`, `docs/re/subs.md`
+- One line in the game: `python -X utf8 tools/build.py --qa 091_0_04="Some text"`, then warp to its scene
 - Release:  `python -X utf8 tools/release.py --version X.Y` (written in phase 9; xdelta vs the Track 01 .bin; never publish without the user)
 - Disc:     `python -X utf8 tools/disc.py extract|tims|render|voices` (files -> `work/disc/files/`; the game's formats as functions)
 - Clean:    `python -X utf8 tools/clean.py`
 
 ## Paths
 - Original disc: `rom/Bishoujo Senshi Sailor Moon SuperS - Shin Shuyaku Soudatsusen (Japan) (Shokai Genteiban).cue` + 21 .bin tracks (gitignored; Track 01 is MODE2/2352 data, 02-21 CD audio; SHA-1s in `rom.sha1`, checked by `tools/check_rom.py`). Quote the name in shells.
-- Tools (gitignored, this repo's own copies, all from the skill's `fetch_emu.py`; version and URL in each `SOURCE.txt`): `tools/pcsx/` PCSX-Redux QA fork (`--version qa-2`, https://github.com/mtlgames/pcsx-redux/releases/tag/qa-2), BIOS `tools/bios/scph5500.bin` (`psx-bios`), `tools/mkpsxiso/` v2.30, `tools/armips/` v0.11.0, `tools/xdelta3/` v3.1.0.
+- Tools (gitignored, this repo's own copies, all from the skill's `fetch_emu.py`; version and URL in each `SOURCE.txt`): `tools/pcsx/` PCSX-Redux QA fork (`--version qa-2`, https://github.com/mtlgames/pcsx-redux/releases/tag/qa-2), BIOS `tools/bios/scph5500.bin` (`psx-bios`), `tools/mkpsxiso/` v2.30, `tools/armips/` v0.11.0, `tools/xdelta3/` v3.1.0. Not from the skill: `tools/gcc-mips/` (compiler for `patch/`; unpack https://static.grumpycoder.net/pixel/mips/g++-mipsel-none-elf-14.2.0.zip).
 - Savestates: `work/states/`. Proof shots: `work/qa/shots/`; `docs/screenshots/` holds only the 4 project-page images.
 - Text: `script/{card,movies,voice}.tsv` (`tools/script.py` reads, writes, encodes; `extract` refreshes the card's Japanese and keeps the English). Glossary: `glossary.md`. RE notes index: `docs/re/README.md`. Fonts and their licences: `docs/fonts.md`.
 
