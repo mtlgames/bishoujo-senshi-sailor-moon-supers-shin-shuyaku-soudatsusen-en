@@ -15,4 +15,5 @@ Addresses are for the dump in `rom.sha1` unless a note says otherwise.
 | `text.md` | where text is, `ENDI.B` strings and pointers, BIOS-font drawing, overlays, main loop, space, prior work | verified, guesses marked |
 | `graphics.md` | graphics-text survey (rows G1-G24), image formats | verified, guesses marked |
 | `movies.md` | the 14 STR movies: scrolling dialogue, speech, re-encoding | verified, guesses marked |
+| `debug.md` | the debug warp: story, fight and menu globals, screen numbers, what leads to which screen | verified |
 | `voice.md` | speech without text: sound banks, portraits, lip-sync tables | verified, guesses marked |

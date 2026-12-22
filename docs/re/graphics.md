@@ -24,7 +24,7 @@ select, practice, a story fight). **Verified** unless a row says otherwise. TIM 
 |---|---|---|---|---|---|
 | G1 | `DM/TI/TMO.M` 0x200 | 384x240, 16 | 美少女戦士セーラームーン (logo), 真・主役争奪戦 with kana, © 武内直子・講談社・テレビ | logo, subtitle, copyright line | title, left part |
 | G2 | `DM/TI/TMO.M` 0x2d214 | 256x240, 16 | 朝日・東映動画 (rest of the © line); SuperS is English | copyright line | title, right part |
-| G3 | G1 + G2 again in `TCH.M` `TJP.M` `TMC.M` `TMR.M` `TVI.M` | same offsets | same text, other pointer art | five more title variants | title |
+| G3 | G1 + G2 in `TCH.M` `TJP.M` `TMC.M` `TMR.M` `TVI.M` | same offsets | **another logo in each, in other colours**: 美少女戦士セーラー + ちびムーン, ジュピター, マーキュリー, マーズ, ヴィーナス; the other lines as G1, G2 | Sailor Chibi Moon, Jupiter, Mercury, Mars, Venus SuperS: the title takes the name of the last story winner (0x80059E5C) | title (scenes `title_*`) |
 | G4 | `DM/TI/TS.M` 0x0 - 0x900 | 32x32, 4, each | 主役争奪戦 | story mode ("Battle for the Lead") | title menu |
 | G5 | `DM/TI/TS.M` 0xb40 - 0x1440 | same | VSモード | Versus Mode | title menu |
 | G6 | `DM/TI/TS.M` 0x1680 - 0x1f80 | same | 練習モード | Practice Mode | title menu |
@@ -41,14 +41,14 @@ select, practice, a story fight). **Verified** unless a row says otherwise. TIM 
 | G17 | `DM/SLV.M` 0x1640 | 256x208, 4 | ten name plates: スーパーセーラームーン ... セーラーサターン | the ten Senshi | player select, talk |
 | G18 | `DM/ED.M` 0x200 | 256x208, 4 | the same ten plates | copy of G17 | talk after the fight, report card |
 | G19 | `DM/STF.M` 0x200 - 0x7a340 | 14 pages 320x240, 4 | staff roll, all Japanese | credits (D3: English) | credits |
-| G20 | `SC/P??.T`, ten files | 256x226 used, 8 | move list: name, 3-4 moves, (右向きの場合), パンチ, キック, 強パンチ, ジャンプ中 | move lists | pause (**guess**: seen as files, loaded by `LOAD.B`) |
+| G20 | `SC/P??.T`, ten files | 256x226 used, 8 | move list: name, 3-4 moves, (右向きの場合), パンチ, キック, 強パンチ, ジャンプ中 | move lists | pause in practice mode only; elsewhere pause shows PAUSE (English). Loaded by `LOAD.B` |
 | G21 | `SC/AR.H` `LN.H` `TK.H` rows ~435-748 | 256 wide, 4 | ten names セーラームーン ... セーラーサターン | winner's name | end of round |
 | G22 | `SC/LN.H` rows ~275-435 | same | 第1回戦 第2 第3 延長戦 はじめて! そこまでよ! 引き分けよ! 時間切れよ! 勝ったのは | Luna as announcer | fight |
 | G23 | `SC/TK.H` rows ~275-435 | same | はじめ そこまで 引き分け 時間切れ 勝者 | Tuxedo Mask as announcer | fight |
 | G24 | `MV/SLOP.STR` about 0:24-0:26 | movie | 美少女戦士セーラームーン SuperS | logo | opening movie |
 
-Movie dialogue is in `movies.md`, not here. G22/G23 names (LN = Luna, TK = Tuxedo Mask, AR = Artemis) are a **guess** from the
-file names and the wording; `AR.H` has English calls (ROUND 1, KO, TIME UP), which also give the English lettering.
+Movie dialogue is in `movies.md`, not here. G22/G23 names (LN = Luna, TK = Tuxedo Mask, AR = Artemis) are **verified**: the
+announcer number 0x80059F3C picks the file (`debug.md`); `AR.H` has English calls (ROUND 1, KO, TIME UP), which also give the English lettering.
 
 ## Already English, leave alone
 
@@ -68,4 +68,5 @@ Mercury ...), CONGRATULATION!! (win movies; "CONGRATULATIONS" would need footage
 ## Phase 6 needs
 
 - The logo: official English is "Sailor Moon SuperS" (D5: redraw, since an official English version exists).
-- Copies: G3 (six titles), G17/G18, G21 (three files). A redraw must hit each.
+- G3 is six different logos to draw, not copies of one.
+- Copies: G17/G18, G21 (three files). A redraw must hit each.

@@ -22,7 +22,7 @@ nothing, because the game pads each line with full-width spaces.
 ## Report-card strings (`ENDI.B`)
 
 - **T** Pointer table at file 0xAD00 (0x8006BD00): 81 words = 3 speakers x 9 comments x 3 lines. Speaker 0 is Tuxedo Mask,
-  1 Luna, 2 Artemis (**guess** from the voice of the lines; `ED.M` has one bubble picture for each).
+  1 Luna, 2 Artemis (**verified**: 0x80059F3C picks the speaker, `debug.md`; `ED.M` has one bubble picture for each).
 - **T** Text at file 0x29C-0xDFF, 36 bytes a line: 16 full-width characters padded with 0x8140, a NUL, 3 bytes of
   alignment. No control codes. All 81 pointers differ. In the file the lines run backwards; use the table's order.
 - File 0xE00 holds the full-width digits `９８７...` with their own pointer at 0xAE44, right after the table.
@@ -42,12 +42,12 @@ nothing, because the game pads each line with full-width spaces.
   0 GAME, 1 TITLE, 2 SOUND, 3 LOAD, 4 TITL, 5 HIRO, 6 VS2P, 7 VSCO, 8 TRAN, 9 OPTI, 10 ENDI.
 - **`run_overlay(id)` = 0x800112D4**: loads the file and calls its entry point. Prints its progress through BIOS printf.
 - Main loop (**verified** by disassembly): run TITL. Word 0x8005E400 = result (2 = the attract demo: LOAD, GAME, back to
-  TITL). Else halfword 0x8005CA4C = mode: 0 story, 1 versus, 2 practice (**guess**), other: options.
+  TITL). Else halfword 0x8005CA4C = mode: 0 story, 1 versus, 2 practice, other: options.
   Story: HIRO (intro movie, player select, ability points, talk) -> LOAD -> GAME (the fight) -> ENDI (talk, continue, game
   over, report card, ruins and win movies, credits), with 0x8005E400 deciding what follows: 0 back to the title, 2 fight
   again, else on to HIRO.
 - Seen in the emulator after a lost story fight: WINNER call, voiced talk, CONTINUE ?, GAME OVER, opening movie. The report
-  card did not appear, so it is probably shown after a win or at the end of the story (**guess**).
+  card comes after every won story fight instead (**verified** by warping, `debug.md`).
 - `SOUND.B` is a leftover sound test ("Demo Init Start!!"). It wants `\DB\SOUND1.TIM`, `SOUND2.TIM` and `SNDASC.TIM`,
   which are not on the disc, and no call with id 2 was seen in the main loop.
 - There is no memory-card code or save text in any file, so there are no saves to keep compatible.

@@ -7,3 +7,8 @@
 - emulator-qa.md (sheet.py): tiles take the first frame's size, so a run that starts with a 256x240 or shorter boot frame crops all later frames; pass `--crop 0,0,320,240`.
 - translation.md (Voiced FMV): faster-whisper 1.2.1 fails with some PyAV versions (`metadata_errors`); pass it a numpy array read with `wave` instead of a path.
 - platform-ps1.md: Sony VAB sample bodies may not follow the header directly; if they end at the end of the file, count back from there.
+- emulator-qa.md (Debug tool) / `scene_states.py`: `regen` never passes `--debugger`, so a PS1 warp with `L.on_exec` fails every scene with a Lua error. `tools/scenes.py` here wraps `emu_run` to add it; an `--emu-arg`/`--debugger` option in the script would be better.
+- emulator-qa.md (Debug tool): on a PS1 game whose main loop calls `run_overlay(id)`, the best warp is one exec hook on that function: rewrite `a0` (which overlay) and `ra` (where the main loop goes on) on its first call. No waiting for a safe screen, and the game's own flow follows.
+- emulator-qa.md (PCSX-Redux): only pad 1 is connected; overriding `slots[2]` does nothing. For 2P screens copy 1P's BIOS pad buffer into 2P's in an exec hook just before the game reads it.
+- emulator-qa.md (Debug tool): press buttons per screen number (state variable), not per frame, and let the warp call `L.stop()` once the scene is reached: runs end early and survive timing changes.
+- SKILL.md: with several projects on one machine the shared emulator slots (`EMU_SLOTS`) are the bottleneck, not frames: run scene pools in the background and expect minutes of queueing.

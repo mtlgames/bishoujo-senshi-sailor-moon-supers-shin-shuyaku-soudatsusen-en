@@ -17,7 +17,8 @@ all 14, and frame counts come from the sector headers. Content: looked at on a f
 | `SLOP` | 1389 | 304x192 | opening movie, theme song | Japanese logo, about 2 s | song only | English logo |
 
 - The six ruins movies come in the middle of the story, not at the end: in them the Outer Senshi arrive and challenge the
-  heroine (their fights then use sound banks 101-106). **Guess** on the exact moment, from the dialogue.
+  heroine (their fights then use sound banks 101-106). They play after the report
+  card of the 5th win (**verified** by warping, `debug.md`).
 - Speech: checked with speech recognition. `OPHI`, `CH`, `MO` gave nothing but noise; `WCH`, `WMO`, `WJP` gave a sentence each
   (e.g. WCH: 私が主役なんて、まだ早かったのよ); `SLOP` gave the lyrics of the theme song, "Moonlight Densetsu". The others were not run.
 - `ENDI.B` names the ruins and win movies, `HIRO.B` the intro, `TITL.B` the opening. The overlays carry the libpress

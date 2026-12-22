@@ -8,7 +8,8 @@ Skill: translate-retro-game (Claude Code: plugin, enabled in .claude/settings.js
 - Check:    `python -X utf8 tools/check.py` (tests + lint; the pre-commit hook runs this)
 - Smoke:    `python -X utf8 "$(python tools/skill.py)/scripts/emu.py" build/sailormoon_en.cue --out work/qa/smoke --route tools/routes/boot.txt --smoke` (until a build exists, use the original .cue in `rom/`)
 - Setup:    `python -X utf8 tools/check_setup.py` (doctor + smoke on the original disc)
-- Warp:     written in phase 2 (`tools/debug/warp.lua`, scenes in `tools/debug/scenes.tsv`; never ask the user to play to a scene)
+- Warp:     `python -X utf8 tools/scenes.py [--original] ['talk_mo_.*' ...]` -> savestate + proof shot per scene in `work/states/` (all 217 without a name). Scenes: `tools/debug/scenes.lua`; how it works and the RAM map: `docs/re/debug.md`. Never ask the user to play to a scene
+- Code:     `python -X utf8 tools/mips.py fn ENDI 800686f8` | `refs 8005E448` (listings with resolved addresses; who touches an address)
 - Release:  `python -X utf8 tools/release.py --version X.Y` (written in phase 9; xdelta vs the Track 01 .bin; never publish without the user)
 - Disc:     `python -X utf8 tools/disc.py extract|tims|render|voices` (files -> `work/disc/files/`; the game's formats as functions)
 - Clean:    `python -X utf8 tools/clean.py`
