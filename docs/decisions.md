@@ -17,3 +17,5 @@ D1-D9 come from the owner's standing answers for harness runs, except D4 (skill 
 | D7 | 2026-12-23 | Existing saves or savestates | - | None provided: build the debug tool |
 | D8 | 2026-12-23 | Review agent | claude, codex, opencode, antigravity | `claude:claude-opus-5-6:high` |
 | D9 | 2026-12-23 | Publishing | - | Never `gh release create`, never change the repo's visibility. The run ends at a built and verified release zip |
+| D10 | 2026-12-23 | Voiced talk without text (portraits around each story fight, win movies) | subtitle it, leave it | Agent default, open to the owner: English subtitles. Nearly all of the story is in these lines |
+| D11 | 2026-12-23 | Theme song in the opening movie, shouts during fights | subtitle, leave | Agent default, open to the owner: leave both. The song is not dialogue; shouts are too short to read in play |

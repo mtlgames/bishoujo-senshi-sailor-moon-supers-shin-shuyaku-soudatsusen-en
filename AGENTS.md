@@ -10,6 +10,7 @@ Skill: translate-retro-game (Claude Code: plugin, enabled in .claude/settings.js
 - Setup:    `python -X utf8 tools/check_setup.py` (doctor + smoke on the original disc)
 - Warp:     written in phase 2 (`tools/debug/warp.lua`, scenes in `tools/debug/scenes.tsv`; never ask the user to play to a scene)
 - Release:  `python -X utf8 tools/release.py --version X.Y` (written in phase 9; xdelta vs the Track 01 .bin; never publish without the user)
+- Disc:     `python -X utf8 tools/disc.py extract|tims|render|voices` (files -> `work/disc/files/`; the game's formats as functions)
 - Clean:    `python -X utf8 tools/clean.py`
 
 ## Paths
