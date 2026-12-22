@@ -1,0 +1,7 @@
+# Cold boot to the title menu: Start skips the opening movie, Start again on the title opens the menu.
+# From there circle on the first entry starts the story (dialogue about 1500 frames later).
+1000 -
+6 start
+594 -
+6 start
+394 -
