@@ -75,8 +75,8 @@ for b = 0, 9 do     -- every fighter's winning lines as 2P, every heroine's losi
 end
 S.versus_end = { ov = ENDI, mode = 1, p1 = 6, p2 = 7, winner = 1, stop = { 0x14, 60 } }
 S.continue = { ov = ENDI, p1 = 0, p2 = 1, beaten = 0, winner = 2, stop = { 10, 200 } }
-S.continue_yes = { ov = ENDI, p1 = 0, p2 = 1, beaten = 0, winner = 2, press = { [10] = "circle" }, stop = { 12, 60 } }
+S.continue_yes = { ov = ENDI, p1 = 0, p2 = 1, beaten = 0, winner = 2, press = { [10] = "start" }, stop = { 12, 10 } }
 S.game_over = { ov = ENDI, p1 = 0, p2 = 1, beaten = 0, winner = 2, stop = { 11, 120 } }
-S.credits = { ov = ENDI, p1 = 0, p2 = 8, beaten = 8, winner = 1, press = { [0x14] = "circle" }, every = 150, stop = { 0x216, 4200 } }
+S.credits = { ov = ENDI, p1 = 0, p2 = 8, beaten = 8, winner = 1, press = { [0x14] = "circle" }, every = 150, stop = { 0x216, 3700 } }
 
 return S
