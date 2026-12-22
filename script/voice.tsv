@@ -1,0 +1,350 @@
+id	speaker	box	max	jp	en
+02_0_02	Sailor Moon	menu		いっちょもんでやっか！	
+02_0_03	Sailor Mercury	menu		私、自信ないけど頑張ります！	
+02_0_04	Sailor Mars	menu		私に任せておいて。	
+02_0_05	Sailor Jupiter	menu		よーし、やるぞ！	
+02_0_06	Sailor Venus	menu		ヴィーナス、行ってきまーす！	
+02_0_07	Sailor Chibi Moon	menu		がんばろっと！	
+02_0_08	Sailor Pluto	menu		さあ、時が来ました。	
+02_0_09	Sailor Neptune	menu		お気に召しますかしら	
+02_0_10	Sailor Uranus	menu		僕についてこれるかい？	
+02_0_11	Sailor Saturn	menu		よろしく。	
+02_1_02	Sailor Moon	menu		まっかせてちょうだい！	
+02_1_03	Sailor Mercury	menu		選んでくれてありがとう！	
+02_1_04	Sailor Mars	menu		よーし！マーズ、頑張っちゃうから！	
+02_1_05	Sailor Jupiter	menu		やるっきゃないね。	
+02_1_06	Sailor Venus	menu		がんばります！	
+02_1_07	Sailor Chibi Moon	menu		負けないわよ！	
+02_1_08	Sailor Pluto	menu		私がお相手しますわ。	
+02_1_09	Sailor Neptune	menu		海が荒れているわ。	
+02_1_10	Sailor Uranus	menu		風が騒いでいる。	
+02_1_11	Sailor Saturn	menu		頑張ろうね。	
+03_0_02	Sailor Moon	menu		好きな能力をあげてね。	
+03_0_03	Sailor Mercury	menu		バランスを考えて設定してね。	
+03_0_04	Sailor Mars	menu		ババーンと上げて、マーズを勝たせて。	
+03_0_05	Sailor Jupiter	menu		安心して好きなところをあげてよ。	
+03_0_06	Sailor Venus	menu		好きな能力をあげて、ヴィーナスちゃんを強くしてね。	
+03_0_07	Sailor Chibi Moon	menu		あなたの好きなとこあげてね。	
+03_0_08	Sailor Pluto	menu		あなたの好みに合わせてあげてみてください。	
+03_0_09	Sailor Neptune	menu		お好きなところあげてよくってよ。	
+03_0_10	Sailor Uranus	menu		僕の能力をあげてくれるのかい？感謝するよ。	
+03_0_11	Sailor Saturn	menu		あなたの良いと思う能力を上げてください。	
+03_1_02	Unknown	menu		バーサス	
+03_1_03	Unknown	menu		タイ！	
+03_1_04	Unknown	menu		VS！	
+03_1_05	Sailor Moon	menu		セーラームーン。	
+03_1_06	Sailor Mercury	menu		セーラーマーキュリー。	
+03_1_07	Sailor Mars	menu		セーラーマーズ！	
+03_1_08	Sailor Jupiter	menu		セーラージュピター。	
+03_1_09	Sailor Venus	menu		セーラーヴィーナス！	
+03_1_10	Sailor Chibi Moon	menu		セーラーちびムーン。	
+03_1_11	Sailor Pluto	menu		セーラープルート。	
+03_1_12	Sailor Neptune	menu		セーラーネプチューン。	
+03_1_13	Sailor Uranus	menu		セーラーウラヌス。	
+03_1_14	Sailor Saturn	menu		セーラーサターン。	
+04_0_02	Unknown	menu		操作しやすい設定にしてください。	
+04_0_03	Sailor Moon	menu		美少女戦士セーラームーンスーパーズ。	
+04_0_04	Sailor Mercury	menu		美少女戦士セーラーマーキュリースーパーズ。	
+04_0_05	Sailor Mars	menu		美少女戦士セーラーマーズスーパーズ。	
+04_0_06	Sailor Jupiter	menu		美少女戦士セーラージュピタースーパーズ。	
+04_0_07	Sailor Venus	menu		美少女戦士セーラーヴィーナススーパーズ。	
+04_0_08	Sailor Chibi Moon	menu		美少女戦士セーラーちびムーンスーパーズ。	
+04_0_09	Sailor Moon	menu		好きなモードを選んじゃおう！	
+04_0_10	Sailor Mercury	menu		お好きなモードを選んでね。	
+04_0_11	Sailor Mars	menu		モードを選んで、お願い！	
+04_0_12	Sailor Jupiter	menu		遊びたいモードを選んでよ。	
+04_0_13	Sailor Venus	menu		どのモードにするのかしら？	
+04_0_14	Sailor Chibi Moon	menu		どのモードで遊ぶ？	
+05_0_02	Sailor Moon	count		じゅう	
+05_0_03	Sailor Moon	count		きゅう	
+05_0_04	Sailor Moon	count		はち	
+05_0_05	Sailor Moon	count		なな	
+05_0_06	Sailor Moon	count		ろく	
+05_0_07	Sailor Moon	count		ご	
+05_0_08	Sailor Moon	count		よん	
+05_0_09	Sailor Moon	count		さん	
+05_0_10	Sailor Moon	count		に	
+05_0_11	Sailor Moon	count		いち	
+05_0_12	Sailor Moon	count		ゼロ	
+05_0_13	Sailor Moon	continue		また遊ぼうね！	
+05_1_02	Sailor Mercury	count		じゅう	
+05_1_03	Sailor Mercury	count		きゅう	
+05_1_04	Sailor Mercury	count		はち	
+05_1_05	Sailor Mercury	count		なな	
+05_1_06	Sailor Mercury	count		ろく	
+05_1_07	Sailor Mercury	count		ご	
+05_1_08	Sailor Mercury	count		よん	
+05_1_09	Sailor Mercury	count		さん	
+05_1_10	Sailor Mercury	count		に	
+05_1_11	Sailor Mercury	count		いち	
+05_1_12	Sailor Mercury	count		ゼロ	
+05_1_13	Sailor Mercury	continue		また遊んでね！	
+05_2_02	Sailor Mars	count		じゅう	
+05_2_03	Sailor Mars	count		きゅう	
+05_2_04	Sailor Mars	count		はち	
+05_2_05	Sailor Mars	count		なな	
+05_2_06	Sailor Mars	count		ろく	
+05_2_07	Sailor Mars	count		ご	
+05_2_08	Sailor Mars	count		よん	
+05_2_09	Sailor Mars	count		さん	
+05_2_10	Sailor Mars	count		に	
+05_2_11	Sailor Mars	count		いち	
+05_2_12	Sailor Mars	count		ゼロ	
+05_2_13	Sailor Mars	continue		また遊んでね。	
+05_3_02	Sailor Jupiter	count		じゅう	
+05_3_03	Sailor Jupiter	count		きゅう	
+05_3_04	Sailor Jupiter	count		はち	
+05_3_05	Sailor Jupiter	count		なな	
+05_3_06	Sailor Jupiter	count		ろく	
+05_3_07	Sailor Jupiter	count		ご	
+05_3_08	Sailor Jupiter	count		よん	
+05_3_09	Sailor Jupiter	count		さん	
+05_3_10	Sailor Jupiter	count		に	
+05_3_11	Sailor Jupiter	count		いち	
+05_3_12	Sailor Jupiter	count		ゼロ	
+05_3_13	Sailor Jupiter	continue		また遊んでね。	
+05_4_02	Sailor Venus	count		じゅう	
+05_4_03	Sailor Venus	count		きゅう	
+05_4_04	Sailor Venus	count		はち	
+05_4_05	Sailor Venus	count		なな	
+05_4_06	Sailor Venus	count		ろく	
+05_4_07	Sailor Venus	count		ご	
+05_4_08	Sailor Venus	count		よん	
+05_4_09	Sailor Venus	count		さん	
+05_4_10	Sailor Venus	count		に	
+05_4_11	Sailor Venus	count		いち	
+05_4_12	Sailor Venus	count		ゼロ	
+05_4_13	Sailor Venus	continue		また遊んでね！	
+05_5_02	Sailor Chibi Moon	count		じゅう	
+05_5_03	Sailor Chibi Moon	count		きゅう	
+05_5_04	Sailor Chibi Moon	count		はち	
+05_5_05	Sailor Chibi Moon	count		なな	
+05_5_06	Sailor Chibi Moon	count		ろく	
+05_5_07	Sailor Chibi Moon	count		ご	
+05_5_08	Sailor Chibi Moon	count		よん	
+05_5_09	Sailor Chibi Moon	count		さん	
+05_5_10	Sailor Chibi Moon	count		に	
+05_5_11	Sailor Chibi Moon	count		いち	
+05_5_12	Sailor Chibi Moon	count		ゼロ	
+05_5_13	Sailor Chibi Moon	continue		また遊んでね！	
+05_6_02	Tuxedo Mask	continue		こんなことではセーラー戦士は務まらないぞ。	
+05_6_03	Tuxedo Mask	continue		それでこそセーラー戦士、期待しているぞ。	
+05_6_04	Tuxedo Mask	continue		さらばだ。	
+06_0_00	Sailor Moon	unused		ムーンクライシス、メイクアップ！	
+06_0_01	Sailor Mercury	unused		マーキュリークリスタルパワー、メイクアップ！	
+06_0_02	Sailor Mars	unused		マーズクリスタルパワー、メイクアップ！	
+06_0_03	Sailor Jupiter	unused		ジュピタークリスタルパワー、メイクアップ！	
+06_0_04	Sailor Venus	unused		ヴィーナスクリスタルパワー！メイクアップ！	
+06_0_05	Sailor Chibi Moon	unused		ムーンクライシス、メイクアップ！	
+06_0_06	Sailor Pluto	unused		プルートプラネットパワー、メイクアップ！	
+06_0_07	Sailor Neptune	unused		ネプチューン、プラネットパワー、メイクアップ！	
+06_0_08	Sailor Uranus	unused		ウラヌスプラネットパワー！メイクアップ！	
+06_0_09	Sailor Saturn	unused		サターンプラネットパワー、メイクアップ！	
+07_0_02	Sailor Moon	result		やったやったー！	
+07_0_03	Sailor Mercury	result		いい試合ができたわね。	
+07_0_04	Sailor Mars	result		ちょっと弱いんじゃない？	
+07_0_05	Sailor Jupiter	result		どんなもんだい！	
+07_0_06	Sailor Venus	result		やった！やったー！	
+07_0_07	Sailor Chibi Moon	result		わーい！やったー！	
+07_0_08	Sailor Pluto	result		これも定めなのです。	
+07_0_09	Sailor Neptune	result		口ほどにもないですわ。	
+07_0_10	Sailor Uranus	result		手応えのない奴だ。	
+07_0_11	Sailor Saturn	result		そんな、私、勝っちゃっていいの？	
+07_1_02	Sailor Moon	result		イエーイ！勝っちゃったー！ララララララー！	
+07_1_03	Sailor Mercury	result		ごめんなさーい。	
+07_1_04	Sailor Mars	result		もう、だらしないわね。	
+07_1_05	Sailor Jupiter	result		楽勝楽勝！	
+07_1_06	Sailor Venus	result		勝利のVサイン、V！	
+07_1_07	Sailor Chibi Moon	result		うれしい！	
+07_1_08	Sailor Pluto	result		時が私に味方したようですね。	
+07_1_09	Sailor Neptune	result		海が穏やかになったわ。	
+07_1_10	Sailor Uranus	result		決まったな。	
+07_1_11	Sailor Saturn	result		ごめん、私そんなつもりじゃ。	
+08_0_02	Sailor Moon	result		うえーん、痛いよー。	
+08_0_03	Sailor Mercury	result		せっかくお勉強の時間を割いたのに。	
+08_0_04	Sailor Mars	result		悔しい！	
+08_0_05	Sailor Jupiter	result		今度は腕相撲で勝負するよ。	
+08_0_06	Sailor Venus	result		ああ、なんでこうなっちゃうの？	
+08_0_07	Sailor Chibi Moon	result		未来のママに言いつけてやるから！	
+08_0_08	Sailor Pluto	result		こうなることも星の定め。	
+08_0_09	Sailor Neptune	result		あなたに負けるなんて悔しいわ。	
+08_0_10	Sailor Uranus	result		今回は君の勝ちとしておこう。	
+08_0_11	Sailor Saturn	result		ああ、負けちゃった。	
+08_1_02	Sailor Moon	result		はぁー、おいおい。	
+08_1_03	Sailor Mercury	result		今度は正々堂々とチェスで勝負しましょう。	
+08_1_04	Sailor Mars	result		もう、最低。	
+08_1_05	Sailor Jupiter	result		腹立つなぁ。	
+08_1_06	Sailor Venus	result		信じらんない。	
+08_1_07	Sailor Chibi Moon	result		うーん、もうちょっとだったのに。	
+08_1_08	Sailor Pluto	result		もう少し時間が。	
+08_1_09	Sailor Neptune	result		今度は必ず私が勝ちますわ。	
+08_1_10	Sailor Uranus	result		なかなかやるじゃないか。	
+08_1_11	Sailor Saturn	result		あなたって本当にお強い人なのね。	
+091_0_04	Sailor Moon > Sailor Mercury	talk		マーキュリーだけは信じてたのに。	
+091_0_05	Sailor Mercury > Sailor Moon	talk		たまには主役を休んで勉強した方がいいと思うの。	
+091_0_06	Sailor Moon > Sailor Mars	talk		マーズのブワーカー！ベーだ！	
+091_0_07	Sailor Mars > Sailor Moon	talk		なによー、セーラームーン。ベベベのベー！	
+091_0_08	Sailor Moon > Sailor Jupiter	talk		本気で戦っちゃやだよ。力強いんだから。	
+091_0_09	Sailor Jupiter > Sailor Moon	talk		手を抜くなんて、あたしの性に合わないね。	
+091_0_10	Sailor Moon > Sailor Venus	talk		ヴィーナスも誰が主役かわかってないみたいね。	
+091_0_11	Sailor Venus > Sailor Moon	talk		え？主役？どこにいるの？あ、あたしのことね。	
+091_0_12	Sailor Moon > Sailor Chibi Moon	talk		あんたにだけは、ぜーったい負けないからね。	
+091_0_13	Sailor Chibi Moon > Sailor Moon	talk		ベーだ！ドジな主役だと、みんなが迷惑するもん！	
+092_0_02	Sailor Mercury > Sailor Moon	talk		誰が主役にぴったりか、過去のデータをよく研究するべきね。	
+092_0_03	Sailor Moon > Sailor Mercury	talk		ううう、マーキュリーまで。	
+092_0_06	Sailor Mercury > Sailor Mars	talk		火は水に勝てないのよ。ごめんなさい、マーズ。	
+092_0_07	Sailor Mars > Sailor Mercury	talk		私の炎は水すら焼き尽くすわ。	
+092_0_08	Sailor Mercury > Sailor Jupiter	talk		67%の確率なんだけど、私勝てると思うの！	
+092_0_09	Sailor Jupiter > Sailor Mercury	talk		計算通りにはいかないよ！	
+092_0_10	Sailor Mercury > Sailor Venus	talk		ヴィーナスも主役よりことわざの勉強した方がいいんじゃないかしら。	
+092_0_11	Sailor Venus > Sailor Mercury	talk		やだな。主役が人を作るのよ。大丈夫。	
+092_0_12	Sailor Mercury > Sailor Chibi Moon	talk		まあ、いけないわ。まだ力不足じゃないかしら。	
+092_0_13	Sailor Chibi Moon > Sailor Mercury	talk		こう見えても、私だって戦士なんだから！	
+093_0_02	Sailor Mars > Sailor Moon	talk		あんたにだけは絶対負けないからね。	
+093_0_03	Sailor Moon > Sailor Mars	talk		なんであたしだけ、そうやってムキになるわけ？	
+093_0_04	Sailor Mars > Sailor Mercury	talk		火傷しないように気をつけてね。	
+093_0_05	Sailor Mercury > Sailor Mars	talk		大丈夫よ。火を見たらすぐ消しちゃうから。	
+093_0_08	Sailor Mars > Sailor Jupiter	talk		ジュピター、私主役になる予知夢を見たの。	
+093_0_09	Sailor Jupiter > Sailor Mars	talk		さすが霊感少女。でも外れることもあるんだよ。	
+093_0_10	Sailor Mars > Sailor Venus	talk		ムーンの次にドジなヴィーナスに負けるわけないわ。	
+093_0_11	Sailor Venus > Sailor Mars	talk		なーんですって？戦い方を見てから言ってよね！	
+093_0_12	Sailor Mars > Sailor Chibi Moon	talk		ちびムーンのようなちっちゃい子には負けられないわ。	
+093_0_13	Sailor Chibi Moon > Sailor Mars	talk		こう見えても未来のクイーンなんですから。	
+094_0_02	Sailor Jupiter > Sailor Moon	talk		セーラームーン、たまには主役変わってよ。	
+094_0_03	Sailor Moon > Sailor Jupiter	talk		やだやだ！絶対誰にもやらせないんだから！	
+094_0_04	Sailor Jupiter > Sailor Mercury	talk		私の力は並じゃないよ！	
+094_0_05	Sailor Mercury > Sailor Jupiter	talk		ジュピターの能力はすでに分析済みよ。	
+094_0_06	Sailor Jupiter > Sailor Mars	talk		優しくて力持ちなジュピターに主役は任せな。	
+094_0_07	Sailor Mars > Sailor Jupiter	talk		なーに言ってんの？主役は、炎の美少女戦士セーラーマーズしかいない。	
+094_0_10	Sailor Jupiter > Sailor Venus	talk		主役は、一番胸の大きなあたしがもらうよ！	
+094_0_11	Sailor Venus > Sailor Jupiter	talk		あたしだって、伊達にゲーセン通いしてないってところを見せてあげるわ。	
+094_0_12	Sailor Jupiter > Sailor Chibi Moon	talk		力いっぱい戦わせてもらうよ、ちびムーン。	
+094_0_13	Sailor Chibi Moon > Sailor Jupiter	talk		うふふ、いじめちゃいやー！	
+095_0_02	Sailor Venus > Sailor Moon	talk		ドジなムーンは、主役ってタイプじゃないわよね。	
+095_0_03	Sailor Moon > Sailor Venus	talk		ゲゲッ！ヴィーナスにだけは言われたくないわ。	
+095_0_04	Sailor Venus > Sailor Mercury	talk		セーラーヴィーナス、この戦い、燃えさせていただきます。	
+095_0_05	Sailor Mercury > Sailor Venus	talk		そうね、人間自分の好きなことには全力でぶつかっていかないとね。	
+095_0_06	Sailor Venus > Sailor Mars	talk		主役は、気品と優雅さを漂わすこのセーラーヴィーナスよ！	
+095_0_07	Sailor Mars > Sailor Venus	talk		なーに気取ってんのよ。私の脇役がお似合いだわ。	
+095_0_08	Sailor Venus > Sailor Jupiter	talk		アイドル美少女戦士目指してまっしぐらよ。	
+095_0_09	Sailor Jupiter > Sailor Venus	talk		あんまりお気楽に考えない方がいいと思うな。	
+095_0_12	Sailor Venus > Sailor Chibi Moon	talk		主役もそろそろ変わった方がいいわよね。そう思わない？ちびムーンちゃん。	
+095_0_13	Sailor Chibi Moon > Sailor Venus	talk		そうね、あたしがセーラームーンの代わりに主役になるわ。	
+096_0_02	Sailor Chibi Moon > Sailor Moon	talk		ドジムーンには絶対負けない！	
+096_0_03	Sailor Moon > Sailor Chibi Moon	talk		あたしだって、保護者として負けるわけにはいかないわよーだ！	
+096_0_04	Sailor Chibi Moon > Sailor Mercury	talk		私が主役になったら、悪い人たちをみんなお仕置きよ！	
+096_0_05	Sailor Mercury > Sailor Chibi Moon	talk		それにはまず、私を倒せるくらい強くないとね。	
+096_0_06	Sailor Chibi Moon > Sailor Mars	talk		絶対に一番になってやるから！	
+096_0_07	Sailor Mars > Sailor Chibi Moon	talk		私の炎は熱いわよ。	
+096_0_08	Sailor Chibi Moon > Sailor Jupiter	talk		あたしにビビってるわね。そんなんじゃこの先やってけないよ。	
+096_0_09	Sailor Jupiter > Sailor Chibi Moon	talk		ちびムーンこそビビってるようだね。手が震えてるよ。	
+096_0_10	Sailor Chibi Moon > Sailor Venus	talk		逃げるなら今のうちよ、ヴィーナス。	
+096_0_11	Sailor Venus > Sailor Chibi Moon	talk		ちびムーンこそ途中で逃げないようにね。	
+101_0_02	Sailor Moon > Sailor Pluto	talk		ここまで来たら負けられないわ。	
+101_0_03	Sailor Pluto > Sailor Moon	talk		この戦いは、あなたが将来クイーンになった時、きっと役に立つでしょう。	
+101_0_04	Sailor Moon > Sailor Neptune	talk		たとえこの身が砕けようと、主役の座は守ってみせるわ！	
+101_0_05	Sailor Neptune > Sailor Moon	talk		これも一つの試練ですわ。頑張って。	
+101_0_06	Sailor Moon > Sailor Uranus	talk		セーラームーンから主役を奪おうなんて、月に代わって徹底的にお仕置きよ！	
+101_0_07	Sailor Uranus > Sailor Moon	talk		僕に勝てるかな、セーラームーン。手加減はしないぜ。	
+101_0_08	Sailor Moon > Sailor Saturn	talk		健全な主役の座を脅かす悪い子は、月に代わってお仕置きよ！	
+101_0_09	Sailor Saturn > Sailor Moon	talk		プリンセス、あなたの真の力、試させてもらいます。	
+102_0_02	Sailor Mercury > Sailor Pluto	talk		あなたと戦えるなんて光栄です。	
+102_0_03	Sailor Pluto > Sailor Mercury	talk		私も時空の狭間から戦いに来た甲斐がありましたわ。	
+102_0_04	Sailor Mercury > Sailor Neptune	talk		同じ水を操る者同士、難しいわ。	
+102_0_05	Sailor Neptune > Sailor Mercury	talk		あなたの実力、見させていただくわ。	
+102_0_06	Sailor Mercury > Sailor Uranus	talk		正直言って、あなたに勝てるとは思いません。	
+102_0_07	Sailor Uranus > Sailor Mercury	talk		ここまで来たんだ。がっかりさせないでくれよな。	
+102_0_08	Sailor Mercury > Sailor Saturn	talk		塾や宿題が忙しいから、さっさと片付けましょう。	
+102_0_09	Sailor Saturn > Sailor Mercury	talk		安心して。無の力ですぐに終わらせるわ。	
+103_0_02	Sailor Mars > Sailor Pluto	talk		プルート、あなたにとびっきりの炎、見せてあげるわ。	
+103_0_03	Sailor Pluto > Sailor Mars	talk		ならば私は、時を越えた力をお見せしましょう。	
+103_0_04	Sailor Mars > Sailor Neptune	talk		私の情熱の炎は誰にも消せないわ。	
+103_0_05	Sailor Neptune > Sailor Mars	talk		外部太陽系の三戦士の一人の私に、勝てるかしら。	
+103_0_06	Sailor Mars > Sailor Uranus	talk		あなたに勝てば、来週から美少女戦士セーラーマーズよ。	
+103_0_07	Sailor Uranus > Sailor Mars	talk		まだその気にならない方がいいぜ。	
+103_0_08	Sailor Mars > Sailor Saturn	talk		体弱いんだから。素直に主役の座。諦めた方が身のためよ。	
+103_0_09	Sailor Saturn > Sailor Mars	talk		サイレンスグレーブが振り下ろされる時が、あなたの命運も尽きる時。	
+104_0_02	Sailor Jupiter > Sailor Pluto	talk		プルート、あなたには悪いけど、勝たせてもらうよ。	
+104_0_03	Sailor Pluto > Sailor Jupiter	talk		ガーネットロッドが私を守ってくれるわ。	
+104_0_04	Sailor Jupiter > Sailor Neptune	talk		ここまで来たら必ず優勝させてもらうよ。	
+104_0_05	Sailor Neptune > Sailor Jupiter	talk		主役の座は簡単には渡しませんわ。	
+104_0_06	Sailor Jupiter > Sailor Uranus	talk		私の失恋した先輩にそっくりだ。でも、負けないよ！	
+104_0_07	Sailor Uranus > Sailor Jupiter	talk		力だけじゃ主役の座は奪えないぜ。	
+104_0_08	Sailor Jupiter > Sailor Saturn	talk		そんな華奢な体で私に勝てるのかい？	
+104_0_09	Sailor Saturn > Sailor Jupiter	talk		私にはあなたの予想できるほどの力が備わっているのです。	
+105_0_02	Sailor Venus > Sailor Pluto	talk		愛と美貌のセーラーヴィーナス、勝たせていただきます。	
+105_0_03	Sailor Pluto > Sailor Venus	talk		あなたに私の膝をつかすことができるでしょうか。	
+105_0_04	Sailor Venus > Sailor Neptune	talk		愛の光であなたを優しく倒してあげましょう。	
+105_0_05	Sailor Neptune > Sailor Venus	talk		私は今までの相手ほど甘くなくてよ。覚悟なさい。	
+105_0_06	Sailor Venus > Sailor Uranus	talk		あなたに勝てば私の時代ね。負けないから。	
+105_0_07	Sailor Uranus > Sailor Venus	talk		ふっ、僕にとっては、こんなのただの遊びさ。	
+105_0_08	Sailor Venus > Sailor Saturn	talk		破滅と誕生の戦士と、愛と美貌の戦士の勝負よ！	
+105_0_09	Sailor Saturn > Sailor Venus	talk		お相手するわ。	
+106_0_02	Sailor Chibi Moon > Sailor Pluto	talk		プー、手加減なしで戦ってね。	
+106_0_03	Sailor Pluto > Sailor Chibi Moon	talk		相変わらずですね、スモールレディーは。	
+106_0_04	Sailor Chibi Moon > Sailor Neptune	talk		小さいからってなめないでね。強いんだから。	
+106_0_05	Sailor Neptune > Sailor Chibi Moon	talk		かわいいわね。あなた、主役になるにはまだまだ早いんじゃなくて？	
+106_0_06	Sailor Chibi Moon > Sailor Uranus	talk		大きければいいってもんじゃないもの！負けないんだから！	
+106_0_07	Sailor Uranus > Sailor Chibi Moon	talk		おちびちゃんには無理だ。	
+106_0_08	Sailor Chibi Moon > Sailor Saturn	talk		サターン、ごめん。主役のためよ。私に勝ちを譲って。	
+106_0_09	Sailor Saturn > Sailor Chibi Moon	talk		私たち友達でしょ？友達に対して恥じない戦いをしましょう。	
+111_0_03	Sailor Moon > Sailor Mercury	talk		あたしって強いでしょ！	
+111_0_04	Sailor Moon > Sailor Mars	talk		ひどーい！ほんとにどつくことないでしょ！	
+111_0_05	Sailor Moon > Sailor Jupiter	talk		この調子で次も勝つっきゃないわね。	
+111_0_06	Sailor Moon > Sailor Venus	talk		シャレにならない友情の危機を感じてしまったわ。	
+111_0_07	Sailor Moon > Sailor Chibi Moon	talk		主役張るのは10年早いわよ。	
+111_0_08	Sailor Moon > Sailor Pluto	talk		気を抜いてたら負けてたかもしれないわね。	
+111_0_09	Sailor Moon > Sailor Neptune	talk		まだまだ最後じゃない。こんなところで安心してられないわ。	
+111_0_10	Sailor Moon > Sailor Uranus	talk		主役は守ったわ。やっぱり私以外務まらないわよね。	
+111_0_11	Sailor Moon > Sailor Saturn	talk		また勝っちゃった！余裕余裕！	
+112_0_02	Sailor Mercury > Sailor Moon	talk		もっとお勉強なさい、セーラームーン。	
+112_0_04	Sailor Mercury > Sailor Mars	talk		熱い戦いだったわ。次の戦いも頑張らなくっちゃ。	
+112_0_05	Sailor Mercury > Sailor Jupiter	talk		厳しい勝負だったわ。油断大敵ね。	
+112_0_06	Sailor Mercury > Sailor Venus	talk		戦いよりお勉強が先でしょ、ヴィーナス。	
+112_0_07	Sailor Mercury > Sailor Chibi Moon	talk		ごめんなさい、つい本気出しちゃった。	
+112_0_08	Sailor Mercury > Sailor Pluto	talk		さすがプルートね。この戦いでいろいろお勉強になったわ。	
+112_0_09	Sailor Mercury > Sailor Neptune	talk		いい戦いだったわ。またいつか勝負してみたいわ。	
+112_0_10	Sailor Mercury > Sailor Uranus	talk		今回の戦いはいいお勉強になったわ。おさらいしなくっちゃ。	
+112_0_11	Sailor Mercury > Sailor Saturn	talk		あなたに勝てるなんて思わなかった。	
+113_0_02	Sailor Mars > Sailor Moon	talk		やっぱり私が主役ね。	
+113_0_03	Sailor Mars > Sailor Mercury	talk		ふぅ、いい汗かかせてもらったわ。	
+113_0_05	Sailor Mars > Sailor Jupiter	talk		まずまずの出来かな？主役に一歩近づいたわね。	
+113_0_06	Sailor Mars > Sailor Venus	talk		おお、何よその顔。私が主役やっちゃ不満そうね。	
+113_0_07	Sailor Mars > Sailor Chibi Moon	talk		ごめんね、ちびムーン。やけどしちゃった？	
+113_0_08	Sailor Mars > Sailor Pluto	talk		未来の戦士は他の戦士とは一味違うわね。	
+113_0_09	Sailor Mars > Sailor Neptune	talk		主役への手応えを掴んだわ。	
+113_0_10	Sailor Mars > Sailor Uranus	talk		みんな私がここまで強いって思わなかったでしょ？	
+113_0_11	Sailor Mars > Sailor Saturn	talk		やっぱ主役はマーズっきゃないわよね。フォボスもディモスもそう思うでしょ？	
+114_0_02	Sailor Jupiter > Sailor Moon	talk		あとのことは私に任せな。	
+114_0_03	Sailor Jupiter > Sailor Mercury	talk		もう少し戦い方を勉強したらどうだい？	
+114_0_04	Sailor Jupiter > Sailor Mars	talk		私に勝つなんて10年早いよ。	
+114_0_06	Sailor Jupiter > Sailor Venus	talk		おっと、少し力入れすぎたかな？	
+114_0_07	Sailor Jupiter > Sailor Chibi Moon	talk		もっと強くなったらまたかかってきなよ、ちびムーン。	
+114_0_08	Sailor Jupiter > Sailor Pluto	talk		私もなかなかやるだろう。力じゃ負けないよ。	
+114_0_09	Sailor Jupiter > Sailor Neptune	talk		早く終わらせて、クッキーでも焼きたいな。	
+114_0_10	Sailor Jupiter > Sailor Uranus	talk		ついに私が主役になる時が来たか！	
+114_0_11	Sailor Jupiter > Sailor Saturn	talk		やっぱ、私以外に主役を張れるセーラー戦士はいないよな。	
+115_0_02	Sailor Venus > Sailor Moon	talk		主役は私がもらっておいてあげるから、安心してね。	
+115_0_03	Sailor Venus > Sailor Mercury	talk		イエーイ！セーラーヴィーナス、アイドル美少女戦士よ！スポーツ万能、スタイル抜群！	
+115_0_04	Sailor Venus > Sailor Mars	talk		セーラーVちゃんの時代を復活させてみせるわ！	
+115_0_05	Sailor Venus > Sailor Jupiter	talk		大丈夫。あとはこのヴィーナスちゃんに任せてちょうだい。	
+115_0_07	Sailor Venus > Sailor Chibi Moon	talk		もう少し大きくなってから相手してあげるわ。	
+115_0_08	Sailor Venus > Sailor Pluto	talk		元祖セーラー戦士セーラーVに任せてちょうだい！	
+115_0_09	Sailor Venus > Sailor Neptune	talk		私の運動神経の良さに驚いたでしょう。	
+115_0_10	Sailor Venus > Sailor Uranus	talk		やったわ！とうとう私の時代がやってきたのね！	
+115_0_11	Sailor Venus > Sailor Saturn	talk		あたしに勝てると思ってるの？	
+116_0_02	Sailor Chibi Moon > Sailor Moon	talk		私に負けるようじゃ主役は任せておけないわ。	
+116_0_03	Sailor Chibi Moon > Sailor Mercury	talk		戦い方は合格でしょ、マーキュリー。	
+116_0_04	Sailor Chibi Moon > Sailor Mars	talk		やけどしちゃった。でも勝ったからいいか。	
+116_0_05	Sailor Chibi Moon > Sailor Jupiter	talk		柔よく剛を制すってやつね。	
+116_0_06	Sailor Chibi Moon > Sailor Venus	talk		いい運動になった！またよろしくね！	
+116_0_08	Sailor Chibi Moon > Sailor Pluto	talk		どう？プー。私もまあまあ強くなったでしょう。	
+116_0_09	Sailor Chibi Moon > Sailor Neptune	talk		あとちょっとで全員に勝てるわ。がんばろっと！	
+116_0_10	Sailor Chibi Moon > Sailor Uranus	talk		ありがとう、エリオス。私やったわ。	
+116_0_11	Sailor Chibi Moon > Sailor Saturn	talk		ごめんね。みんなの分まで主役として頑張るからね。	
+WCH	Sailor Chibi Moon	movie		私が主役なんて、まだ早かったかな。まあいいや。	
+WJP	Sailor Jupiter	movie		やっぱ腕っぷしが強くて、それでいて料理も得意なあたしが、一番主役に向いてるよ！	
+WMC	Sailor Mercury	movie		主役なんて気が重いなぁ。忙しすぎて、お勉強する時間があるのかしら。	
+WMO	Sailor Moon	movie		やっぱりこうじゃなきゃ。主役は、押しも押されもせぬこのセーラームーン。	
+WMR	Sailor Mars	movie		ほんと、私って何をやっても決まっちゃうのよね。	
+WVI	Sailor Venus	movie		愛と美貌のセーラーヴィーナス、本日より主役を務めさせていただきます。	

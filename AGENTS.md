@@ -18,7 +18,7 @@ Skill: translate-retro-game (Claude Code: plugin, enabled in .claude/settings.js
 - Original disc: `rom/Bishoujo Senshi Sailor Moon SuperS - Shin Shuyaku Soudatsusen (Japan) (Shokai Genteiban).cue` + 21 .bin tracks (gitignored; Track 01 is MODE2/2352 data, 02-21 CD audio; SHA-1s in `rom.sha1`, checked by `tools/check_rom.py`). Quote the name in shells.
 - Tools (gitignored, this repo's own copies, all from the skill's `fetch_emu.py`; version and URL in each `SOURCE.txt`): `tools/pcsx/` PCSX-Redux QA fork (`--version qa-2`, https://github.com/mtlgames/pcsx-redux/releases/tag/qa-2), BIOS `tools/bios/scph5500.bin` (`psx-bios`), `tools/mkpsxiso/` v2.30, `tools/armips/` v0.11.0, `tools/xdelta3/` v3.1.0.
 - Savestates: `work/states/`. Proof shots: `work/qa/shots/`; `docs/screenshots/` holds only the 4 project-page images.
-- Text: `script/`. Tables: `tbl/`. Glossary: `glossary.md`. RE notes index: `docs/re/README.md`. Fonts and their licences: `docs/fonts.md`.
+- Text: `script/{card,movies,voice}.tsv` (`tools/script.py` reads, writes, encodes; `extract` refreshes the card's Japanese and keeps the English). Glossary: `glossary.md`. RE notes index: `docs/re/README.md`. Fonts and their licences: `docs/fonts.md`.
 
 ## Rulings
 - Edit source files (.py .lua .asm .tbl .json) only with the file-edit tool; scripts here read and analyse, never `.replace()` and write back.

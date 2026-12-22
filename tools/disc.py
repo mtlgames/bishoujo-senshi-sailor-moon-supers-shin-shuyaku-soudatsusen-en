@@ -3,7 +3,7 @@
     python -X utf8 tools/disc.py extract            # Track 01 -> work/disc/files + work/disc/disc.xml (once)
     python -X utf8 tools/disc.py tims [FILE..]      # list every TIM image (default: every TIM file on the disc)
     python -X utf8 tools/disc.py render OUTDIR FILE..   # the same, as PNGs
-    python -X utf8 tools/disc.py voices SN/091.M OUTDIR # the VAB's samples as wavs
+    python -X utf8 tools/disc.py voices SN/091.M OUTDIR # the bank's spoken lines as wavs
 """
 import struct
 import subprocess
@@ -118,19 +118,72 @@ def comments():
 
 
 def vab(d):
-    """The SN/*.M sample bank: [(centre note, ADPCM bytes)]. The bodies end exactly at the end of the file."""
+    """The SN/*.M sample bank: [(playback rate, ADPCM bytes)]. The bodies end exactly at the end of the file."""
     v = d.index(b"pBAV")
     progs, _, vags = struct.unpack_from("<3H", d, v + 18)
     head = v + 32 + 16 * 128
     size = [n * 8 for n in struct.unpack_from("<256H", d, head + 512 * progs)]
-    note = {}
+    rate = {}
     for q in range(head, head + 512 * progs, 32):
-        note.setdefault(struct.unpack_from("<H", d, q + 22)[0], d[q + 4])
+        key = d[q + 6] if d[q + 6] == d[q + 7] else 60      # speech answers one key, effects a range
+        rate.setdefault(struct.unpack_from("<H", d, q + 22)[0], round(44100 * 2 ** ((key - d[q + 4]) / 12)))
     o, out = len(d) - sum(size), []
     for i in range(1, vags + 1):
-        out.append((note.get(i, 60), d[o:o + size[i]]))
+        out.append((rate[i], d[o:o + size[i]]))
         o += size[i]
     return out
+
+
+def lines(d):
+    """A bank's sequences: for each (SEP group, number in it) its notes [(start in seconds, vab sample number)].
+    One sequence is one spoken line; programs whose sample answers many keys are effects."""
+    v = d.index(b"pBAV")
+    progs, = struct.unpack_from("<H", d, v + 18)
+    tones = {}
+    for q in range(v + 32 + 16 * 128, v + 32 + 16 * 128 + 512 * progs, 32):
+        vag, = struct.unpack_from("<H", d, q + 22)
+        if vag:
+            for key in range(d[q + 6], d[q + 7] + 1):
+                tones[(q - v - 32 - 16 * 128) // 512, key] = vag
+    group, o, out = -1, 0, {}
+    while o < v:
+        if d[o:o + 4] == b"pQES":
+            group, o = group + 1, o + 6
+        if o + 13 > v or d[o + 2:o + 4] != b"\x01\xe0":     # 480 ticks a beat in every sequence; else padding
+            o += 1
+            continue
+        number, ppqn = struct.unpack_from(">2H", d, o)
+        tempo, size = int.from_bytes(d[o + 4:o + 7]), int.from_bytes(d[o + 9:o + 13])
+        p = o + 13
+        o = end = p + size
+        ticks, status, prog, notes = 0, 0, 0, []
+        while p < end:
+            delta = 0
+            while True:
+                delta = delta << 7 | d[p] & 127
+                p += 1
+                if d[p - 1] < 128:
+                    break
+            ticks += delta
+            if d[p] & 128:
+                status = d[p]
+                p += 1
+            if status == 0xFF:
+                break
+            if status >> 4 == 0xC:
+                prog = d[p]
+                p += 1
+                continue
+            if status >> 4 == 9 and d[p + 1]:
+                notes.append((ticks * tempo / ppqn / 1e6, tones[prog, d[p]]))
+            p += 2
+        out[group, number] = notes
+    return out
+
+
+def spoken(d):
+    """lines() without the jingles: one effect played several times, for a menu or an empty slot."""
+    return {k: notes for k, notes in lines(d).items() if len({v for _, v in notes}) == len(notes)}
 
 
 def pcm(adpcm):
@@ -143,6 +196,23 @@ def pcm(adpcm):
             a, b = max(-32768, min(32767, s)), a
             out.append(a)
     return struct.pack(f"<{len(out)}h", *out)
+
+
+def speech(bank):
+    """{line id: (seconds, sample numbers, 22050 Hz 16-bit audio)} of a bank's spoken lines, timed as the game plays them."""
+    import numpy as np
+    d = read(f"SN/{bank}.M")
+    samples, out = vab(d), {}
+    for (group, number), notes in spoken(d).items():
+        mix = np.zeros(0)
+        for start, v in notes:
+            rate, adpcm = samples[v - 1]
+            x = np.frombuffer(pcm(adpcm), "<i2")
+            n, at = len(x) * 22050 // rate, round(start * 22050)
+            mix = np.concatenate([mix, np.zeros(max(0, at + n - len(mix)))])
+            mix[at:at + n] += np.interp(np.arange(n) * rate / 22050, np.arange(len(x)), x)
+        out[f"{bank}_{group}_{number:02}"] = (len(mix) / 22050, [v for _, v in notes], mix.clip(-32768, 32767).astype("<i2").tobytes())
+    return out
 
 
 if __name__ == "__main__":
@@ -163,9 +233,9 @@ if __name__ == "__main__":
     elif cmd == "voices":
         out = Path(args[1])
         out.mkdir(parents=True, exist_ok=True)
-        for i, (note, a) in enumerate(vab(read(args[0])), 1):
-            with wave.open(str(out / f"{Path(args[0]).stem}_{i:02}.wav"), "wb") as w:
-                w.setparams((1, 2, round(44100 * 2 ** ((60 - note) / 12)), 0, "NONE", ""))
-                w.writeframes(pcm(a))
+        for name, (seconds, _, audio) in speech(Path(args[0]).stem).items():
+            with wave.open(str(out / f"{name}.wav"), "wb") as w:
+                w.setparams((1, 2, 22050, 0, "NONE", ""))
+                w.writeframes(audio)
     else:
         sys.exit(__doc__)

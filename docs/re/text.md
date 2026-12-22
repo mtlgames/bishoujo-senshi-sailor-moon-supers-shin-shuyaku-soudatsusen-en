@@ -25,7 +25,10 @@ nothing, because the game pads each line with full-width spaces.
   1 Luna, 2 Artemis (**verified**: 0x80059F3C picks the speaker, `debug.md`; `ED.M` has one bubble picture for each).
 - **T** Text at file 0x29C-0xDFF, 36 bytes a line: 16 full-width characters padded with 0x8140, a NUL, 3 bytes of
   alignment. No control codes. All 81 pointers differ. In the file the lines run backwards; use the table's order.
-- File 0xE00 holds the full-width digits `９８７...` with their own pointer at 0xAE44, right after the table.
+- File 0xE00 holds the full-width digits `９８７...` with their own pointer at 0xAE44, right after the table. No code names that
+  pointer and no screen showed them, so they are not in the script.
+- **T** `script/card.tsv` has the 27 comments, a row each (`[n]` between the lines, padding left out); `script.encode_card()` puts
+  them back byte for byte, and every byte of the text range comes from a row. No other Shift-JIS run is in a `.B` file or the EXE.
 - The code picks a comment from the fight's statistics (0x80067C.. on, second copy at 0x800682..: both read
   the same table through `lui`/`addiu` pairs, line k at 0x8006BD00 + 4k, stride 0x6C a speaker).
 - **Draw routine 0x80067998(string, x, y)** (**verified** by disassembly): per 2-byte character, `Krom2RawAdd`
