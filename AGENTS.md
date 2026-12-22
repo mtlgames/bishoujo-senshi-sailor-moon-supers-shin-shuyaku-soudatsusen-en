@@ -4,7 +4,7 @@ Skill: translate-retro-game (Claude Code: plugin, enabled in .claude/settings.js
 
 ## Commands (run from repo root)
 - Hooks:    `git config core.hooksPath tools/hooks` (once per clone)
-- Build:    `python -X utf8 tools/build.py` -> build/sailormoon_en.bin + .cue (written in phase 3; must call `tools/check_rom.py` first)
+- Build:    `python -X utf8 tools/build.py` -> build/sailormoon_en.bin + .cue (Track 01 only, same size as the original or it stops; the .cue uses the audio tracks in `rom/`)
 - Check:    `python -X utf8 tools/check.py` (tests + lint; the pre-commit hook runs this)
 - Smoke:    `python -X utf8 "$(python tools/skill.py)/scripts/emu.py" build/sailormoon_en.cue --out work/qa/smoke --route tools/routes/boot.txt --smoke` (until a build exists, use the original .cue in `rom/`)
 - Setup:    `python -X utf8 tools/check_setup.py` (doctor + smoke on the original disc)

@@ -12,3 +12,5 @@
 - emulator-qa.md (PCSX-Redux): only pad 1 is connected; overriding `slots[2]` does nothing. For 2P screens copy 1P's BIOS pad buffer into 2P's in an exec hook just before the game reads it.
 - emulator-qa.md (Debug tool): press buttons per screen number (state variable), not per frame, and let the warp call `L.stop()` once the scene is reached: runs end early and survive timing changes.
 - SKILL.md: with several projects on one machine the shared emulator slots (`EMU_SLOTS`) are the bottleneck, not frames: run scene pools in the background and expect minutes of queueing.
+- platform-ps1.md (disc): from a multi-.bin dump (redump), `dumpsxiso` on Track 01 alone gives junk DA WAVs but a data track that rebuilds; truncate the mkpsxiso image to Track 01 and point the .cue at the original audio tracks. Compare sizes by track 02 INDEX 01, not INDEX 00: mkpsxiso counts pregap padding as data.
+- platform-ps1.md (disc): the last sector of a data track can be empty with stray ECC bytes that mkpsxiso writes as zeros (24 bytes here); copy that sector from the dump to get byte identity.
