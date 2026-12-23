@@ -58,6 +58,7 @@ L.on_exec(RUN_OVERLAY, function()
     L.log("WARP " .. SCENE .. " frame " .. L.frame)
   end
   current, part = tonumber(r.a0), 0
+  OVERLAY = NAMES[current]      -- for the scripts after this one (tour.lua)
   L.log(string.format("OVERLAY %s frame %d", NAMES[current] or current, L.frame))
 end)
 
@@ -90,7 +91,7 @@ end)
 local function next_card(n)
   if drawn == 0 then return end
   if n == drawn + CARD_FRAMES - 10 then L.shot(string.format("card_%d_%d.png", scene.speaker, card)) end
-  if n == drawn + CARD_FRAMES and card < 8 then card = card + 1; poke16(STATE[ENDI], peek16(STATE[ENDI]) + 0x8000) end
+  if n == drawn + CARD_FRAMES and card < 8 then card, drawn = card + 1, 0; poke16(STATE[ENDI], peek16(STATE[ENDI]) + 0x8000) end
 end
 
 -- scene.press[state] = "circle,down": pressed in turn on both pads while the overlay `at` shows that state; a list
@@ -159,7 +160,7 @@ L.on_frame(function(n)
     reached = true
     if not STAY then L.stop() end
   end
-  if scene and scene.cards and card == 8 and n > drawn + CARD_FRAMES then reached = true; if not STAY then L.stop() end end
+  if scene and scene.cards and card == 8 and drawn > 0 and n > drawn + CARD_FRAMES then reached = true; if not STAY then L.stop() end end
   if SCENE_FLAG then
     local ok = peek(SCENE_FLAG) == SCENE_VAL and (reached or not scene)
     if ok ~= last then

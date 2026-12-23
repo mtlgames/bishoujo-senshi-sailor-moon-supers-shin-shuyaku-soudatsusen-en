@@ -74,6 +74,25 @@ for b = 0, 9 do     -- every fighter's winning lines as 2P, every heroine's losi
   S["draw_" .. ID[a] .. "_" .. ID[b]] = { ov = ENDI, p1 = a, p2 = b, beaten = OUTER[b] or 0, winner = 0, stop = { 1, 120 } }
 end
 S.versus_end = { ov = ENDI, mode = 1, p1 = 6, p2 = 7, winner = 1, stop = { 0x14, 60 } }
+-- for the QA tour (tools/tour.py): what the scenes above don't show, a picture of each step
+local function times(key, n) return (key .. ","):rep(n) .. "-" end
+S.title_versus = { ov = TITL, result = 2, champion = 0, press = { [1] = "down,circle,-" }, stop = { 2, 90 } }
+S.names_story = { ov = HIRO, result = 0, press = { [0] = "start", [10] = times("right", 5) }, every = 48, stop = { 10, 320 } }
+S.names_versus = { ov = VS2P, mode = 1, press = { [0] = "start", [10] = times("right", 9) }, every = 48, stop = { 10, 520 } }
+S.options_buttons = { ov = OPTI, go = { 1, 0x78 }, press = { [0x78] = "down,circle,down,circle,down,down,circle,-" },
+                      every = 48, stop = { 0x79, 100 } }
+S.options_values = { ov = OPTI, go = { 1, 0x64 }, press = { [0x64] = "right,right,circle,down,left,left,left,circle,-" }, every = 48,
+                     stop = { 0x64, 480 } }
+S.auto_choice = { ov = HIRO, result = 0, press = { [0] = "start", [10] = "circle", [2] = "right,circle", [3] = "right,circle" }, every = 24,
+                  stop = { 4, 90 } }
+for s = 0, 2 do     -- a double KO, 1P wins on time, 2P wins
+  S["calls_" .. SPEAKERS[s] .. "_ko"] = { ov = LOAD, at = GAME, mode = 1, p1 = 0, p2 = 1, speaker = s, rounds = "kt2", shots = true,
+                                          stop = { 0x30206, 10 } }
+end
+for p = 0, 9 do     -- fights: tour.lua plays 1P (PLAY=1)
+  S["fight_" .. ID[p]] = { ov = LOAD, at = GAME, mode = 1, vscom = 1, p1 = p, p2 = (p + 5) % 10, speaker = 1, stop = { 0x10100, 1800 } }
+end
+S.demo = { ov = TITL, at = GAME, result = 2, stop = { 0x10100, 600 } }
 S.continue = { ov = ENDI, p1 = 0, p2 = 1, beaten = 0, winner = 2, stop = { 10, 200 } }
 S.continue_yes = { ov = ENDI, p1 = 0, p2 = 1, beaten = 0, winner = 2, press = { [10] = "start" }, stop = { 12, 10 } }
 S.game_over = { ov = ENDI, p1 = 0, p2 = 1, beaten = 0, winner = 2, stop = { 11, 120 } }

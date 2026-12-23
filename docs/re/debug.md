@@ -29,6 +29,8 @@ The run ends when the scene is reached; `--var STAY=1` runs on, `--var TRACE=1` 
 | 0x8009309C (word) | GAME: time left, 10000 a second |
 | 0x8009321C, 0x8009321E | GAME: rounds won |
 | 0x800989E4, 0x80097968 | GAME: phase (0 intro, 1 fighting, 2 end of round) and step inside the phase |
+| 0x8006E15C | ENDI: 0 / 1 = which of a fighter's two won / lost lines is played (group of banks `07`, `08`) |
+| 0x80058CE8, 0x80058CF0 | GAME reads them before it handles the L / R buttons of 1P: Easy Auto (**guess**; `tour.lua` sets both) |
 
 ## Screen variables
 
@@ -42,6 +44,16 @@ Bit 15 set = the screen is being set up; setting it again redraws the screen (th
 | GAME (phase 0) | 7 "round n", 9 "begin" |
 | GAME (phase 2) | 2 "time up" / "that's it", 4 "draw", 3-4 "the winner is", 6 the winner's name |
 | ENDI | 1 talk, 0xA continue, 0xB game over, 0x14 report card, 0x16 movies and credits (`play_movie(name)` 0x80065D0C, credits 0x800673DC) |
+
+## The QA tour (`tools/tour.py`, `tools/debug/tour.lua`)
+
+A cold boot per scene, one sheet each in `work/qa/tour/<scene>/`. `tour.lua` takes a picture of every voice line (named by its id) and logs
+what `text()` in `patch/subs.c` draws; `tour.py` fails a scene whose lines are not drawn in full as the script has them. A finished
+scene is skipped until the build changes, so a killed run goes on where it stopped. The emulator slots are shared with other
+projects: all scenes take about half an hour, run them in the background. `gate` is the check of phase 8.
+
+After a text change: build, `tour.py` (or only the scenes `qa_gate.py scope work/qa/manifest.tsv` names, with `--again`), `tour.py init`,
+`qa_gate.py todo work/qa/manifest.tsv work/qa/verdicts --out-dir work/qa/chunks`, `vqa.py` on the new chunks, `tour.py gate`.
 
 ## Flow facts
 
