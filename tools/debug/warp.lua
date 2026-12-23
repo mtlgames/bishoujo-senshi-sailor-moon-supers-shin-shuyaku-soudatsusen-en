@@ -141,7 +141,7 @@ L.on_frame(function(n)
     local phase = peek16(PHASE)
     if phase == 1 and not fighting then round = round + 1; started = n end
     fighting = phase == 1
-    if fighting then fight(n, started); if GOD then poke16(LIFE1, 1000) end end
+    if fighting then fight(n, started); if GOD or scene and scene.god then poke16(LIFE1, 1000) end end
     st = round * 0x10000 + phase * 0x100 + st       -- round, phase, step of the phase
   end
   if current == ENDI then st = st + part end

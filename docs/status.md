@@ -2,14 +2,15 @@
 
 Updated at the end of every session. Keep it to what the next session needs; history is in git.
 
-- **Phase:** 9. Release: not started. Last build: 2026-12-23 in phase 8, all English text and all redrawn graphics; smoke passes and
-  all 258 tour scenes are reached on it.
+- **Phase:** 9. Release: done, not published. `release/SailorMoonSuperS_EN_v1.0.zip` (gitignored; patch 1.2 MB + README) comes out of
+  `python -X utf8 tools/release.py --version 1.0 --force`, which passes every gate. Build of 2026-12-23: Track 01 SHA-1
+  `a29126dd657032bec3ed55abddcfad6fbbbf4170`.
 - **Done:**
   - Phase 0 (2026-12-23): repo wired, tools fetched, dump hashes recorded, original boots headless to the title menu
     (`tools/routes/boot.txt`), pad input and Lua work.
   - Phase 1 (2026-12-23): recon, all in `docs/re/`. `tools/disc.py` unpacks the disc and reads the game's formats; the facts are
     asserted by `tests/test_disc.py`.
-  - Phase 2 (2026-12-23): debug warp. `python -X utf8 tools/scenes.py` reaches 217 scenes from a cold boot (state + shot in
+  - Phase 2 (2026-12-23): debug warp. `python -X utf8 tools/scenes.py` reaches 238 scenes from a cold boot (state + shot in
     `work/states/`): six titles, options, select screens of every mode, stage select, ten move lists, announcer calls and
     winner names, talk before and after a fight for each pairing, all 27 report-card comments, continue, game over, ruins
     and victory movies, credits. Map: `docs/re/debug.md`. `tools/mips.py` lists code with resolved addresses.
@@ -41,14 +42,18 @@ Updated at the end of every session. Keep it to what the next session needs; his
     drawn in full), 98 of them on the original too, side by side for the reviewer. `tour.py gate` is the check. Found and fixed: draw,
     won and lost lines now sit on their speaker's side, lines are balanced (no lone word), "rn" no longer reads as "m", clearer N and
     V on the plates, "Manual" centred.
+  - Phase 9 (2026-12-23): eight agent playtests (six heroes to the credits, losing / drawing, all other modes): `docs/bugs.md`, all fixed or
+    ruled. The one real bug, stray lines on the report card, only showed after a real fight, so the tour (now 259 scenes, 375 sheets) has a
+    scene for that. Re-toured and reviewed after the fixes. READMEs written (repo, and `docs/patch-readme/` for the zip), four pictures for
+    the project page. The build no longer needs the skill's folder. The `fight_*` warps no longer fail when the computer wins.
 - **What the game turned out to be:** almost no string text. 81 report-card lines; 7 movies with dialogue drawn into the video;
   about 24 groups of text drawn as graphics, all uncompressed; and the story talk around each fight, which is speech only (162
   lines, plus 55 won / lost, continue and win-movie lines).
 - **Found in phase 2:** the title takes the name of the last story winner, so there are **six different logos** to redraw, not one
-  (`graphics.md` G3). The move list shows on pause in practice mode only. The report card comes after every won story fight.
-- **Next (phase 9):** the release: `tools/release.py` from the skill's `assets/release.py`, agent playtests of the story on the release
-  candidate, README with the base ROM's hashes. After any change to text, code or graphics: how to re-tour is in `docs/re/debug.md`
-  "The QA tour".
+  (`graphics.md` G3). The move list shows on pause in practice mode only. The report card comes after every won story fight
+  and after a win against the computer in versus.
+- **Next:** the owner plays the build and decides on publishing (D9). After any change to text, code or graphics: how to re-tour is in
+  `docs/re/debug.md` "The QA tour"; then `tools/release.py` again.
 - **Limits for text edits:** pixels, not letters: `python -X utf8 tools/subs.py fit <box> "text"`. The `result` rows of bank `08` must
   fit 172 px x 2 lines (`draw`), those of bank `07` 172 px x 5 lines. `card` rows need exactly two `[n]`.
 - **Open bugs:** none.

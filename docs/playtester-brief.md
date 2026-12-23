@@ -66,9 +66,13 @@ calls as the command that makes it. Buttons per system: `play.py --help`.
 - The cheat `play.lua`: a step that spends 4 seconds in one round ends that round with OUTCOME (win / lose / draw, 1P's side);
   shorter steps are plain play. It can't be seen in the picture; don't report it. Other outcome: a new session with `--state` from the old one.
 - Story: opening movie with scrolling dialogue, player select, ability points, then per fight: talk (portraits, subtitles at the
-  bottom), VS, fight (2 rounds won), loser's or winner's line, report card (circle goes on). Five Inner Senshi, a movie in the
+  bottom), VS, fight (2 rounds won), loser's or winner's line, report card (it closes by itself after about 1100 frames). Five Inner Senshi, a movie in the
   ruins, four Outer Senshi, the victory movie, credits. Nearly all talk is voiced and passes by itself: don't press through it,
   wait with `--wait 900 --every 60` in the talk; `--wait 2400 --every 200` is enough for a fight.
+- Player select, from Sailor Moon: left Mars, Jupiter; right Chibi Moon, Mercury, Venus. Ability screen: circle adds a point, cross takes it back.
+  Start pauses a fight once FIGHT is gone; in practice it opens the move list, and Select there quits. CONTINUE ?: Start continues, waiting is "no".
+- Several players run at once and share the scratchpad: put helper scripts in your own SESSION folder, never in the scratchpad.
+- Don't run the repo's tools (`tools/*.py`); `play.py`, `emu.py` and `sheet.py` are enough.
 - A sheet is big: read each one that can hold text once; skip those of a fight already seen.
 - English in the original too, not bugs: status-bar names ("Chibimoon"), WINNER, FIGHT, NOW LOADING, PLAYER SELECT, the plates.
   Voice shouts in fights and the theme song are not subtitled on purpose (`docs/decisions.md` D11, D12).

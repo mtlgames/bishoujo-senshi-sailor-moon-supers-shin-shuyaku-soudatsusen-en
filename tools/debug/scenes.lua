@@ -4,6 +4,7 @@
 --   press      { [screen] = "circle,down" } pressed in turn on that screen; a list ending in "-" is pressed once
 --   go         { from, to }: when screen `from` is up, open screen `to` directly
 --   rounds     how each round ends: 1 / 2 = 1P / 2P by KO, k = double KO, t = time up with 1P ahead, d = time up, even
+--   god        1P's life stays full
 --   stop       { screen, frames }: reached after that many frames on the screen. GAME screens: round, phase, step (hex pairs)
 --   shots      a picture of every screen on the way; every = a picture every so many frames
 local GAME, LOAD, TITL, HIRO, VS2P, VSCO, TRAN, OPTI, ENDI = 0, 3, 4, 5, 6, 7, 8, 9, 10
@@ -55,6 +56,8 @@ for s = 0, 2 do
   end
   S["cards_" .. SPEAKERS[s]] = { ov = ENDI, p1 = 0, p2 = 1, beaten = 0, winner = 1, speaker = s, cards = true }
 end
+-- a card reached through a real fight: only then VRAM holds the fight's graphics where the card's text goes
+S.card_after_fight = { ov = LOAD, at = ENDI, mode = 0, p1 = 0, p2 = 2, beaten = 0, speaker = 1, rounds = "11", stop = { 0x14, 240 } }
 S.pause = { ov = LOAD, at = GAME, mode = 1, p1 = 0, p2 = 1, speaker = 1, press = { [0x10100] = "start,-" }, stop = { 0x10100, 120 } }
 
 for a = 0, 5 do
@@ -90,7 +93,7 @@ for s = 0, 2 do     -- a double KO, 1P wins on time, 2P wins
                                           stop = { 0x30206, 10 } }
 end
 for p = 0, 9 do     -- fights: tour.lua plays 1P (PLAY=1)
-  S["fight_" .. ID[p]] = { ov = LOAD, at = GAME, mode = 1, vscom = 1, p1 = p, p2 = (p + 5) % 10, speaker = 1, stop = { 0x10100, 1800 } }
+  S["fight_" .. ID[p]] = { ov = LOAD, at = GAME, mode = 1, vscom = 1, p1 = p, p2 = (p + 5) % 10, speaker = 1, god = true, stop = { 0x10100, 1800 } }
 end
 S.demo = { ov = TITL, at = GAME, result = 2, stop = { 0x10100, 600 } }
 S.continue = { ov = ENDI, p1 = 0, p2 = 1, beaten = 0, winner = 2, stop = { 10, 200 } }

@@ -27,3 +27,8 @@ Deferred Minor notes. Ticked = fixed, or `waived: reason`. Phase 7 needs every l
 - [x] `OPHI_15` "And so": fixed as the reviewer suggested, "And with this".
 - [x] `OPHI_12` / `OPHI_19` five lines of the opening quarrel start with "Oh," - waived: different speakers, each reads naturally.
 - [x] `OPHI_08` このへんで as "here" - waived: "who's really the strongest here" keeps the challenge, and the line is short enough to read as it scrolls.
+- [x] Story review after the playtests: `092_0_08`, `08_1_03`, `MC_05`, `card_artemis_3` reworded.
+- [x] Same review, `08_0_07` "my future Mama" - waived: one reading wants "back in the future", the next wants this one; it is the original's joke.
+- [x] Same review, `08_0_06`, `092_0_09`, `112_0_05`, `112_0_10`, `card_artemis_7`, `card_luna_4`, `07_0_06` - waived: optional taste, each line carries its meaning.
+- [x] `116_0_04` "But" alone at a line's end after the new "I" rule: fixed with a comma, "I got burned, but I won".
+- [x] Story review of Chibi Moon, `116_0_11`, `106_0_09` - waived: optional register points.

@@ -30,9 +30,9 @@ BANKS = {"HIRO": ["02", "03", *(f"09{i}" for i in range(1, 7)), *(f"10{i}" for i
 CARD_LINE = 0x80067998          # ENDI's draw_line(string, x, y)
 # group: x, y, width in pixels, lines, 1 = a short text sits at the bottom. The scroll and the card have their own layout.
 # After a fight 1P is on the left and the winner higher up; win2, lose2, draw2 = 2P's line, on her side of the screen.
-BOXES = {"talk": (8, 188, 304, 3, 1), "win": (6, 163, 172, 5, 0), "win2": (142, 14, 172, 5, 0),
-         "lose": (6, 14, 172, 5, 0), "lose2": (142, 163, 172, 5, 0), "draw": (6, 12, 172, 2, 0), "draw2": (142, 12, 172, 2, 0),
-         "continue": (8, 12, 304, 2, 0), "gameover": (8, 200, 304, 2, 1), "movie": (6, 190, 292, 2, 1),
+BOXES = {"talk": (8, 188, 304, 3, 1), "win": (6, 167, 172, 5, 0), "win2": (142, 14, 172, 5, 0),
+         "lose": (6, 14, 172, 5, 0), "lose2": (142, 167, 172, 5, 0), "draw": (6, 12, 172, 2, 0), "draw2": (142, 12, 172, 2, 0),
+         "continue": (8, 12, 304, 2, 0), "gameover": (8, 180, 304, 2, 1), "movie": (6, 190, 292, 2, 1),
          "scroll": (0, 0, 206, 6, 0), "card": (0, 0, 254, 3, 0)}
 PITCH, GAP = 13, 12            # scroll: a line, and the space between two speakers
 TEXT_X = (50, 50)               # scroll: text starts here, icon on the left / on the right
@@ -71,7 +71,7 @@ def width(text):
 
 
 def wrap(text, w):
-    """Greedy, at spaces; `[n]` = a break. A sentence's first word doesn't stay behind alone at the end of a line.
+    """Greedy, at spaces; `[n]` = a break. A sentence's first word, "I" and "a" don't stay behind at the end of a line.
     fit() in subs.c does the same at run time."""
     out = []
     for part in text.split("[n]"):
@@ -80,7 +80,7 @@ def wrap(text, w):
             longer = f"{line} {word}" if line else word
             while line and width(longer) > w:
                 head, _, last = line.rpartition(" ")
-                if head and head[-1] in ".!?":
+                if head and (head[-1] in ".!?" or len(last) == 1):
                     out.append(head)
                     line, longer = last, f"{last} {word}"
                 else:

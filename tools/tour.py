@@ -156,6 +156,8 @@ def run(name, original=False):
 
 
 def main(args):
+    if any(a.startswith("-") and a not in ("--original", "--again") for a in args):
+        sys.exit(__doc__)
     original, again = "--original" in args, "--again" in args
     names = [n for n in SCENES if any(re.fullmatch(p, n) for p in [a for a in args if not a.startswith("--")] or [".*"])]
     if not names:

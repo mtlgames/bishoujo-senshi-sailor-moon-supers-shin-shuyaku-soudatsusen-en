@@ -81,7 +81,7 @@ static void text(int x, int y, const char *s, int n)
     }
 }
 
-/* How many characters of s fit in w pixels, broken at a space, or a word earlier if that word starts a sentence;
+/* How many characters of s fit in w pixels, broken at a space, or a word earlier if that word starts a sentence or is "I" or "a";
  * *px = their width. wrap() in tools/subs.py does the same (tests/test_subs.py runs both, so this one is not static). */
 int fit(const char *s, int w, int *px)
 {
@@ -90,7 +90,7 @@ int fit(const char *s, int w, int *px)
         if (s[n] == ' ') prev = best, prevx = bestx, best = n, bestx = x;
         x += width[(u8)s[n] - 32];
         if (x > w && best) {
-            if (prev && (s[prev - 1] == '.' || s[prev - 1] == '!' || s[prev - 1] == '?')) best = prev, bestx = prevx;
+            if (prev && (s[prev - 1] == '.' || s[prev - 1] == '!' || s[prev - 1] == '?' || best - prev == 2)) best = prev, bestx = prevx;
             *px = bestx;
             return best;
         }
@@ -302,20 +302,21 @@ void mv_play(const char *name)
 }
 
 #ifdef ENDI
-/* A report-card line, instead of draw_line(string, x, y): 256x15 pixels of 16 bits for the texture at x, y */
+/* A report-card line, instead of draw_line(string, x, y): 256x16 pixels of 16 bits for the texture at x, y.
+ * All 16 rows, the last one empty: the card shows them all, and after a fight VRAM is full of the fight's graphics. */
 void card_line(const char *s, int x, int y)
 {
-    static u16 px[256 * 15];
+    static u16 px[256 * 16];
     static RECT r;
     int n = 0, i;
     while (s[n]) n++;
     clear(0, 16);
     text(1, 0, s, n);
-    for (i = 0; i < 256 * 15; i++) {
+    for (i = 0; i < 256 * 16; i++) {
         int c = canvas[(i >> 8) * STRIDE + ((i & 255) >> 1)] >> ((i & 1) << 2) & 15;
         px[i] = c == 1 ? 0xFFFF : c ? 0x8000 : 0;
     }
-    r.x = x; r.y = y; r.w = 256; r.h = 15;
+    r.x = x; r.y = y; r.w = 256; r.h = 16;
     LoadImage(&r, px);
     DrawSync(0);
 }

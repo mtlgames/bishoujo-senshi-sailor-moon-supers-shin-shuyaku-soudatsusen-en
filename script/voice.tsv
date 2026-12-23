@@ -171,7 +171,7 @@ id	speaker	box	max	jp	en
 08_0_10	Sailor Uranus	result		今回は君の勝ちとしておこう。	I'll let you have this one.
 08_0_11	Sailor Saturn	result		ああ、負けちゃった。	Oh... I lost.
 08_1_02	Sailor Moon	result		はぁー、おいおい。	Waaah... Waaaaah!
-08_1_03	Sailor Mercury	result		今度は正々堂々とチェスで勝負しましょう。	Next time, let's have a fair and square match at chess.
+08_1_03	Sailor Mercury	result		今度は正々堂々とチェスで勝負しましょう。	Next time, let's settle this fair and square... at chess.
 08_1_04	Sailor Mars	result		もう、最低。	Ugh, this is the worst.
 08_1_05	Sailor Jupiter	result		腹立つなぁ。	Man, that ticks me off!
 08_1_06	Sailor Venus	result		信じらんない。	I can't believe this!
@@ -194,7 +194,7 @@ id	speaker	box	max	jp	en
 092_0_03	Sailor Moon > Sailor Mercury	talk		ううう、マーキュリーまで。	Ughhh, not you too, Mercury...
 092_0_06	Sailor Mercury > Sailor Mars	talk		火は水に勝てないのよ。ごめんなさい、マーズ。	Fire can't beat water. I'm sorry, Mars.
 092_0_07	Sailor Mars > Sailor Mercury	talk		私の炎は水すら焼き尽くすわ。	My flames can burn away water itself.
-092_0_08	Sailor Mercury > Sailor Jupiter	talk		67%の確率なんだけど、私勝てると思うの！	There's a 67 percent probability, but I believe I can win!
+092_0_08	Sailor Mercury > Sailor Jupiter	talk		67%の確率なんだけど、私勝てると思うの！	My odds are 67 percent, but I believe I can win!
 092_0_09	Sailor Jupiter > Sailor Mercury	talk		計算通りにはいかないよ！	It's not gonna go the way you calculated!
 092_0_10	Sailor Mercury > Sailor Venus	talk		ヴィーナスも主役よりことわざの勉強した方がいいんじゃないかしら。	Venus, shouldn't you be studying proverbs instead of trying to be the lead?
 092_0_11	Sailor Venus > Sailor Mercury	talk		やだな。主役が人を作るのよ。大丈夫。	Oh, please. The lead role makes the star! I'll be fine.
@@ -335,7 +335,7 @@ id	speaker	box	max	jp	en
 115_0_11	Sailor Venus > Sailor Saturn	talk		あたしに勝てると思ってるの？	Did you really think you could beat me?
 116_0_02	Sailor Chibi Moon > Sailor Moon	talk		私に負けるようじゃ主役は任せておけないわ。	If you can't even beat me, I can't trust you with the lead!
 116_0_03	Sailor Chibi Moon > Sailor Mercury	talk		戦い方は合格でしょ、マーキュリー。	My fighting gets a passing grade, right, Mercury?
-116_0_04	Sailor Chibi Moon > Sailor Mars	talk		やけどしちゃった。でも勝ったからいいか。	I got burned. But I won, so who cares?
+116_0_04	Sailor Chibi Moon > Sailor Mars	talk		やけどしちゃった。でも勝ったからいいか。	I got burned, but I won, so who cares?
 116_0_05	Sailor Chibi Moon > Sailor Jupiter	talk		柔よく剛を制すってやつね。	That's what they call "softness conquers strength"!
 116_0_06	Sailor Chibi Moon > Sailor Venus	talk		いい運動になった！またよろしくね！	What a great workout! Let's do it again sometime!
 116_0_08	Sailor Chibi Moon > Sailor Pluto	talk		どう？プー。私もまあまあ強くなったでしょう。	Well, Puu? I've gotten pretty strong too, haven't I?

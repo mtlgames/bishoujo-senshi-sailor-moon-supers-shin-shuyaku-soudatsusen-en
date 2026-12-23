@@ -103,6 +103,7 @@ class Subs(unittest.TestCase):
                     self.assertLessEqual(max(map(subs.width, lines)), w, r["id"])
         self.assertEqual(subs.balanced("It's not over yet! I can't go relaxing now!", 172), ["It's not over yet!", "I can't go relaxing now!"])
         self.assertEqual(subs.balanced("This, too, was destined to be.", 172), ["This, too, was", "destined to be."])
+        self.assertEqual(subs.balanced("I got burned, but I won, so who cares?", 172), ["I got burned, but","I won, so who cares?"])
 
 
 if __name__ == "__main__":

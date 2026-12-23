@@ -21,6 +21,8 @@ LIST = ROOT / "tools/debug/scenes.tsv"
 
 if __name__ == "__main__":
     args = sys.argv[1:]
+    if any(a.startswith("-") and a not in ("--original", "--resume") for a in args):
+        sys.exit(__doc__)       # not a run of every scene over the states in work/states/
     options = [a for a in args if a == "--resume"]
     names = [a for a in args if not a.startswith("--")]
     rom = BUILD if BUILD.is_file() and "--original" not in args else next((ROOT / "rom").glob("*.cue"))

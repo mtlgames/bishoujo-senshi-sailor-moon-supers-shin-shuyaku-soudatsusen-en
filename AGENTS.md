@@ -8,12 +8,13 @@ Skill: translate-retro-game (Claude Code: plugin, enabled in .claude/settings.js
 - Check:    `python -X utf8 tools/check.py` (tests, `tools/batches.py lint` with the story gate, width gate, `docs/polish.md` ticked, side by side in about 20 s; the pre-commit hook runs this)
 - Smoke:    `python -X utf8 "$(python tools/skill.py)/scripts/emu.py" build/sailormoon_en.cue --out work/qa/smoke --route tools/routes/boot.txt --smoke` (until a build exists, use the original .cue in `rom/`)
 - Setup:    `python -X utf8 tools/check_setup.py` (doctor + smoke on the original disc)
-- Warp:     `python -X utf8 tools/scenes.py [--original] ['talk_mo_.*' ...]` -> savestate + proof shot per scene in `work/states/` (all 217 without a name). Scenes: `tools/debug/scenes.lua`; how it works and the RAM map: `docs/re/debug.md`. Never ask the user to play to a scene
+- Warp:     `python -X utf8 tools/scenes.py [--original] ['talk_mo_.*' ...]` -> savestate + proof shot per scene in `work/states/` (all 238 without a name). Scenes: `tools/debug/scenes.lua`; how it works and the RAM map: `docs/re/debug.md`. Never ask the user to play to a scene
 - Code:     `python -X utf8 tools/mips.py fn ENDI 800686f8` | `refs 8005E448` (listings with resolved addresses; who touches an address)
 - Text fit: `python -X utf8 tools/subs.py check` (every row against its box, then the width gate) | `fit talk "Some text"` (one line). Box shots after a font or engine change: `python -X utf8 tools/torture.py`. Engine: `patch/subs.c`, `docs/re/subs.md`
 - Graphics: `python -X utf8 tools/gfx.py work/gfx/en` (before / after PNG of every redrawn picture; wording in `script/graphics.tsv`)
 - One line in the game: `python -X utf8 tools/build.py --qa 091_0_04="Some text"`, then warp to its scene
-- Release:  `python -X utf8 tools/release.py --version X.Y` (written in phase 9; xdelta vs the Track 01 .bin; never publish without the user)
+- Release:  `python -X utf8 tools/release.py --version X.Y --force` -> `release/*.zip` (every gate, xdelta vs the Track 01 .bin, re-applied and compared; about 3 min; zip README: `docs/patch-readme/`; never publish without the user)
+- Playtest: `play.py` with `tools/debug/play.lua` (fights end as OUTCOME says), brief `docs/playtester-brief.md`, findings `docs/bugs.md`
 - Disc:     `python -X utf8 tools/disc.py extract|tims|render|voices` (files -> `work/disc/files/`; the game's formats as functions)
 - Clean:    `python -X utf8 tools/clean.py`
 
