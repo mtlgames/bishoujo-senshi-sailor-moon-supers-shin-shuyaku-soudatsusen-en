@@ -81,15 +81,19 @@ static void text(int x, int y, const char *s, int n)
     }
 }
 
-/* How many characters of s fit in w pixels, broken at a space; *px = their width. wrap() in tools/subs.py does the
- * same (tests/test_subs.py runs both, so this one is not static). */
+/* How many characters of s fit in w pixels, broken at a space, or a word earlier if that word starts a sentence;
+ * *px = their width. wrap() in tools/subs.py does the same (tests/test_subs.py runs both, so this one is not static). */
 int fit(const char *s, int w, int *px)
 {
-    int n = 0, x = 0, best = 0, bestx = 0;
+    int n = 0, x = 0, best = 0, bestx = 0, prev = 0, prevx = 0;
     for (; s[n] && s[n] != '\n'; n++) {
-        if (s[n] == ' ') best = n, bestx = x;
+        if (s[n] == ' ') prev = best, prevx = bestx, best = n, bestx = x;
         x += width[(u8)s[n] - 32];
-        if (x > w && best) { *px = bestx; return best; }
+        if (x > w && best) {
+            if (prev && (s[prev - 1] == '.' || s[prev - 1] == '!' || s[prev - 1] == '?')) best = prev, bestx = prevx;
+            *px = bestx;
+            return best;
+        }
     }
     *px = x;
     return n;

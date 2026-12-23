@@ -71,15 +71,21 @@ def width(text):
 
 
 def wrap(text, w):
-    """Greedy, at spaces; `[n]` = a break. fit() in subs.c does the same at run time."""
+    """Greedy, at spaces; `[n]` = a break. A sentence's first word doesn't stay behind alone at the end of a line.
+    fit() in subs.c does the same at run time."""
     out = []
     for part in text.split("[n]"):
         line = ""
         for word in part.split(" "):
             longer = f"{line} {word}" if line else word
-            if line and width(longer) > w:
-                out.append(line)
-                longer = word
+            while line and width(longer) > w:
+                head, _, last = line.rpartition(" ")
+                if head and head[-1] in ".!?":
+                    out.append(head)
+                    line, longer = last, f"{last} {word}"
+                else:
+                    out.append(line)
+                    line, longer = "", word
             line = longer
         out.append(line)
     return out
