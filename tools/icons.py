@@ -16,7 +16,6 @@ from PIL import Image
 
 import disc
 import script
-from skill import SCRIPTS
 
 SPEAKERS = ("Sailor Moon", "Sailor Mercury", "Sailor Mars", "Sailor Jupiter", "Sailor Venus", "Sailor Chibi Moon",
             "Sailor Pluto", "Sailor Neptune", "Sailor Uranus", "Sailor Saturn", "Everyone")
@@ -34,6 +33,7 @@ def side(movie, speaker):
 
 
 def frames(movie):
+    from skill import SCRIPTS       # here: the build imports this module, and a clone without the skill must build
     with tempfile.TemporaryDirectory() as tmp:
         out = Path(tmp, "m.str")
         subprocess.run([sys.executable, Path(SCRIPTS, "str2352.py"), disc.FILES / f"MV/{movie}.STR", out], check=True, capture_output=True)

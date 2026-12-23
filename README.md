@@ -13,13 +13,18 @@ helps most.
 
 | Part | Status |
 |---|---|
-| <Dialogue / story> | <Translated> |
-| <Menus, items, skills, system messages> | <Translated> |
-| <Title screen, logos, graphics with text> | <Translated / Left in Japanese> |
-| <Name entry> | <Translated / Japanese kana only> |
-| <Songs, voiced lines, credits roll> | <Left in Japanese> |
+| Story: opening quarrel, talk before and after every fight, ruins movies, victory movies | English subtitles (the voices stay Japanese) |
+| Report cards, continue, game over | English |
+| Title logos, menus, options, player select, ability points, move lists | redrawn in English |
+| Credits | English |
+| Shouts and announcer calls in fights, theme song | left in Japanese voice, not subtitled |
 
-Known issues: <none known / see [Issues](../../issues)>.
+The voiced lines have no text in the original game: they were transcribed by speech recognition, then translated.
+
+Known issues: [the patch's README](docs/patch-readme/README.md#known-issues) and [Issues](../../issues). Tested in the PCSX-Redux
+emulator, not on a real PlayStation. The patch is for the first press edition, SLPS-00260 (Track 01: 276,795,120 bytes, CRC32 `997BF5E0`,
+MD5 `d798f49c70d02e5c86ec754a65d4a1e8`, SHA-1 `c9a22fb9324b9bbedf0111f8e0f282ffd796eebb`). Start it from a cold boot: savestates
+of the Japanese version don't work with it. No pre-patched game is offered here.
 
 ## What's here
 
@@ -37,13 +42,15 @@ Known issues: <none known / see [Issues](../../issues)>.
 
 ## Build your own patched ROM
 
-Needs Python 3.12+ and your own dump of the Japanese game.
+Needs your own dump of the Japanese game, Python 3.12+ with Pillow and numpy, and two tools unpacked into `tools/`:
+[mkpsxiso 2.30](https://github.com/Lameguy64/mkpsxiso/releases/tag/v2.30) in `tools/mkpsxiso/` and the
+[MIPS compiler](https://static.grumpycoder.net/pixel/mips/g++-mipsel-none-elf-14.2.0.zip) in `tools/gcc-mips/`.
 
 ```sh
 git clone https://github.com/mtlgames/bishoujo-senshi-sailor-moon-supers-shin-shuyaku-soudatsusen-en
 cd bishoujo-senshi-sailor-moon-supers-shin-shuyaku-soudatsusen-en
 # copy your dump (.cue and 21 .bin tracks, first press edition) to rom/, named as in rom.sha1
-#   (Track 01: 276795120 bytes, SHA-1 c9a22fb9324b9bbedf0111f8e0f282ffd796eebb; the build refuses any other dump)
+#   (the build refuses any other dump)
 python -X utf8 tools/build.py                          # -> build/sailormoon_en.bin + .cue
 python -X utf8 tools/check.py                          # tests + text lint
 ```
