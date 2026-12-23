@@ -2,8 +2,8 @@
 
 Updated at the end of every session. Keep it to what the next session needs; history is in git.
 
-- **Phase:** 7. Insert, fit, check: not started. Last build: 2026-12-23 in phase 5, marker text in all 311 rows; the English text and
-  the redrawn graphics have not been built or seen in the emulator yet.
+- **Phase:** 8. QA in the emulator: not started. Last build: 2026-12-23 in phase 7, all English text and all redrawn graphics; smoke
+  passes and all 217 warp scenes are reached on it.
 - **Done:**
   - Phase 0 (2026-12-23): repo wired, tools fetched, dump hashes recorded, original boots headless to the title menu
     (`tools/routes/boot.txt`), pad input and Lua work.
@@ -30,16 +30,20 @@ Updated at the end of every session. Keep it to what the next session needs; his
     (`docs/re/graphics.md` "The redraws", `tests/test_gfx.py`). Reviews run with `tools/review.py`. After the harness's review: old
     ink and clipped frames fixed (G8, G14, G16, G20) and tested; `batches.py lint` also wants every graphics row and a story verdict
     for each chapter as the script reads now, so a changed line needs its chapter reviewed again.
+  - Phase 7 (2026-12-23): `build.py` packs the redraws too (`gfx.files()`, kept in `work/gfx/files-*.pickle` until an input changes).
+    `tests/test_build.py` unpacks the built disc: only the files the build edits differ, each only inside its own ranges (`romdiff.py`),
+    and the movie's changed sectors have new checksums. `tools/check.py` is the one-command check. Seen in the game and fixed:
+    "VERSTICE" in the title menu; the smears behind the title logos and in the opening movie are gone. `docs/polish.md` is all ticked.
 - **What the game turned out to be:** almost no string text. 81 report-card lines; 7 movies with dialogue drawn into the video;
   about 24 groups of text drawn as graphics, all uncompressed; and the story talk around each fight, which is speech only (162
   lines, plus 55 won / lost, continue and win-movie lines).
 - **Found in phase 2:** the title takes the name of the last story winner, so there are **six different logos** to redraw, not one
   (`graphics.md` G3). The move list shows on pause in practice mode only. The report card comes after every won story fight.
-- **Next (phase 7):** put the redraws into the build: `gfx.files()` gives `{path on the disc: bytes}`, all the size of the original, but
-  `build.py`'s `edited()` knows only root files (`HIRO.B`, `ENDI.B`), not paths such as `DM/OP.M`. For `MV/SLOP.STR` check that
-  mkpsxiso makes new EDC / ECC for the changed sectors (`tools/mdec.py` leaves the old ones). Then build, boot, and look at each
-  graphics screen (`tools/scenes.py`) and at the opening movie. Set the phase's check in `status.json` to one command that also runs
-  the skill's `romdiff.py`, `batches.py lint` (story gate) and `tests/test_gfx.py`. Two lines of `docs/polish.md` are open. Not seen in the game yet: title halves joining at x 384, the menu words on their 3D quads.
+- **Next (phase 8):** QA of the phase 7 build. A scene run (`tools/scenes.py`, about 2 minutes, run it in the background) leaves one
+  proof shot a scene; the tour needs more: every subtitle of each talk, win, lose, movie and card scene, as box crops at `--zoom 2`,
+  all 14 credits pages, the announcer calls (the `calls_*` shots catch only the winner's name), the fights (fighter frames
+  `CD/*/*.C` are not decoded: look for lettering). Then `qa_gate.py` with the review agent (`vqa.py`), `inkbox.py`, `textcover.py`.
+  Only glanced at in phase 7: titles, menu, options, select screens, move lists, winner names, report cards, first credits page.
 - **Limits for text edits:** pixels, not letters: `python -X utf8 tools/subs.py fit <box> "text"`. A `result` row must fit three
   layouts, the tightest being `draw`: 304 px x 2 lines, and 172 px x 5 lines. `card` rows need exactly two `[n]`.
 - **Open bugs:** none.

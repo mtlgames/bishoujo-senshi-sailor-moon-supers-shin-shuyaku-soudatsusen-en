@@ -36,6 +36,19 @@ class Graphics(unittest.TestCase):
             self.assertNotEqual(data, disc.read(name), name)
         self.assertEqual([r["id"] for r in script.read("graphics.tsv") if not r["en"]], [])
 
+    def test_every_menu_letter_has_its_own_place(self):
+        """The original shows the same three letters in VERSUS and PRACTICE. Each of the 20 models must show its own picture."""
+        files, places = gfx.files(), set()
+        for k, tim in enumerate(list(disc.tims(files["DM/TI/TS.M"]))[:20]):
+            x, y = tim[2:4]
+            places.add((x, y))
+            for face in range(4):
+                o = k * 0xD0 + 0x2C + face * 0x20
+                model = files["DM/TI/TS.D"][o:o + 16]
+                self.assertEqual(model[6], x // 64 + y // 256 * 16, k)
+                self.assertEqual({(u // 32 * 8, v // 32 * 32) for u, v in zip(model[::4], model[1::4])}, {(x % 64, y % 256)}, k)
+        self.assertEqual(len(places), 20)
+
     def cleared(self, name):
         """The file's pictures with the new lettering switched off."""
         f = gfx.File(name)

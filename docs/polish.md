@@ -10,7 +10,7 @@ Deferred Minor notes. Ticked = fixed, or `waived: reason`. Phase 7 needs every l
   the likely Japanese, and only a listener can settle it (`docs/re/voice.md`).
 - [x] Review of phase 6: text rules in `tools/check.py`, spaces of `G17_02`, "before" pictures of `LN.H` / `TK.H`, glossary rows for the
   credits' civilian names and the moves: done.
-- [ ] G1-G3, smears behind the title logos (`title()` in `tools/gfx.py`): right of "Mars", above "Venus" and "Sailor" (`TVI`, `TMR`), round
-  the planet in `TMC`. Take sky and pillar pixels from the other five titles where their logo leaves the spot free; blur only the rest.
-- [ ] G24, orange and grey blobs of the old letters beside "Sailor Moon" in the gold part of the opening movie (frames 0x17f, 0x182;
-  under two seconds). Grow the hidden area for those frames if that is cheap.
+- [x] G1-G3, smears behind the title logos: fixed, `background()` in `tools/gfx.py` takes sky, pillars and statue from the other five
+  titles, planets from their own colours.
+- [x] G24, orange and grey blobs beside "Sailor Moon" in the gold part of the opening movie: fixed, the gold fringe is hidden too.
+- [x] G5 / G6, "VERSTICE" in the title menu (seen in the first build with graphics): fixed, PRACTICE has its own place in VRAM.

@@ -14,7 +14,8 @@ select, practice, a story fight). **Verified** unless a row says otherwise. TIM 
 - **`SC/{AR,LN,TK}.H`**: 4bpp, 256 pixels wide, 748 rows. The first ~12 rows are not picture (**guess**: the palettes); the
   palette of each word is not mapped yet.
 - **`TS.M` + `TS.D`**: the title menu letters. Each letter is a 32x32 TIM on its own 3D quad (`TS.D` is a chain of TMD models,
-  id 0x41), so a menu entry has a fixed number of letter quads (**guess**: from the file format, not traced).
+  id 0x41), so a menu entry has a fixed number of letter quads (**verified**: moving a TIM and its model's
+  texture coordinates moves the letter).
 - **`BG/*.M`, `*.E`**: 256-wide 8bpp stages. **`CD/*/EH*.B`**: 256-wide 4bpp effects. **`CD/*/*.C`**: fighter frames, own packing.
 - **`DM/SF/*`**: LZSS portraits (`voice.md`).
 
@@ -70,9 +71,14 @@ Mercury ...), CONGRATULATION!! (win movies; "CONGRATULATIONS" would need footage
 All rows are redrawn by `tools/gfx.py` (wording: `script/graphics.tsv`); `python -X utf8 tools/gfx.py work/gfx/en` writes a
 before / after PNG of each. What the pictures needed:
 
-- **Title (G1-G3):** two 16-bit halves of one 640x240 screen, so a pixel is half as wide as high. The background under the logo
-  is filled from above and below, then evened out. The official English is "Sailor Moon SuperS" (D5); SuperS was English already.
-- **Title menu (G4-G7):** five 32x32 quads a word, two letters on each: at most ten letters.
+- **Title (G1-G3):** two 16-bit halves of one 640x240 screen, so a pixel is half as wide as high. All six titles have the same
+  pillars, sky and statue, pixel for pixel (`TVI` lies one pixel further left, the left pillar of `TMO` two further right); only the
+  planet differs (`PLANETS`: its outline). So `background()` takes what one logo hides from the others, and blurs only what all six
+  hide. The official English is "Sailor Moon SuperS" (D5); SuperS was English already.
+- **Title menu (G4-G7):** five 32x32 quads a word, two letters on each: at most ten letters. The TIMs and the models of `TS.D` go in
+  the same order (208 bytes a model, 0x240 a TIM). In the original, VERSUS and PRACTICE load their last three letters to the same place
+  in VRAM; `title_menu()` and `title_models()` move PRACTICE's to 904-927,320, which is empty on the title. TIMs 20-32 are the
+  letters of 1P VS 2P / 1P VS COM.
 - **Calls (G22, G23):** the three files share one grid of 32-pixel rows, so Artemis's English calls are copied into the others.
   The first 268 rows (palettes, status bar) stay each file's own.
 - **Credits (G19):** pages 6 and 11 have their palette in another order.

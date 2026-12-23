@@ -1,16 +1,17 @@
-"""build.py: the disc from its unpacked files and script/*.tsv -> build/sailormoon_en.bin + .cue.
+"""build.py: the disc from its unpacked files, script/*.tsv and the redrawn graphics -> build/sailormoon_en.bin + .cue.
 
     python -X utf8 tools/build.py [--qa ID=TEXT ..]     # --qa: other text for a row, to test a box
 
 Only Track 01 (data) is built; the .cue points at the original audio tracks in rom/."""
 import os
-import re
 import subprocess
 import sys
 from pathlib import Path
+from xml.etree import ElementTree
 
 import check_rom
 import disc
+import gfx
 import subs
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -60,21 +61,38 @@ def pack(out, xml=XML):
 
 
 def edited(files):
-    """A layout like disc.xml with other contents for some root files {name: bytes}. The padding at the end of the data
-    track gives up the sectors they grow by."""
-    xml, grown = XML.read_text(encoding="utf-8"), 0
+    """A layout like disc.xml with other contents for some files {path on the disc: bytes}. The padding at the end of the
+    data track gives up the sectors they grow by."""
+    xml, grown = ElementTree.parse(XML), 0
     for name, data in files.items():
-        (ROOT / "work/build").mkdir(parents=True, exist_ok=True)
-        (ROOT / "work/build" / name).write_bytes(data)
+        path = ROOT / "work/build" / name
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_bytes(data)
         sectors = lambda n: (n + DATA - 1) // DATA
         grown += sectors(len(data)) - sectors(len(disc.read(name)))
-        xml, n = re.subn(rf'<file name="{re.escape(name)}"', rf'\g<0> source="../build/{name}"', xml)
-        assert n == 1, name
-    xml, n = re.subn(r'<dummy sectors="1201"', f'<dummy sectors="{1201 - grown}"', xml)
-    assert n == 1
+        *dirs, last = name.split("/")
+        node = xml.find("track/directory_tree")
+        for d in dirs:
+            node = node.find(f"dir[@name='{d}']")
+        node.find(f"file[@name='{last}']").set("source", f"../build/{name}")
+    dummy = xml.find("track//dummy[@sectors='1201']")
+    dummy.set("sectors", str(1201 - grown))
     out = XML.with_name("edited.xml")
-    out.write_text(xml, encoding="utf-8")
+    xml.write(out, encoding="utf-8")
     return out
+
+
+def english(out, qa=()):
+    """The translated Track 01. qa: {row id: other text}, which may be too long on purpose."""
+    check_rom.check()
+    disc.extract()
+    if bad := subs.lint(subs.rows()):
+        sys.exit("\n".join(bad))
+    qa = dict(qa)
+    texts = [r | {"en": qa.pop(r["id"], r["en"])} for r in subs.rows()]
+    if qa:
+        sys.exit(f"no such row: {', '.join(qa)}")
+    pack(out, edited(gfx.files() | {f"{name}.B": subs.patch(name, texts) for name in subs.MODULES}))
 
 
 def write_cue(out):
@@ -87,14 +105,6 @@ if __name__ == "__main__":
     args = sys.argv[1:]
     if any(a != "--qa" for a in args[::2]) or not all("=" in a for a in args[1::2]) or len(args) % 2:
         sys.exit(__doc__)
-    qa = dict(a.split("=", 1) for a in args[1::2])
-    check_rom.check()
-    disc.extract()
-    if bad := subs.lint(subs.rows()):
-        sys.exit("\n".join(bad))
-    texts = [r | {"en": qa.pop(r["id"], r["en"])} for r in subs.rows()]     # --qa text may be too long on purpose
-    if qa:
-        sys.exit(f"no such row: {', '.join(qa)}")
-    pack(OUT, edited({f"{name}.B": subs.patch(name, texts) for name in subs.MODULES}))
+    english(OUT, dict(a.split("=", 1) for a in args[1::2]))
     write_cue(OUT)
     print(f"built {OUT.relative_to(ROOT)}")
