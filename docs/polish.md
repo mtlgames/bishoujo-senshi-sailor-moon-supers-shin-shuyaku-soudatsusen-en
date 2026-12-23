@@ -22,3 +22,8 @@ Deferred Minor notes. Ticked = fixed, or `waived: reason`. Phase 7 needs every l
 - [x] `tools/check.py` in a clone without the dump: fixed, it skips the two steps that read the game's files and says so.
 - [x] Status bar name "Chibimoon" - waived: the game's own Latin lettering stays (D15).
 - [x] G5 / G6, "VERSTICE" in the title menu (seen in the first build with graphics): fixed, PRACTICE has its own place in VRAM.
+- [x] `OPHI_04` "She's right!" / "accept this": fixed as the reviewer suggested.
+- [x] `OPHI_10` "they may call it": fixed, "it may be called". The ending stays: "I believe it's not a bad idea" reads stiff.
+- [x] `OPHI_15` "And so": fixed as the reviewer suggested, "And with this".
+- [x] `OPHI_12` / `OPHI_19` five lines of the opening quarrel start with "Oh," - waived: different speakers, each reads naturally.
+- [x] `OPHI_08` このへんで as "here" - waived: "who's really the strongest here" keeps the challenge, and the line is short enough to read as it scrolls.

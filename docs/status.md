@@ -2,8 +2,8 @@
 
 Updated at the end of every session. Keep it to what the next session needs; history is in git.
 
-- **Phase:** 8. QA in the emulator: not started. Last build: 2026-12-23 in phase 7, all English text and all redrawn graphics; smoke
-  passes and all 217 warp scenes are reached on it.
+- **Phase:** 9. Release: not started. Last build: 2026-12-23 in phase 8, all English text and all redrawn graphics; smoke passes and
+  all 258 tour scenes are reached on it.
 - **Done:**
   - Phase 0 (2026-12-23): repo wired, tools fetched, dump hashes recorded, original boots headless to the title menu
     (`tools/routes/boot.txt`), pad input and Lua work.
@@ -37,18 +37,20 @@ Updated at the end of every session. Keep it to what the next session needs; his
     movie's 48 logo frames filled without smears (all looked at), "(facing right)", the plates' "u", `check.py` in a clone without the
     dump. What stays soft is waived in `docs/polish.md`, which is all ticked. Seen in the game after it: titles, two move lists,
     select screens, the opening logo.
+  - Phase 8 (2026-12-23): `tools/tour.py` boots 258 scenes cold and shoots every text and redrawn picture (374 sheets; 311/311 texts
+    drawn in full), 98 of them on the original too, side by side for the reviewer. `tour.py gate` is the check. Found and fixed: draw,
+    won and lost lines now sit on their speaker's side, lines are balanced (no lone word), "rn" no longer reads as "m", clearer N and
+    V on the plates, "Manual" centred.
 - **What the game turned out to be:** almost no string text. 81 report-card lines; 7 movies with dialogue drawn into the video;
   about 24 groups of text drawn as graphics, all uncompressed; and the story talk around each fight, which is speech only (162
   lines, plus 55 won / lost, continue and win-movie lines).
 - **Found in phase 2:** the title takes the name of the last story winner, so there are **six different logos** to redraw, not one
   (`graphics.md` G3). The move list shows on pause in practice mode only. The report card comes after every won story fight.
-- **Next (phase 8):** QA of the phase 7 build. A scene run (`tools/scenes.py`, about 2 minutes, run it in the background) leaves one
-  proof shot a scene; the tour needs more: every subtitle of each talk, win, lose, movie and card scene, as box crops at `--zoom 2`,
-  all 14 credits pages, the announcer calls (the `calls_*` shots catch only the winner's name), the fights (fighter frames
-  `CD/*/*.C` are not decoded: look for lettering). Then `qa_gate.py` with the review agent (`vqa.py`), `inkbox.py`, `textcover.py`.
-  Only glanced at in phase 7: titles, menu, options, select screens, move lists, winner names, report cards, first credits page.
-- **Limits for text edits:** pixels, not letters: `python -X utf8 tools/subs.py fit <box> "text"`. A `result` row must fit three
-  layouts, the tightest being `draw`: 304 px x 2 lines, and 172 px x 5 lines. `card` rows need exactly two `[n]`.
+- **Next (phase 9):** the release: `tools/release.py` from the skill's `assets/release.py`, agent playtests of the story on the release
+  candidate, README with the base ROM's hashes. After any change to text, code or graphics: how to re-tour is in `docs/re/debug.md`
+  "The QA tour".
+- **Limits for text edits:** pixels, not letters: `python -X utf8 tools/subs.py fit <box> "text"`. The `result` rows of bank `08` must
+  fit 172 px x 2 lines (`draw`), those of bank `07` 172 px x 5 lines. `card` rows need exactly two `[n]`.
 - **Open bugs:** none.
 - **Not verified:** the text engine on real hardware. Keyboard input in the PCSX-Redux window (needs window focus, not tried).
   Fighter frames (`CD/*/*.C`) are not decoded; no lettering seen on them. Whether the standard edition (SLPS-00262) has the
