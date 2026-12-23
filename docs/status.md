@@ -33,7 +33,10 @@ Updated at the end of every session. Keep it to what the next session needs; his
   - Phase 7 (2026-12-23): `build.py` packs the redraws too (`gfx.files()`, kept in `work/gfx/files-*.pickle` until an input changes).
     `tests/test_build.py` unpacks the built disc: only the files the build edits differ, each only inside its own ranges (`romdiff.py`),
     and the movie's changed sectors have new checksums. `tools/check.py` is the one-command check. Seen in the game and fixed:
-    "VERSTICE" in the title menu; the smears behind the title logos and in the opening movie are gone. `docs/polish.md` is all ticked.
+    "VERSTICE" in the title menu. After the harness's review: the winged horse on the titles rebuilt from all six, the opening
+    movie's 48 logo frames filled without smears (all looked at), "(facing right)", the plates' "u", `check.py` in a clone without the
+    dump. What stays soft is waived in `docs/polish.md`, which is all ticked. Seen in the game after it: titles, two move lists,
+    select screens, the opening logo.
 - **What the game turned out to be:** almost no string text. 81 report-card lines; 7 movies with dialogue drawn into the video;
   about 24 groups of text drawn as graphics, all uncompressed; and the story talk around each fight, which is speech only (162
   lines, plus 55 won / lost, continue and win-movie lines).
@@ -51,5 +54,5 @@ Updated at the end of every session. Keep it to what the next session needs; his
   Fighter frames (`CD/*/*.C`) are not decoded; no lettering seen on them. Whether the standard edition (SLPS-00262) has the
   same data track is unknown.
 - **Waiting on the user:** nothing that stops work. Agent defaults to confirm or change: D10 (subtitle the voiced talk), D11 (no
-  subtitles for the theme song and fight shouts), D12 (which voiced lines count as dialogue) and D14 (font of the added text) in
-  `docs/decisions.md`.
+  subtitles for the theme song and fight shouts), D12 (which voiced lines count as dialogue), D14 (font of the added text) and D15
+  ("Chibimoon" stays in the status bar) in `docs/decisions.md`.

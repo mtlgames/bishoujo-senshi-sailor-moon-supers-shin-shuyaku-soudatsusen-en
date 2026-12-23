@@ -67,8 +67,21 @@ class Graphics(unittest.TestCase):
                 return [(int(x), int(y)) for y, x in zip(*np.nonzero(seen & ~gone))]
             seen = more
 
+    def test_title_statue_is_whole(self):
+        """In all six titles the winged horse is grey wherever it stands: no planet and no sky fills it."""
+        for name in gfx.PLANETS:
+            horse = gfx.horse()[:118]
+            colour = np.ptp(gfx.aligned(name, gfx.background(name)), -1)[horse]
+            self.assertLess((colour > 56).mean(), 0.04, name)
+
+    def test_movie_sky_stays_dark_under_the_logo(self):
+        """Frames where the logo rests: between the word and the moon there is black sky, no moon colour."""
+        movie = mdec.Movie(bytearray(gfx.files()["MV/SLOP.STR"]))
+        for number in (392, 395, 398, 401):
+            self.assertLess(movie.frame(number).pixels()[115:119, 60:165].max(-1).mean(), 40, number)
+
     def test_no_old_ink_on_the_plates(self):
-        """The title logos and the movie (photos, no ink colours) are not covered: look at tools/gfx.py's pictures."""
+        """The rest of the title logos and the movie (photos, no ink colours) is not covered: look at tools/gfx.py's pictures."""
         frame = {("DM/SLS.M", 4): [(3, 3), (4, 3), (5, 3), (3, 4), (3, 5)]}     # the shadow in its corner, touched by the word's
         for name, inks in {"DM/OP.M": {0: (0xA, 0xD, 0xE, 1, 5, 8), 1: (6, 0xE)},
                            "DM/SLS.M": {2: (0xD7, 0xF3, 0xFF), 3: (7, 0xC, 0xE), 4: (7, 0xC, 0xE)},

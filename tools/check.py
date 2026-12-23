@@ -8,7 +8,10 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 STEPS = [["-m", "unittest", f"tests.{p.stem}"] for p in sorted((ROOT / "tests").glob("test_*.py"))]
-STEPS += [["tools/batches.py", "lint"], ["tools/subs.py", "check"]]
+if any((ROOT / "rom").glob("*(Track 01).bin")):
+    STEPS += [["tools/batches.py", "lint"], ["tools/subs.py", "check"]]
+else:       # a clone: the tests skip what needs it by themselves
+    print("No Track 01 in rom/: batches.py lint and subs.py check skipped, they read the game's files")
 
 
 def run(step):

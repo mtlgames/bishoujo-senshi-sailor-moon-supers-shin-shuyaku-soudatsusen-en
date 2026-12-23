@@ -10,7 +10,15 @@ Deferred Minor notes. Ticked = fixed, or `waived: reason`. Phase 7 needs every l
   the likely Japanese, and only a listener can settle it (`docs/re/voice.md`).
 - [x] Review of phase 6: text rules in `tools/check.py`, spaces of `G17_02`, "before" pictures of `LN.H` / `TK.H`, glossary rows for the
   credits' civilian names and the moves: done.
-- [x] G1-G3, smears behind the title logos: fixed, `background()` in `tools/gfx.py` takes sky, pillars and statue from the other five
-  titles, planets from their own colours.
-- [x] G24, orange and grey blobs beside "Sailor Moon" in the gold part of the opening movie: fixed, the gold fringe is hidden too.
+- [x] G1-G3, smears behind the title logos: fixed, `background()` in `tools/gfx.py` takes sky and pillars from the other five titles,
+  planets from their own colours, and the winged horse from `statue()`: one layer built from all six titles inside a drawn outline.
+- [x] G1-G3, the part of the horse's head and wing under the old subtitle that no title shows (about 100 x 14 pixels, the English
+  subtitle covers most of it) - waived: the art is nowhere on the disc, so it is filled from the horse's own greys and looks soft.
+- [x] G24, smears round "Sailor Moon" in the opening movie: fixed in all 48 frames. Moon, Earth and sky are each filled from
+  themselves (`MOONS`, `EARTHS`); the old yellow stars, the gold fringe and the ribbon's orange are gone.
+- [x] G24, soft spots on the Earth and the moon where the old letters were - waived: the movie shows no frame without the logo there.
+- [x] G20, "(facing right)" lost its last rows in six move lists: fixed, drawn last.
+- [x] G17 / G18, "u" on the name plates read as "4": fixed, closed bottom row.
+- [x] `tools/check.py` in a clone without the dump: fixed, it skips the two steps that read the game's files and says so.
+- [x] Status bar name "Chibimoon" - waived: the game's own Latin lettering stays (D15).
 - [x] G5 / G6, "VERSTICE" in the title menu (seen in the first build with graphics): fixed, PRACTICE has its own place in VRAM.

@@ -105,6 +105,8 @@ def bdf(name):
         elif key == "BITMAP":
             bits = [bin(int(r, 16) | 1 << len(r) * 4)[3:3 + w] for r in (next(lines) for _ in range(h))]
             glyphs[code] = advance, x, h + y, np.array([[c == "1" for c in b] for b in bits], bool).reshape(h, w)
+    if name == "helvB08":       # its u ends in an open row: with a shadow it reads as a 4
+        glyphs[ord("u")][3][3:] = [[1, 1, 0, 1], [1, 1, 1, 1]]
     return glyphs
 
 
@@ -217,11 +219,45 @@ PLANETS = {"TMO": (297, 56, 36, 21), "TCH": (297, 56, 36, 21), "TMC": (297, 56, 
            "TVI": (270, 85, 106, 60), "TJP": (402, 131, 227, 114)}
 
 
+# The outline of the winged horse in front of the planet, down to row 104 (below it nothing was ever hidden)
+STATUE = ((240, 42), (242, 42), (243, 50), (244, 62), (246, 70), (250, 76), (254, 82), (258, 87), (262, 90), (268, 94), (275, 96), (282, 95), (288, 92),
+          (292, 88), (295, 91), (299, 91), (302, 88), (306, 93), (314, 97), (322, 98), (328, 94), (336, 87), (345, 83), (345, 104), (256, 104), (250, 98), (240, 88), (232, 82), (226, 76), (224, 72), (228, 62), (234, 55), (238, 48))
+
+
+@lru_cache(None)
+def screen(name):
+    return Screen(bytearray(disc.read(f"DM/TI/{name}.M"))).old
+
+
+RIBBON = (278, 92), (284, 84), (298, 79), (328, 72), (328, 78), (304, 83), (290, 90)      # Sailor Moon's only, from the head to where it is in sight
+
+
+@lru_cache(None)
+def shape(points):
+    picture = Image.new("1", (640, 240))
+    ImageDraw.Draw(picture).polygon(points, fill=1)
+    return np.array(picture)
+
+
+def horse():
+    return shape(STATUE)
+
+
+@lru_cache(None)
+def subtitle():
+    """The old subtitle where it crosses the planet and the statue, as in `aligned` pictures. It is the same in all six titles:
+    white, bluish or (the small kana) black in every one of them, so what shows between its strokes is told apart."""
+    a = np.stack([aligned(n, screen(n)) for n in PLANETS])
+    high, low = a.max(-1), a.min(-1)
+    bluish = ((a[..., 2] - a[..., :2].mean(-1)).min(0) > 20) & (high.min(0) > 60)
+    return grow(part((low.min(0) > 184) | bluish, 205, 76, 138, 28) | part(high.max(0) < 24, 205, 76, 138, 12), 1)[1:-1, 1:-1]
+
+
 @lru_cache(None)
 def logo(name):
     """The original title and masks of it: letters of the name, all old lettering with its border, what else is no background
-    (the S, its orbit, (C) ANGEL), the planet, the old lettering without its glow."""
-    old = Screen(bytearray(disc.read(f"DM/TI/{name}.M"))).old
+    (the S, its orbit, (C) ANGEL), the planet."""
+    old = screen(name)
     r, g, b = old[..., 0], old[..., 1], old[..., 2]
     high, low = old.max(-1), old.min(-1)
     # Jupiter's letters go down to a dark green and its planet is brown; elsewhere darker colours belong to the planet
@@ -229,15 +265,14 @@ def logo(name):
     name_ink = part(vivid, 36, 30, 304, 48) | part(vivid, 340, 30, 35, 30) | part(vivid, 340, 60, 20, 18)
     magenta = (r > 88) & (b > 88) & (g < 72)
     ink = name_ink | part(vivid, 66, 12, 184, 18) | part(magenta, 110, 203, 420, 16)
-    ink |= part((low > 200) | (b > r + 20) & (b > 128), 82, 76, 261, 28) | part(low > 190, 330, 36, 40, 34)      # and the sparkle
+    ink |= part((low > 200) | (b > r + 20) & (b > 128), 82, 76, 123, 28) | part(low > 190, 330, 36, 40, 34)      # and the sparkle
     hide = np.zeros((240, 640), bool)
     for dy in (-1, 0, 1, 2):        # the border of the letters
         for dx in range(-3, 5):
             hide |= np.roll(ink, (dy, dx), (0, 1))
-    hide |= part(high < 24, 82, 76, 200, 28)        # the black border of the kana
-    border = hide.copy()
-    hide[:110] = grow(hide[:110], 2, True)[2:-2, 2:-2]        # and a faint glow
-    other =part(grow(magenta, 2)[2:-2, 2:-2], 110, 217, 260, 20) | part(grow(vivid & ~ink, 3)[3:-3, 3:-3], 340, 0, 300, 110)
+    hide |= part(high < 24, 82, 76, 123, 28)        # the black border of the kana
+    glow_ = grow(hide, 2, True)[2:-2, 2:-2]
+    hide |= part(glow_, 0, 0, 640, 30) | part(glow_, 0, 30, 212, 80)        # and a faint glow, on the sky and the pillars
     x, y, w, h = PLANETS[name]
     ys, xs = np.mgrid[:240, :640]
     planet = ((xs - x) / w) ** 2 + ((ys - y) / h) ** 2 < 1
@@ -246,7 +281,14 @@ def logo(name):
     if name == "TJP":
         planet[:, 156:211] = False
         planet[60:, 134:156] = True     # with a moon of its own
-    return old, vivid, name_ink, hide, other & ~hide, planet, border
+    shift = -(name == "TVI")        # see `aligned`
+    hide |= np.roll(subtitle(), shift, 1)
+    beside = part(~np.roll(horse(), shift, 1), 205, 30, 250, 74)      # over sky and planet the rest of the border is plain to see
+    hide |= beside & grow(part(low > 120, 205, 76, 138, 28), 1)[1:-1, 1:-1]
+    fringe = (high < {"TVI": 130, "TMO": 50, "TCH": 50}.get(name, 24)) | (3 * g <= b) & (b > r + 30) | ~planet & (g < 12) & (high < 72)
+    hide |= beside & grow(hide, 3, True)[3:-3, 3:-3] & fringe
+    other = part(grow(magenta, 2)[2:-2, 2:-2], 110, 217, 260, 20) | part(grow(vivid & ~ink, 3)[3:-3, 3:-3], 340, 0, 300, 110)
+    return old, vivid, name_ink, hide, other & ~hide, planet
 
 
 def aligned(name, a):
@@ -281,13 +323,34 @@ def fill(px, hole, source):
     px[hole] = out[hole].astype(int) >> 3 << 3
 
 
+@lru_cache(None)
+def statue():
+    """(mask, picture) of the winged horse, the same in all six titles: what any of them shows, the rest filled from its own greys."""
+    mask, px, known = horse(), np.zeros((240, 640, 3), int), np.zeros((240, 640), bool)
+    seen = [(n, aligned(n, logo(n)[0]), ~aligned(n, logo(n)[3]) & ~aligned(n, logo(n)[4])) for n in PLANETS]
+    for (n, a, a_seen), (m, b, b_seen) in combinations(seen, 2):        # two agree, or it is grey where the sky would be blue
+        now = ~known & a_seen & b_seen & (np.abs(a - b).max(-1) <= 24) & (({n, m} & {"TVI", "TJP"} != set()) | (np.ptp(a, -1) < 40))
+        px[now], known = a[now], known | now
+    for n, a, a_seen in seen:
+        if n not in ("TVI", "TJP"):
+            now = ~known & a_seen & (np.ptp(a, -1) < 40)
+            px[now], known = a[now], known | now
+    body = np.zeros_like(mask)
+    body[104:112, 262:345] = True       # in plain sight below the subtitle
+    fill(px, mask & ~known, (mask | body) & known & (np.ptp(px, -1) < 48))
+    return mask, px
+
+
 def background(name):
     """The title with no lettering in rows 0-110. All six have the same pillars, sky and statue behind the letters, so
     most of a hidden spot is in plain sight in another title; only the planets differ. Two titles have to agree on a pixel:
     the letters glow."""
-    old, _, _, hide, other, planet, _ = logo(name)
+    old, _, _, hide, other, planet = logo(name)
     top = np.s_[:118]
     px, hole, other, mine = (aligned(name, a)[top].copy() for a in (old, hide, other, planet))
+    animal, greys = (a[top] for a in statue())
+    px[hole & animal] = greys[hole & animal]
+    hole &= ~animal
     seen = []
     for n in PLANETS:
         if n != name:
@@ -299,16 +362,9 @@ def background(name):
             seen.append((theirs[0], ~theirs[3] & ~theirs[4] & ~grow(theirs[5], 4, True)[4:-4, 4:-4]))
     take = np.zeros_like(hole)
     for (a, a_seen), (b, b_seen) in combinations(seen, 2):
-        now = hole & ~take & a_seen & b_seen & (np.abs(a - b).max(-1) <= 8)
-        now &= ~mine | (a.max(-1) > 90) & (np.ptp(a, -1) < 40)      # over the planet only the statue
+        now = hole & ~take & ~mine & a_seen & b_seen & (np.abs(a - b).max(-1) <= 8)
         px[now] = a[now]
         take |= now
-    wing = np.s_[38:76, 226:252]
-    for n in (name, *PLANETS):      # its tip: grey is safe to take from one title, up to the border of its letters
-        a, near = (aligned(n, logo(n)[i])[top][wing] for i in (0, 6))
-        now = (hole & ~take)[wing] & ~near & (a.max(-1) > 90) & (np.ptp(a, -1) < 32)
-        px[wing][now] = a[now]
-        take[wing] |= now
     left = hole & ~take
     for x in range(30, 212):        # the pillars and the sky between them are the same from top to bottom
         rows, column = np.arange(len(px)), left[:, x]
@@ -318,8 +374,13 @@ def background(name):
         left[:, x] = False
     r, g, b = px[..., 0], px[..., 1], px[..., 2]
     grey, high = np.ptp(px, -1) < 32, px.max(-1)
-    clean = {True: ~take & {"TMC": high > 90, "TMR": r > g + 40}.get(name, ~grey & (r >= b)),       # no statue, no sky
-             False: ((r <= b + 24) | grey) & ((high < 80) | (np.arange(118) > 74)[:, None])}        # no ribbon, no stars
+    if name == "TMO":
+        band = shape(RIBBON)[top] & left & ~mine
+        fill(px, band, (r > b + 60) & (g > b + 60) & ~left & ~mine & ~other & (np.arange(118) > 70)[:, None])
+        left &= ~band
+    planets = {"TMC": (high > 90) & (b >= r), "TMR": r > g + 40, "TVI": ~grey & (r >= g) & (g > 100)}
+    clean = {True: ~animal & planets.get(name, ~grey & (r >= b)),       # no statue, no sky
+             False: ~animal & (3 * g > b) & (r <= b + 24) & (high < 80) & ((b > r + 24) | (np.arange(118) < 74)[:, None])}  # no ribbon, stars, statue
     for inside in (True, False):
         side = mine == inside
         if (left & side).any():
@@ -371,6 +432,14 @@ def title(name):        # G1-G3: the logo with the name of the last story winner
 
 FRONT = {354: 0, 355: 26, 356: 42, 357: 62, 358: 82, 359: 97, 360: 110, 361: 122, 362: 132, 363: 144, 364: 156, 365: 166, 366: 178, 367: 190}
 
+# The moon in frames 354-384 (centre x, y, radius), fitted to the pixels no letter hides; from 390 on it stands still
+MOONS = ((151, 100, 77), (151, 101, 78), (152, 103, 80), (152, 106, 81), (152, 109, 83), (152, 112, 85), (151, 116, 87), (152, 120, 90),
+         (153, 125, 93), (152, 130, 96), (153, 137, 100), (152, 143, 104), (152, 150, 108), (154, 160, 115), (153, 168, 120), (151, 174, 123),
+         (149, 183, 127), (153, 197, 138), (154, 209, 146), (149, 216, 147), (152, 234, 160), (150, 242, 163), (142, 248, 161), (147, 267, 176),
+         (148, 281, 185), (154, 297, 199), (141, 292, 184), (143, 303, 192), (150, 322, 209), (150, 331, 215), (152, 339, 221))
+MOON_AT_REST = 151, 337, 216
+EARTHS = {371: 78, 372: 77, 373: 75, 374: 74, 375: 72, 376: 71, 377: 68, 378: 68, 379: 67, 380: 66, 381: 65, 382: 64}     # centre y; x 152, radius 42
+
 
 class Shot:
     """One movie frame, for the before / after pictures."""
@@ -398,7 +467,9 @@ def opening(f, t):      # G24: the logo writes itself from left to right (FRONT:
     big[97:, 176:] = False      # the S
     letters = small | big
     letters[84:112, 160:178] |= r[84:112, 160:178] > 200        # the sparkle
-    old_letters = grow(letters, 2)[2:-2, 2:-2]
+    dots = np.zeros_like(area)      # two yellow stars on the small line
+    dots[52:73, 12:122] = ((r > 100) & (g > 100) & (b < 0.7 * g))[52:73, 12:122]
+    old_letters = grow(letters | dots, 4)[4:-4, 4:-4] & (np.arange(304) < 183)
     over = outline("RacingSansOne-Regular.ttf", t["G01_over"], 92, 11)
     word = outline("RacingSansOne-Regular.ttf", t["G03_TMO"], 156, 34)
     new = np.zeros((192, 304), bool)
@@ -416,21 +487,36 @@ def opening(f, t):      # G24: the logo writes itself from left to right (FRONT:
         elif number < 390:      # a gold fringe; the moon is not as orange
             hide |= grow(hide, 7, True)[7:-7, 7:-7] & (old[..., 0] - old[..., 2] > 85) & (columns < 183)
             hide = grow(hide, 1)[1:-1, 1:-1] & (columns < 183)
+        flash = 387 <= number <= 389
+        if flash:       # the big letters are white on white
+            hide[78:] = False
         rgb = old.copy()
         box = np.s_[40:136, :200]       # hide lies inside
         part, hole = rgb[box], hide[box]
 
         def around(a):
             return np.roll(a, 1, 0) + np.roll(a, -1, 0) + np.roll(a, 1, 1) + np.roll(a, -1, 1)
-        total, seen, filled = np.where(hole[..., None], 0, part), (~hole).astype(float), ~hole
-        for _ in range(70):     # ever wider blurs; each hole pixel takes the first that reaches it
-            total, seen = (around(total) + total) / 5, (around(seen) + seen) / 5
-            now = ~filled & (seen > 1e-6)
-            part[now] = total[now] / seen[now][:, None]
-            filled |= now
-        assert filled.all(), number
-        for _ in range(12):
-            part[hole] = around(part)[hole] / 4
+
+        def beyond(x, y, radius):       # how far outside the circle
+            return (np.hypot(columns - x, np.arange(192)[:, None] - y) - radius)[box]
+        moon = beyond(*MOONS[number - 354] if number < 385 else MOON_AT_REST)
+        earth = beyond(152, EARTHS.get(number, 63), 42) if number > 370 and not flash else np.full_like(moon, 9)
+        gold = (old[..., 0] - old[..., 2])[box]     # the ribbon of the S lies beside the last letter
+        for side, source in ((moon < 0, (moon < -2) & (gold < 85)), ((moon >= 0) & (earth < 0), (moon > 2) & (earth < -2) & (gold < 20)),
+                             ((moon >= 0) & (earth >= 0), (moon > 2) & (earth > 2) & (gold < 20))):       # each is filled from itself
+            todo, source = hole & side, source & ~hole
+            if not todo.any():
+                continue
+            total, seen, filled = np.where(source[..., None], part, 0), source.astype(float), ~todo
+            for _ in range(150):     # ever wider blurs; each hole pixel takes the first that reaches it
+                total, seen = (around(total) + total) / 5, (around(seen) + seen) / 5
+                now = ~filled & (seen > 1e-12)
+                part[now] = total[now] / seen[now][:, None]
+                filled |= now
+            assert filled.all(), number
+            for _ in range(12):
+                weight = around(side.astype(float))
+                part[todo] = (around(np.where(side[..., None], part, 0)) / np.maximum(weight, 1)[..., None])[todo]
         glow_ = np.array((255, 255, 190.0))
         if number <= 367:       # the light the letters are written with
             tip = new * np.clip(1 - np.abs(columns - front + 14) / 14, 0, 1)
@@ -661,8 +747,6 @@ def moves(name):
         m = pixel("helvB12", t[f"{name}_name"])
         shadowed(px, m, centred(m, 64, 128), 7, white, black, ((1, 1), (1, 0), (0, 1), (-1, 0), (0, -1)))
         px[22:51, 186:246] = blue       # (facing right)
-        for i, line in enumerate(t["G20_right"].split("[n]")):
-            put(px, pixel("helvB10", line), 202, 25 + i * 11, white)
         step = 48 if len(starts) == 4 else 56
         bare = np.frombuffer(disc.read("SC/PNE.T"), np.uint8, 65536, 512).reshape(256, 256)[190:226, 224:248]
         frame = bare != bare[0, 0]      # the corner of the frame, the same in every list; no text over it in Neptune's
@@ -688,6 +772,8 @@ def moves(name):
                     put(px, grow(m, 1, True), x - 1, top - 1, pink)
                 for m, top in masks:
                     put(px, m, x, top, yellow)
+        for i, line in enumerate(t["G20_right"].split("[n]")):      # last: the first move's clearing reaches into it
+            put(px, pixel("helvB10", line), 202, 25 + i * 11, white)
     return draw
 
 
@@ -728,7 +814,7 @@ def drawn():
 def files():
     """{path on the disc: bytes}; kept in work/gfx until the drawing code, the wording, a font or the original changes."""
     tools = disc.ROOT / "tools"
-    inputs = [tools / "gfx.py", tools / "mdec.py", tools / "disc.py", disc.ROOT / "script/graphics.tsv", *sorted(FONTS.iterdir())]
+    inputs = [tools / "gfx.py", tools / "mdec.py", tools / "disc.py", tools / "script.py", disc.ROOT / "script/graphics.tsv", *sorted(FONTS.iterdir())]
     key = hashlib.sha1(b"".join(p.read_bytes() for p in inputs) + (disc.ROOT / "rom.sha1").read_bytes()).hexdigest()
     kept = disc.ROOT / f"work/gfx/files-{key}.pickle"
     if not kept.is_file():
