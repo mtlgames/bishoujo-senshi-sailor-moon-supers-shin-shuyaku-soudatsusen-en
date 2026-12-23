@@ -95,13 +95,32 @@ int fit(const char *s, int w, int *px)
     return n;
 }
 
+static int count(const char *s, int w)
+{
+    int lines = 0, px;
+    for (; *s; lines++) {
+        s += fit(s, w, &px);
+        if (*s) s++;
+    }
+    return lines;
+}
+
+/* The narrowest width that needs no more lines than w: lines of about the same length, no lone word in the last one.
+ * narrow() in tools/subs.py does the same (tested like fit). */
+int narrow(const char *s, int w)
+{
+    int lines = count(s, w);
+    while (w > 8 && count(s, w - 4) == lines) w -= 4;
+    return w;
+}
+
 /* A text into the canvas from row 0, wrapped and centred in the box; returns its lines */
 static int block(const char *s, const struct box *b)
 {
-    int lines = 0;
+    int lines = 0, w = narrow(s, b->w);
     clear(0, b->lines * PITCH + 4);
     while (*s && lines < b->lines) {
-        int px, n = fit(s, b->w, &px);
+        int px, n = fit(s, w, &px);
         text(2 + (b->w - px) / 2, 1 + lines * PITCH, s, n);
         s += n;
         if (*s) s++;
@@ -123,7 +142,7 @@ void voice(s16 id, s16 seq, char mode, s16 count)
             const struct box *b;
             int n, y, h, w;
             home = HALF(STATE) & 0x7FFF;
-            b = &boxes[BOX(home)];
+            b = &boxes[BOX(home, l)];
             n = block(l->text, b);
             y = b->y + (b->up ? (b->lines - n) * PITCH : 0) - 1;
             h = n * PITCH + 3;

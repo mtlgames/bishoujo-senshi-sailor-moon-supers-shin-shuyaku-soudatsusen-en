@@ -40,10 +40,13 @@
 
 ## Limits, and how to check them
 
-- Boxes: `subs.BOXES` (x, y, pixels, lines); shots of all nine filled to the limit: `python -X utf8 tools/torture.py` (about a
+- Boxes: `subs.BOXES` (x, y, pixels, lines); shots of all twelve filled to the limit: `python -X utf8 tools/torture.py` (about a
   minute) -> `work/qa/shots/box_*.png`. The gate `python -X utf8 tools/subs.py check` runs the pixel lint and the skill's
   `boxes.py`; one line by hand: `python -X utf8 tools/subs.py fit talk "Some text"`.
-- Text is printable ASCII. `[n]` = a forced break; the engine wraps by itself, except on the report card (3 stored lines).
+- After a fight each line stands on its speaker's side (`win2`, `lose2`, `draw2` are 2P's): the portraits' mouths alone don't tell who talks.
+- Text is printable ASCII. `[n]` = a forced break; the engine wraps by itself, except on the report card (3 stored lines). It takes the
+  narrowest width that needs no more lines (`narrow()`, in C and in Python), so no line ends in a lone word.
+- `r` is one pixel wider than in the font: "turn" read as "tum".
 - Which line plays when: `tools/debug/voicelog.lua`.
 - **Not tested:** real hardware. The movies' text costs CPU time in the decoder's callback; in the
   emulator every movie runs to its end, but dropped frames were not counted.

@@ -85,6 +85,23 @@ class Subs(unittest.TestCase):
                     at += raw[at] != 0
                 self.assertEqual(got, [x for x in subs.wrap(s, w)][:len(got)], s)
                 self.assertLessEqual(len(subs.wrap(s, w)) - len(got), s.endswith(" "))
+                if s.endswith(" "):     # Python counts the empty line behind it
+                    continue
+                for r, v in ((reg.UC_MIPS_REG_4, text), (reg.UC_MIPS_REG_5, w), (reg.UC_MIPS_REG_29, 0x80040000), (reg.UC_MIPS_REG_31, stop)):
+                    cpu.reg_write(r, v)
+                cpu.emu_start(symbols["narrow"], stop)
+                self.assertEqual(cpu.reg_read(reg.UC_MIPS_REG_2), subs.narrow(s, w), s)
+
+    def test_no_lone_word_at_the_end(self):
+        """Balanced lines never take more room, and a last line of one word is left only where nothing better fits."""
+        for r in self.texts:
+            for g in subs.groups(r):
+                if g != "card":
+                    w = subs.BOXES[g][2]
+                    lines = subs.balanced(r["en"], w)
+                    self.assertEqual(len(lines), len(subs.wrap(r["en"], w)), r["id"])
+                    self.assertLessEqual(max(map(subs.width, lines)), w, r["id"])
+        self.assertEqual(subs.balanced("This, too, was destined to be.", 172), ["This, too, was", "destined to be."])
 
 
 if __name__ == "__main__":

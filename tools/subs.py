@@ -29,7 +29,9 @@ BANKS = {"HIRO": ["02", "03", *(f"09{i}" for i in range(1, 7)), *(f"10{i}" for i
          "ENDI": [*(f"11{i}" for i in range(1, 7)), "07", "08", "05"]}
 CARD_LINE = 0x80067998          # ENDI's draw_line(string, x, y)
 # group: x, y, width in pixels, lines, 1 = a short text sits at the bottom. The scroll and the card have their own layout.
-BOXES = {"talk": (8, 188, 304, 3, 1), "win": (6, 163, 172, 5, 0), "lose": (6, 14, 172, 5, 0), "draw": (8, 12, 304, 2, 0),
+# After a fight 1P is on the left and the winner higher up; win2, lose2, draw2 = 2P's line, on her side of the screen.
+BOXES = {"talk": (8, 188, 304, 3, 1), "win": (6, 163, 172, 5, 0), "win2": (142, 14, 172, 5, 0),
+         "lose": (6, 14, 172, 5, 0), "lose2": (142, 163, 172, 5, 0), "draw": (6, 12, 172, 2, 0), "draw2": (142, 12, 172, 2, 0),
          "continue": (8, 12, 304, 2, 0), "gameover": (8, 200, 304, 2, 1), "movie": (6, 190, 292, 2, 1),
          "scroll": (0, 0, 206, 6, 0), "card": (0, 0, 254, 3, 0)}
 PITCH, GAP = 13, 12            # scroll: a line, and the space between two speakers
@@ -57,7 +59,7 @@ def font():
             for i in range(h):
                 bits = next(lines)
                 rows[top + i] = int(bits, 16) << 16 - 4 * len(bits) >> x + 1        # x = -1 for j
-            out[code] = advance, rows
+            out[code] = advance + (code == ord("r")), rows     # else r touches the next letter: "turn" reads as "tum"
     return [out[c] for c in range(32, 127)]
 
 
@@ -83,6 +85,19 @@ def wrap(text, w):
     return out
 
 
+def narrow(text, w):
+    """The narrowest width that needs no more lines than w. narrow() in subs.c does the same at run time."""
+    lines = len(wrap(text, w))
+    while w > 8 and len(wrap(text, w - 4)) == lines:
+        w -= 4
+    return w
+
+
+def balanced(text, w):
+    """The lines as they are drawn: about the same length, no lone word in the last one."""
+    return wrap(text, narrow(text, w))
+
+
 def problems(text, group):
     _, _, w, most, _ = BOXES[group]
     lines = wrap(text, w)
@@ -90,7 +105,7 @@ def problems(text, group):
 
 
 def groups(row):
-    """The boxes a script row is drawn in. A win or loss shout is heard in several layouts."""
+    """The boxes a script row is drawn in. Bank 07: 2P has won; bank 08: 2P has lost, 1P has lost (group 0), a draw (group 1)."""
     bank = row["id"].split("_")[0]
     if row["box"] in ("card", "scroll", "movie"):
         return [row["box"]]
@@ -98,7 +113,7 @@ def groups(row):
         return ["gameover" if row["id"].endswith("_13") else "continue"]
     if row["box"] == "talk":
         return ["win"] if bank[:2] == "11" else ["talk"]
-    return ["win", "lose", "draw"] if row["box"] == "result" else []
+    return {"07": ["lose2"], "08": ["win2", "lose", "draw", "draw2"]}[bank] if row["box"] == "result" else []
 
 
 def marker(row):
@@ -146,7 +161,7 @@ def layout(movie, texts):
     """The scroll: [(y, x, line)], [(y, x, icon number)], speed in 1/256 pixel a frame."""
     lines, faces, y = [], [], 0
     for r in (r for r in texts if r["id"].rsplit("_", 1)[0] == movie):
-        side, text = icons.side(movie, r["speaker"]), wrap(r["en"], BOXES["scroll"][2])
+        side, text = icons.side(movie, r["speaker"]), balanced(r["en"], BOXES["scroll"][2])
         x = TEXT_X[0] if side == 0 else 252 - max(map(width, text))
         lines += [(y + 1 + i * PITCH, x, t) for i, t in enumerate(text)]
         faces.append((y, icons.ICON_X[side], side * len(icons.SPEAKERS) + icons.SPEAKERS.index(r["speaker"])))
@@ -200,10 +215,13 @@ def data_h(name, texts):
            f"#define TEXX {m['tex'][0]}", f"#define TEXY {m['tex'][1]}", "#define CLUTY 480", f"#define MOVIE {order.index('movie')}",
            f"#define MOVIE_MAIN ((void (*)(const char *)){m['movie']:#x})"]
     if name == "HIRO":
-        out.append("#define BOX(state) 0")
-    else:       # state 1 = the talk after a fight, 11 = GAME OVER; 0x8005E448 = who won
-        out.append(f"#define BOX(state) ((state) == 11 ? {order.index('gameover')} : (state) != 1 ? {order.index('continue')} : "
-                   f"HALF(0x8005E448) == 1 ? {order.index('win')} : HALF(0x8005E448) == 2 ? {order.index('lose')} : {order.index('draw')})")
+        out.append("#define BOX(state, l) 0")
+    else:       # state 1 = the talk after a fight, 11 = GAME OVER; 0x8005E448 = who won, 0x80058CE4 = 1P's fighter
+        box, bank = order.index, BANKS[name].index
+        out.append(f"#define BOX(state, l) ((state) == 11 ? {box('gameover')} : (state) != 1 ? {box('continue')} : "
+                   f"HALF(0x8005E448) == 1 ? ((l)->bank == {bank('08')} ? {box('win2')} : {box('win')}) : "
+                   f"HALF(0x8005E448) == 2 ? ((l)->bank == {bank('07')} ? {box('lose2')} : {box('lose')}) : "
+                   f"(l)->line - 2 == HALF(0x80058CE4) ? {box('draw')} : {box('draw2')})")
     out.append("static const struct box boxes[] = {" + ", ".join("{%d, %d, %d, %d, %d}" % BOXES[g] for g in order) + "};")
     out.append("static const u8 width[95] = {" + ", ".join(str(a) for a, _ in font()) + "};")
     out.append("static const u16 font[95][ROWS] = {" + ",\n".join("{" + ", ".join(map(hex, r)) + "}" for _, r in font()) + "};")
@@ -310,7 +328,7 @@ if __name__ == "__main__":
     if sys.argv[1:] == ["check"]:
         check()
     elif len(sys.argv) == 4 and sys.argv[1] == "fit":
-        for line in wrap(sys.argv[3], BOXES[sys.argv[2]][2]):
+        for line in balanced(sys.argv[3], BOXES[sys.argv[2]][2]):
             print(f"{width(line):4} px  {line}")
         sys.exit("\n".join(problems(sys.argv[3], sys.argv[2])) or 0)
     else:

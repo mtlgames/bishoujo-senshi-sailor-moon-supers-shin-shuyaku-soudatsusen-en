@@ -107,6 +107,10 @@ def bdf(name):
             glyphs[code] = advance, x, h + y, np.array([[c == "1" for c in b] for b in bits], bool).reshape(h, w)
     if name == "helvB08":       # its u ends in an open row: with a shadow it reads as a 4
         glyphs[ord("u")][3][3:] = [[1, 1, 0, 1], [1, 1, 1, 1]]
+        # its N reads as an H, its V as a Y: wider ones
+        for c, rows in {"N": ("11..11", "111.11", "111111", "11.111", "11..11", "11..11"),
+                        "V": ("11..11", "11..11", "11..11", ".1111.", ".1111.", "..11..")}.items():
+            glyphs[ord(c)] = 7, 0, 6, np.array([[p == "1" for p in r] for r in rows])
     return glyphs
 
 
@@ -600,7 +604,7 @@ def options(f, t):
     for i, w in enumerate((124, 62)):
         rowfill(p.px, 5, i * 24 + 2, w - 7, 12, (6, 0xE, 0xF, 1, 4))
         m = pixel("helvB12", t[f"G09_{i + 1}"])
-        shadowed(p.px, m, centred(m, 5, w - 11), i * 24 + 4, 6, 0xE)
+        shadowed(p.px, m, centred(m, 6, w - 11), i * 24 + 4, 6, 0xE)
     p = f.tim(0x8A80)       # G10
     p.px[16:192, 0:184] = 0
     for i, (x, y) in enumerate([(0, 16), (0, 40), (0, 64), (0, 88), (0, 112), (0, 128), (0, 144), (0, 160), (0, 176),

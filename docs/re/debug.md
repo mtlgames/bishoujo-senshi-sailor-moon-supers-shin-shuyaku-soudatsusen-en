@@ -29,7 +29,7 @@ The run ends when the scene is reached; `--var STAY=1` runs on, `--var TRACE=1` 
 | 0x8009309C (word) | GAME: time left, 10000 a second |
 | 0x8009321C, 0x8009321E | GAME: rounds won |
 | 0x800989E4, 0x80097968 | GAME: phase (0 intro, 1 fighting, 2 end of round) and step inside the phase |
-| 0x8006E15C | ENDI: 0 / 1 = which of a fighter's two won / lost lines is played (group of banks `07`, `08`) |
+| 0x8006E15C | ENDI: 0 / 1 = which of her two lines 2P says after winning (group of bank `07`). Bank `08`: group 0 after a win or a loss, group 1 after a draw (seen on all pairings) |
 | 0x80058CE8, 0x80058CF0 | GAME reads them before it handles the L / R buttons of 1P: Easy Auto (**guess**; `tour.lua` sets both) |
 
 ## Screen variables

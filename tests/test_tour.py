@@ -13,7 +13,7 @@ import tour
 @unittest.skipUnless(disc.FILES.is_dir() or any((ROOT / "rom").glob("*(Track 01).bin")), "no dump in rom/")
 class Drawn(unittest.TestCase):
     def log(self, name, group, lines=None):
-        text = subs.wrap(tour.texts()[name]["en"], subs.BOXES[group][2])
+        text = subs.balanced(tour.texts()[name]["en"], subs.BOXES[group][2])
         return "\n".join([f"LINE {name} frame 9", *(f"DRAW {t}" for t in text[:lines])]) + "\n"
 
     def test_a_line_counts_only_when_drawn_whole(self):

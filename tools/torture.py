@@ -16,7 +16,9 @@ from skill import SCRIPTS
 GLYPHS = "!\"#$%&'()*+,-./ 0123456789 :;<=>?@  ABCDEFGHIJKLM NOPQRSTUVWXYZ [\\]^_`  abcdefghijklm nopqrstuvwxyz {|}~"
 SHOTS = {       # group: row, scene, frame of the shot, and what to test: glyphs or full lines
     "talk": ("091_0_04", "talk_mo_mc", 1120, "glyphs"), "win": ("111_0_03", "win_mo_mc", 1150, "full"),
-    "lose": ("07_1_07", "lose_mo_ch", 1170, "full"), "draw": ("08_1_02", "draw_mo_ch", 1070, "full"),
+    "win2": ("08_0_03", "win_mo_mc", 1420, "full"), "lose2": ("07_1_07", "lose_mo_ch", 1170, "full"),
+    "lose": ("08_0_02", "lose_mo_ch", 1300, "full"), "draw": ("08_1_02", "draw_mo_ch", 1070, "full"),
+    "draw2": ("08_1_07", "draw_mo_ch", 1280, "full"),
     "continue": ("05_6_02", "continue", 1800, "full"), "gameover": ("05_0_13", "lose_mo_ch", 2720, "full"),
     "movie": ("WMO", "victory_mo", 3250, "full"), "scroll": ("OPHI_01", "story_intro", 1250, "glyphs"),
     "card": ("card_luna_1", "cards_luna", 1590, "full"),

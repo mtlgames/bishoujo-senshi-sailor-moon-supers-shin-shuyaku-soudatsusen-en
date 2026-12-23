@@ -49,16 +49,16 @@ def scenes():
         elif s == "continue_yes":
             out[s] = s, 6000, {"STAY": 1, "QUIET": 700}, [], ["l*.png"], pages
         elif kind == "ruins":
-            out[s] = s, 4480, {"STAY": 1}, at(2900, 4480, 200), ["f*.png"], pages
+            out[s] = s, 4480, {"STAY": 1}, at(3100, 4400, 180), ["f0*.png"], pages
         elif kind == "victory":
-            out[s] = s, 3980, {"STAY": 1}, at(2900, 3980, 135), ["f*.png"], pages
+            out[s] = s, 3980, {"STAY": 1}, at(3035, 3980, 135), ["f0*.png"], pages
         elif kind == "fight":
             out[s] = s, 4500, {"PLAY": 1, "AUTO": 3, "LATER": 9999}, ["--shot-every", "40"], ["f*.png"], ["--cols", "5", "--max", "20", "--div", "1", "--from", "1300"]
         elif kind in ("cards", "calls", "names", "auto") or s in ("credits", "options_buttons", "options_values"):
             skip = {"credits": "f*_216.png", "calls": "s*0[0-9]*.png", "cards": "card*.png", "names": "f*_a.png"}.get(kind, "f*_*[2-9]*.png")
-            out[s] = s, 9000, {}, [], [skip], pages if kind in ("credits", "cards") else ["--cols", "4", "--max", "16", "--div", "1"]
+            out[s] = s, 9000, {}, [], [skip], pages if kind in ("credits", "cards", "names", "auto") else ["--cols", "4", "--max", "16", "--div", "1"]
         elif kind == "demo":
-            out[s] = s, 8500, {}, ["--shot-every", "150"], ["f*.png"], ["--cols", "5", "--max", "20", "--div", "1", "--from", "4700"]
+            out[s] = s, 8500, {}, ["--shot-every", "150"], ["f*.png"], ["--cols", "5", "--max", "20", "--div", "1", "--from", "4850"]
         elif s == "story_intro":
             out[s] = s, 4660, {"STAY": 1}, at(700, 4660, 330), ["f*.png"], pages
         elif s == "opening_logo":
@@ -73,7 +73,7 @@ SCENES = scenes()
 # labels in the middle of a plate: scene -> [(colour of the letters, tolerance, the plates' insides)], for inkbox.py
 CENTRED = {
     "options": [("255,0,0", 60, "103,63,114,17"), ("128,0,0", 40, "103,111,114,17", "103,159,114,17")],
-    "options_controls": [("255,0,0", 60, "107,19,107,17"), ("0,255,255", 90, "17,46,61,11"), ("0,128,128", 40, "17,207,123,11")],
+    "options_controls": [("255,0,0", 60, "111,19,107,17"), ("0,255,255", 90, "17,46,61,11"), ("0,128,128", 40, "17,207,123,11")],
     "story_ability": [("255,0,0", 60, "137,36,46,12", "137,51,46,11", "137,66,46,11", "137,80,46,11", "137,95,46,11", "137,109,46,11",
                        "137,124,46,11", "137,138,46,11"), ("0,255,255", 90, "133,159,53,11", "133,179,53,11")],
 }
@@ -103,14 +103,14 @@ def drawn(log):
             if kind == "LINE":
                 break
             got.append(rest)
-        want = [subs.wrap(rows[name]["en"], subs.BOXES[g][2]) for g in subs.groups(rows[name])]
+        want = [subs.balanced(rows[name]["en"], subs.BOXES[g][2]) for g in subs.groups(rows[name])]
         if any(w == got[:len(w)] for w in want):        # the report card's lines may follow
             seen.add(name)
         else:
             bad.append(f"{name}: drew {got}")
     pieces = {rest for kind, rest in log if kind == "DRAW"}
     for name, r in rows.items():
-        if r["box"] in ("card", "scroll", "movie") and set(subs.wrap(r["en"], subs.BOXES[r["box"]][2])) <= pieces:
+        if r["box"] in ("card", "scroll", "movie") and set((subs.wrap if r["box"] == "card" else subs.balanced)(r["en"], subs.BOXES[r["box"]][2])) <= pieces:
             seen.add(name)
     return seen, bad
 

@@ -49,6 +49,9 @@ Standing non-bugs, `ok` (the controller adds the game's own below):
 - "CONGRATULATION!!" without an S, and the title's soft statue head: known, waived in `docs/polish.md`;
 - CONTINUE ? is almost white behind the subtitle, so only the letters' black outline sets them off. Checked at 6x: no line runs
   through the letters there or on GAME OVER;
+- title menu: the selected row (STORY) wobbles, so its letters are squeezed; the original's top row does the same;
+- the white flash over the opening logo (same frames in the original); the small orange mark at Tuxedo Mask's jacket on GAME
+  OVER is a button;
 - scrolling movies (`ruins_*`, `story_intro`): lines cut at the top or bottom edge of the picture are scrolling in or out;
 - "Vocals ?" in the credits: the original says 歌 ？;
 - credits pages mid-fade; the first frames of a movie as coloured noise; a sheet's plain purple cells (empty places);
