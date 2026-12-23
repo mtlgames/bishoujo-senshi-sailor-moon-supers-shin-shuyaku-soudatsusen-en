@@ -21,7 +21,7 @@ class Files(unittest.TestCase):
             for r in script.read(path.name):
                 ids.append(r["id"])
                 self.assertEqual(list(r), script.COLUMNS, path.name)
-                self.assertTrue(r["jp"] and r["speaker"] and r["box"], r["id"])
+                self.assertTrue(r["jp"] and r["box"] and (r["speaker"] or r["box"] == "gfx"), r["id"])
                 self.assertRegex(r["jp"].replace("[n]", ""), r"^[^\[\]]+$", r["id"])
         self.assertEqual(len(ids), len(set(ids)))
 

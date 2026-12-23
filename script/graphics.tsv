@@ -1,0 +1,272 @@
+id	speaker	box	max	jp	en
+G01_over		gfx		美少女戦士	Pretty Guardian
+G01_sub		gfx		真・主役争奪戦	The True Battle for the Lead
+G01_copy		gfx		© 武内直子・講談社・テレビ朝日・東映動画	© Naoko Takeuchi, Kodansha, TV Asahi, Toei Animation
+G03_TMO		gfx		セーラームーン	Sailor Moon
+G03_TCH		gfx		セーラーちびムーン	Sailor Chibi Moon
+G03_TJP		gfx		セーラージュピター	Sailor Jupiter
+G03_TMC		gfx		セーラーマーキュリー	Sailor Mercury
+G03_TMR		gfx		セーラーマーズ	Sailor Mars
+G03_TVI		gfx		セーラーヴィーナス	Sailor Venus
+G04		gfx		主役争奪戦	STORY
+G05		gfx		VSモード	VERSUS
+G06		gfx		練習モード	PRACTICE
+G07		gfx		オプション	OPTIONS
+G08_1		gfx		難易度時間設定	Difficulty & Time
+G08_2		gfx		サウンド	Sound
+G08_3		gfx		キー設定	Controls
+G09_1		gfx		かんたんオートの説明	Easy Auto Help
+G09_2		gfx		マニュアル	Manual
+G10_01		gfx		パンチ弱	Light Punch
+G10_02		gfx		パンチ強	Heavy Punch
+G10_03		gfx		キック弱	Light Kick
+G10_04		gfx		キック強	Heavy Kick
+G10_05		gfx		難易度:	Difficulty:
+G10_06		gfx		時間:	Time:
+G10_07		gfx		サウンド:	Sound:
+G10_08		gfx		BGM:	Music:
+G10_09		gfx		VOICE:	Voice:
+G10_10		gfx		なかよし	Friendly
+G10_11		gfx		かんたん	Easy
+G10_12		gfx		ふつう	Normal
+G10_13		gfx		むずかしい	Hard
+G10_14		gfx		なし(∞)	No Limit
+G10_15		gfx		99秒	99 seconds
+G10_16		gfx		60秒	60 seconds
+G10_17		gfx		30秒	30 seconds
+G10_18		gfx		モノラル	Mono
+G10_19		gfx		ステレオ	Stereo
+G11_A		gfx		必殺技A	Special A
+G11_A2		gfx		L1ボタン+[n](弱or強ボタン)	L1 + Light[n]or Heavy
+G11_B		gfx		必殺技B	Special B
+G11_B2		gfx		L2ボタン+[n](弱or強ボタン)	L2 + Light[n]or Heavy
+G11_C		gfx		必殺技C	Special C
+G11_C2		gfx		R1ボタン+[n](弱or強ボタン)	R1 + Light[n]or Heavy
+G11_S		gfx		超必殺技	Super
+G11_S2		gfx		R2ボタン+[n](強ボタン)	R2 + Heavy
+G11_light		gfx		弱ボタン	Light
+G11_heavy		gfx		強ボタン	Heavy
+G11_help		gfx		LボタンまたはRボタンと弱ボタンまたは強ボタンを[n]同時に押してね！[n]必殺技や超必殺技をかんたんに出せるよ	Press an L or R button together with[n]a Light or Heavy button to perform[n]special and super special moves easily!
+G12		gfx		マニュアル?	Manual?
+G13		gfx		オート?	Auto?
+G14_1		gfx		パンチ	Punch
+G14_2		gfx		キック	Kick
+G14_3		gfx		投げ技	Throw
+G14_4		gfx		防御	Defense
+G14_5		gfx		体力	Health
+G14_6		gfx		おちゃめ	Playful
+G14_7		gfx		必殺技	Specials
+G14_8		gfx		超必殺技	Super
+G15		gfx		のこり	Points
+G16		gfx		終了	Done
+G17_01		gfx		スーパーセーラームーン	Super Sailor Moon
+G17_02		gfx		スーパーセーラーちびムーン	Super Sailor Chibi Moon
+G17_03		gfx		セーラーマーズ	Sailor Mars
+G17_04		gfx		セーラーマーキュリー	Sailor Mercury
+G17_05		gfx		セーラーヴィーナス	Sailor Venus
+G17_06		gfx		セーラージュピター	Sailor Jupiter
+G17_07		gfx		セーラーウラヌス	Sailor Uranus
+G17_08		gfx		セーラーネプチューン	Sailor Neptune
+G17_09		gfx		セーラープルート	Sailor Pluto
+G17_10		gfx		セーラーサターン	Sailor Saturn
+stf01_h_102		gfx		【原作】	Original Story
+stf01_c_120		gfx		武内 直子	Naoko Takeuchi
+stf02_h_016		gfx		【声の出演】	Voice Cast
+stf02_c_042		gfx		スーパーセーラームーン	Super Sailor Moon
+stf02_p_058		gfx		月野 うさぎ|三石 琴乃	Usagi Tsukino|Kotono Mitsuishi
+stf02_c_090		gfx		スーパーセーラーちびムーン	Super Sailor Chibi Moon
+stf02_p_106		gfx		ちびうさ|荒木 香恵	Chibiusa|Kae Araki
+stf02_c_138		gfx		タキシード仮面	Tuxedo Mask
+stf02_p_154		gfx		地場 衛|古谷 徹	Mamoru Chiba|Toru Furuya
+stf02_c_186		gfx		セーラーマーズ	Sailor Mars
+stf02_p_202		gfx		火野 レイ|富沢 美智恵	Rei Hino|Michie Tomizawa
+stf03_h_016		gfx		【声の出演】	Voice Cast
+stf03_c_046		gfx		セーラーマーキュリー	Sailor Mercury
+stf03_p_062		gfx		水野 亜美|久川 綾	Ami Mizuno|Aya Hisakawa
+stf03_c_094		gfx		セーラージュピター	Sailor Jupiter
+stf03_p_110		gfx		木野 まこと|篠原 恵美	Makoto Kino|Emi Shinohara
+stf03_c_142		gfx		セーラーヴィーナス	Sailor Venus
+stf03_p_158		gfx		愛野 美奈子|深見 梨加	Minako Aino|Rika Fukami
+stf03_p_190		gfx		ルナ|潘 恵子	Luna|Keiko Han
+stf04_h_016		gfx		【声の出演】	Voice Cast
+stf04_p_046		gfx		アルテミス|高戸 靖広	Artemis|Yasuhiro Takato
+stf04_p_078		gfx		ダイアナ|西原 久美子	Diana|Kumiko Nishihara
+stf04_c_110		gfx		セーラーサターン	Sailor Saturn
+stf04_p_126		gfx		土萠 ほたる|皆口 裕子	Hotaru Tomoe|Yuko Minaguchi
+stf04_c_158		gfx		セーラーウラヌス	Sailor Uranus
+stf04_p_174		gfx		天王 はるか|緒方 恵美	Haruka Tenoh|Megumi Ogata
+stf05_h_016		gfx		【声の出演】	Voice Cast
+stf05_c_046		gfx		セーラーネプチューン	Sailor Neptune
+stf05_p_062		gfx		海王 みちる|勝生 真沙子	Michiru Kaioh|Masako Katsuki
+stf05_c_094		gfx		セーラープルート	Sailor Pluto
+stf05_p_110		gfx		冥王 せつな|川島 千代子	Setsuna Meioh|Chiyoko Kawashima
+stf06_h_020		gfx		【主題歌】	Theme Song
+stf06_c_040		gfx		「ムーンライト伝説」	"Moonlight Densetsu"
+stf06_p_066		gfx		作詞|小田 佳奈子	Lyrics|Kanako Oda
+stf06_p_082		gfx		作曲|小諸 鉄矢	Music|Tetsuya Komoro
+stf06_p_098		gfx		編曲|林 有三	Arrangement|Yuzo Hayashi
+stf06_p_114		gfx		プレイステーション版編曲|有澤 孝紀	PlayStation Arrangement|Takanori Arisawa
+stf06_p_130		gfx		歌|？	Vocals|?
+stf06_h_156		gfx		【サウンドスタッフ】	Sound Staff
+stf06_c_174		gfx		株式会社フロム・サーティ	From Thirty Co., Ltd.
+stf06_p_190		gfx		作曲・編曲|有澤 孝紀	Music & Arrangement|Takanori Arisawa
+stf07_h_016		gfx		【ゲームスタッフ】	Game Staff
+stf07_h_050		gfx		エグゼクティブプロデューサー	Executive Producer
+stf07_c_066		gfx		佐藤 雅幸	Masayuki Sato
+stf07_h_088		gfx		チーフ	Chief
+stf07_c_104		gfx		鴇田 芳樹	Yoshiki Tokita
+stf07_h_126		gfx		メインプロデューサー	Main Producer
+stf07_c_142		gfx		岡本 吉弘 (おかP)	Yoshihiro Okamoto (Oka-P)
+stf07_h_164		gfx		プランニングアドバイザー	Planning Adviser
+stf07_c_180		gfx		湯野 譲司	Joji Yuno
+stf08_h_016		gfx		【ゲームスタッフ】	Game Staff
+stf08_h_050		gfx		ディレクター	Director
+stf08_c_066		gfx		市川 和弘	Kazuhiro Ichikawa
+stf08_h_088		gfx		プログラマー	Programmer
+stf08_c_104		gfx		浦田 利也	Toshiya Urata
+stf08_h_126		gfx		サウンドプログラマー	Sound Programmer
+stf08_c_142		gfx		塩田 信之	Nobuyuki Shioda
+stf08_h_164		gfx		監修	Supervisor
+stf08_c_180		gfx		ジェネラル渡辺	General Watanabe
+stf09_h_016		gfx		【ゲームスタッフ】	Game Staff
+stf09_h_044		gfx		デザイナー	Designers
+stf09_p_062		gfx		梅桜 榎椛|えいみー	Kaka Umezakura|Amy
+stf09_p_078		gfx		加藤 有美|きたじ	Yumi Kato|Kitaji
+stf09_p_094		gfx		栗原 映子|佐藤 裕介	Eiko Kurihara|Yusuke Sato
+stf09_p_110		gfx		中島 和恵|ベル坊	Kazue Nakajima|Bell-bo
+stf09_p_126		gfx		穂摘 鞘迦|松原 順	Sayaka Hozumi|Jun Matsubara
+stf09_p_142		gfx		マー坊|	Mabo|
+stf09_h_168		gfx		アシスタント	Assistants
+stf09_p_186		gfx		北田 直毅|木村 和靖	Naoki Kitada|Kazuyasu Kimura
+stf10_h_012		gfx		【CGムービー・モーションキャプチャースタッフ】	CG Movie & Motion Capture Staff
+stf10_h_034		gfx		モーションアクトレス	Motion Actress
+stf10_c_050		gfx		日野 綾子	Ayako Hino
+stf10_c_078		gfx		株式会社ビィジュアルサイエンス研究所	Visual Science Laboratory, Inc.
+stf10_h_100		gfx		【3Dデザイン・アニメーションスタッフ】	3D Design & Animation Staff
+stf10_p_118		gfx		丸 義則|中一 太志	Yoshinori Maru|Futoshi Nakaichi
+stf10_p_134		gfx		亘理 明生|宮崎 健太郎	Akio Watari|Kentaro Miyazaki
+stf10_p_150		gfx		松田 信二|村上 大	Shinji Matsuda|Dai Murakami
+stf10_p_166		gfx		室 隆之|	Takayuki Muro|
+stf10_h_194		gfx		モーションキャプチャー・エンジニア	Motion Capture Engineers
+stf10_p_212		gfx		小野 信良|棟方 さくら	Nobuyoshi Ono|Sakura Munakata
+stf11_h_016		gfx		【3Dデザイン・アニメーションスタッフ】	3D Design & Animation Staff
+stf11_h_040		gfx		プログラマー	Programmer
+stf11_c_056		gfx		伊井澤 静夫	Shizuo Iizawa
+stf11_h_084		gfx		オープニングアニメーション スクリプトライター	Opening Animation Scriptwriter
+stf11_c_100		gfx		岸 虎次郎	Torajiro Kishi
+stf11_h_136		gfx		オープニングアニメーション・ディレクター	Opening Animation Director
+stf11_c_152		gfx		澤井 幸次	Koji Sawai
+stf11_h_188		gfx		プロダクションマネージャー	Production Manager
+stf11_c_204		gfx		猪谷 公彦	Kimihiko Inotani
+stf12_h_068		gfx		オープニングアニメーション・キャラクターアニメーション	Opening Character Animation
+stf12_c_086		gfx		株式会社ビィジュアルサイエンス研究所	Visual Science Laboratory, Inc.
+stf12_h_134		gfx		モーションデータ収録	Motion Data Recording
+stf12_c_152		gfx		モーションキャプチャースタジオ"DYNAMO"	Motion Capture Studio "DYNAMO"
+stf13_h_028		gfx		【パブリシティー】	Publicity
+stf13_c_044		gfx		笹野井 隆広	Takahiro Sasanoi
+stf13_h_076		gfx		【スーパーバイザー】	Supervisor
+stf13_c_092		gfx		小佐野 文雄	Fumio Osano
+stf13_h_122		gfx		【スペシャルサンクス】	Special Thanks
+stf13_p_140		gfx		望月 克己|木戸 睦	Katsumi Mochizuki|Mutsumi Kido
+stf13_p_156		gfx		近藤 憲二郎|松下 眞子	Kenjiro Kondo|Mako Matsushita
+stf13_p_172		gfx		池ヶ谷 崇志|西山 光夫	Takashi Ikegaya|Mitsuo Nishiyama
+stf13_p_188		gfx		前嶋 潤|	Jun Maejima|
+stf14_h_030		gfx		【協力】	In Cooperation with
+stf14_c_050		gfx		株式会社講談社 なかよし編集部	Kodansha Ltd., Nakayoshi Editorial Department
+stf14_c_066		gfx		東映動画株式会社	Toei Animation Co., Ltd.
+stf14_h_114		gfx		【制作】	Production
+stf14_c_132		gfx		株式会社エンジェル	Angel Co., Ltd.
+G20_right		gfx		(右向き[n]の場合)	(facing[n]right)
+PMN_name		gfx		セーラームーン	Sailor Moon
+PMN_1		gfx		ムーン・ティアラ・アクション	Moon Tiara Action
+PMN_1b		gfx		パンチ	Punch
+PMN_2		gfx		ムーン・スパイラル・ハート・アタック	Moon Spiral Heart Attack
+PMN_2b		gfx		キック	Kick
+PMN_3		gfx		お願い！銀水晶！！	Please! Silver Crystal!!
+PMN_3b		gfx		パンチ	Punch
+PMN_4		gfx		ムーン・ゴージャス・メディテイション	Moon Gorgeous Meditation
+PMN_4b		gfx		強パンチ	Heavy[n]Punch
+PCB_name		gfx		セーラーちびムーン	Sailor Chibi Moon
+PCB_1		gfx		ルナピー・アタック	Luna-P Attack
+PCB_1b		gfx		パンチ	Punch
+PCB_2		gfx		ピンク・シュガー・ハート・アタック	Pink Sugar Heart Attack
+PCB_2b		gfx		パンチ	Punch
+PCB_3		gfx		スウィンギング・マシュマロ	Swinging Marshmallow
+PCB_3a		gfx		ジャンプ中	While[n]jumping
+PCB_3b		gfx		キック	Kick
+PCB_4		gfx		トゥインクル・エール	Twinkle Yell
+PCB_4b		gfx		強パンチ	Heavy[n]Punch
+PJP_name		gfx		セーラージュピター	Sailor Jupiter
+PJP_1		gfx		シュープリーム・サンダー	Supreme Thunder
+PJP_1b		gfx		パンチ	Punch
+PJP_2		gfx		スパークリング・ワイド・プレッシャー	Sparkling Wide Pressure
+PJP_2b		gfx		パンチ	Punch
+PJP_3		gfx		ジュピター・ダブル・アクセル	Jupiter Double Axel
+PJP_3b		gfx		キック	Kick
+PJP_4		gfx		ジュピター・オーク・エボリューション	Jupiter Oak Evolution
+PJP_4b		gfx		強パンチ	Heavy[n]Punch
+PMC_name		gfx		セーラーマーキュリー	Sailor Mercury
+PMC_1		gfx		シャボン・スプレー	Bubble Spray
+PMC_1b		gfx		パンチ	Punch
+PMC_2		gfx		シャイン・アクア・イリュージョン	Shine Aqua Illusion
+PMC_2b		gfx		パンチ	Punch
+PMC_3		gfx		リバース・ブレイク・ステップ	Reverse Break Step
+PMC_3b		gfx		キック	Kick
+PMC_4		gfx		マーキュリー・アクア・ラプソディー	Mercury Aqua Rhapsody
+PMC_4b		gfx		強パンチ	Heavy[n]Punch
+PMZ_name		gfx		セーラーマーズ	Sailor Mars
+PMZ_1		gfx		ファイヤー・ソウル	Fire Soul
+PMZ_1b		gfx		パンチ	Punch
+PMZ_2		gfx		バーニング・マンダラー	Burning Mandala
+PMZ_2b		gfx		パンチ	Punch
+PMZ_3		gfx		ファイヤー・ヒール・ドロップ	Fire Heel Drop
+PMZ_3b		gfx		キック	Kick
+PMZ_4		gfx		マーズ・フレイム・スナイパー	Mars Flame Sniper
+PMZ_4b		gfx		強パンチ	Heavy[n]Punch
+PVI_name		gfx		セーラーヴィーナス	Sailor Venus
+PVI_1		gfx		クレッセント・ビーム	Crescent Beam
+PVI_1b		gfx		パンチ	Punch
+PVI_2		gfx		ヴィーナス・ラブミー・チェーン	Venus Love-Me Chain
+PVI_2b		gfx		パンチ	Punch
+PVI_3		gfx		ヴィーナス・ウインク・チェーンソード	Venus Wink Chain Sword
+PVI_3b		gfx		キック	Kick
+PVI_4		gfx		ヴィーナス・ラブ&ビューティーショック	Venus Love and Beauty Shock
+PVI_4b		gfx		強パンチ	Heavy[n]Punch
+PPU_name		gfx		セーラープルート	Sailor Pluto
+PPU_1		gfx		デッド・スクリーム	Dead Scream
+PPU_1b		gfx		パンチ	Punch
+PPU_2		gfx		アクション・スピンスター	Action Spin Star
+PPU_2b		gfx		パンチ	Punch
+PPU_3		gfx		クロノス・タイフーン	Chronos Typhoon
+PPU_3b		gfx		強パンチ	Heavy[n]Punch
+PNE_name		gfx		セーラーネプチューン	Sailor Neptune
+PNE_1		gfx		ディープ・サブマージ	Deep Submerge
+PNE_1b		gfx		パンチ	Punch
+PNE_2		gfx		スプラッシュ・エッジ	Splash Edge
+PNE_2b		gfx		パンチ	Punch
+PNE_3		gfx		サブマリン・リフレクション	Submarine Reflection
+PNE_3b		gfx		強パンチ	Heavy[n]Punch
+PUR_name		gfx		セーラーウラヌス	Sailor Uranus
+PUR_1		gfx		ワールド・シェイキング	World Shaking
+PUR_1b		gfx		パンチ	Punch
+PUR_2		gfx		ウラヌス・ワールド・アタック	Uranus World Attack
+PUR_2b		gfx		パンチ	Punch
+PUR_3		gfx		スペース・ソード・ブラスター	Space Sword Blaster
+PUR_3b		gfx		強パンチ	Heavy[n]Punch
+PST_name		gfx		セーラーサターン	Sailor Saturn
+PST_1		gfx		デスリボン・レボリューション	Death Reborn Revolution
+PST_1b		gfx		パンチ	Punch
+PST_2		gfx		サイレンス・ウォール	Silence Wall
+PST_2b		gfx		キック	Kick
+PST_3		gfx		サイレンス・グレイブ・サプライズ	Silence Glaive Surprise
+PST_3b		gfx		強パンチ	Heavy[n]Punch
+G21_01		gfx		セーラームーン	Sailor Moon
+G21_02		gfx		セーラーマーキュリー	Sailor Mercury
+G21_03		gfx		セーラーマーズ	Sailor Mars
+G21_04		gfx		セーラージュピター	Sailor Jupiter
+G21_05		gfx		セーラーヴィーナス	Sailor Venus
+G21_06		gfx		セーラーちびムーン	Sailor Chibi Moon
+G21_07		gfx		セーラープルート	Sailor Pluto
+G21_08		gfx		セーラーネプチューン	Sailor Neptune
+G21_09		gfx		セーラーウラヌス	Sailor Uranus
+G21_10		gfx		セーラーサターン	Sailor Saturn

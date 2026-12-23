@@ -1,68 +1,68 @@
 id	speaker	box	max	jp	en
-OPHI_01	Sailor Moon	scroll		『ちっ・ちっ・ちょっと～っ！[n]なんで、今さら主役を決め[n]なくっちゃいけないのよ～っっ！！』	
-OPHI_02	Sailor Chibi Moon	scroll		『そんなの、セーラームーンが、[n]ドジだからに決まってんじゃない』	
-OPHI_03	Sailor Moon	scroll		『なんですって！ちびムーン！！』	
-OPHI_04	Sailor Venus	scroll		『そうよ！あたしみたいに、もと[n]セーラーＶとして主役を張ってた[n]スーパー・アイドルがいるって[n]言うのに、納得いかないわ！』	
-OPHI_05	Sailor Moon	scroll		『なによ、なによ、あたしのどこが[n]いけないって言うのよぉぉ～っ！』	
-OPHI_06	Sailor Mars	scroll		『・・・まったくあんたっては、いつ[n]までたってもドジで、のろまで、[n]泣き虫なんだからっ・・・少しは[n]頭冷やしなさいよっっ！！』	
-OPHI_07	Sailor Moon	scroll		『☆○△・・・！！！』	
-OPHI_08	Sailor Jupiter	scroll		『まあ、このへんで、真の実力者が[n]誰なのか・・・はっきりさせて[n]おくのも悪くないよね』	
-OPHI_09	Sailor Moon	scroll		『そんなぁぁ・・・！』	
-OPHI_10	Sailor Mercury	scroll		『・・・でもね、セーラームーン[n]主役争奪戦って言うけれど、[n]今後の敵に備えるためのいい訓練[n]にもなることだし・・・[n]悪くないことだと思うよ』	
-OPHI_11	Sailor Moon	scroll		『あぁん！セーラーマーキュリー[n]までぇ・・・うわ～ん！[n]ひどい、ひどい！そんなのみんなの[n]陰謀よぉ～！』	
-OPHI_12	Sailor Chibi Moon	scroll		『も～、いつまでもぐだぐだ言って[n]るんじゃないの！さあ、みんな[n]準備はい～い？』	
-OPHI_13	Sailor Mars	scroll		『手加減なしでいくから、こころ[n]してかかってらっしゃい！』	
-OPHI_14	Sailor Jupiter	scroll		『力くらべだったら、[n]負けないよっ！』	
-OPHI_15	Sailor Venus	scroll		『これでこのセーラーヴィーナス[n]ちゃんが、いっきにスター・[n]ダムにのし上がるってわけねっ』	
-OPHI_16	Sailor Mercury	scroll		『みんなの実力アップのためにも[n]がんばるわ』	
-OPHI_17	Sailor Moon	scroll		『もういいわよ、みんな、[n]わかったわよぉっっ！！もう、[n]こうなったら、本来の主役の[n]名誉をかけて全力を尽くして[n]戦うわ！！』	
-OPHI_18	Sailor Moon	scroll		『・・・でもピンチになったら、[n]助けに来てね、タキシード仮面様』	
-OPHI_19	Everyone	scroll		『いーかげんにしなさい！！！』	
-MO_01	Sailor Moon	scroll		『なんだかんだいっても[n]やっぱ私が、主役・・・』	
-MO_02	Sailor Uranus	scroll		『セーラームーン！！』	
-MO_03	Sailor Moon	scroll		『プルート、ウラヌス、[n]ネプチューン、サターン』	
-MO_04	Sailor Uranus	scroll		『どうやら、僕たちは君のこと[n]少しみくびっていたようだな』	
-MO_05	Sailor Neptune	scroll		『そうね、あなたがここまで[n]勝ち進んでくるなんて』	
-MO_06	Sailor Pluto	scroll		『さすが、プリンセスと言うところ[n]ですか』	
-MO_07	Sailor Moon	scroll		『なによなによみんなして～[n]これでも私は主役なんですからね』	
-MO_08	Sailor Neptune	scroll		『主役の力を確かめさせて[n]いただくわ』	
-MO_09	Sailor Uranus	scroll		『主役でいたければ僕たちを倒す[n]ことだな』	
-MO_10	Sailor Saturn	scroll		『勝ちたければ自分を信じること[n]です』	
-MO_11	Sailor Moon	scroll		『そんな～』	
-CH_01	Sailor Pluto	scroll		『スモールレディ、よくここまで[n]勝ちぬいてきましたね』	
-CH_02	Sailor Saturn	scroll		『すごいわ、ちびムーン』	
-CH_03	Sailor Chibi Moon	scroll		『プー！　サターン、どうすこし[n]は見直した？』	
-CH_04	Sailor Uranus	scroll		『おちびちゃんにしては、上出来[n]だな』	
-CH_05	Sailor Pluto	scroll		『そのとうりですわ』	
-CH_06	Sailor Neptune	scroll		『どうかしら、こんどは、私たち[n]と戦ってみませんこと？』	
-CH_07	Sailor Chibi Moon	scroll		『やる！やる！　でも、私が勝って[n]も文句いいっこ無しだかんね』	
-CH_08	Sailor Pluto	scroll		『わかっていますよ、[n]スモールレディ』	
-CH_09	Sailor Uranus	scroll		『お手柔らかにたのむぜ、[n]おちびちゃん』	
-VI_01	Sailor Neptune	scroll		『ようやく私たちの出番[n]らしいですわ』	
-VI_02	Sailor Uranus	scroll		『待ちくたびれたな』	
-VI_03	Sailor Venus	scroll		『ちょっ・ちょっとあなた達、[n]まさかあたしと戦うなんていわ[n]ないわよねぇ！』	
-VI_04	Sailor Neptune	scroll		『そのとうりですわ』	
-VI_05	Sailor Venus	scroll		『ガガーン！　そんな～[n]ヒロインとなるあたしの夢が～[n]あたしの時代が～　　あぁぁ～』	
-VI_06	Sailor Pluto	scroll		『私たちでは、不服ですか？』	
-VI_07	Sailor Venus	scroll		『そ～いうんじゃなくて』	
-VI_08	Sailor Saturn	scroll		『安心してください。[n]てをぬいたりしませんから』	
-VI_09	Sailor Venus	scroll		『だからぁ・・・も～[n]こうなったら当たって砕けろよ！』	
-VI_10	Sailor Venus	scroll		『ひとりずつお相手してあげるわ！』	
-MR_01	Sailor Uranus	scroll		『僕たちも仲間にいれて[n]くれないかな』	
-MR_02	Sailor Mars	scroll		『え～　ウラヌス達も私と戦うの～』	
-MR_03	Sailor Neptune	scroll		『当然ですわ』	
-MR_04	Sailor Pluto	scroll		『私たちもセーラー戦士、この[n]戦いに参加する権利があります』	
-MR_05	Sailor Uranus	scroll		『主役というポストに興味も[n]あるしな』	
-MR_06	Sailor Mars	scroll		『え～い　こうなったら[n]みんなまとめて』	
-MR_07	Sailor Mars	scroll		『火星にかわって、せっかんよ』	
-JP_01	Sailor Uranus	scroll		『なかなかやるな』	
-JP_02	Sailor Pluto	scroll		『でも、その程度じゃ主役は[n]つとまりませんわ』	
-JP_03	Sailor Jupiter	scroll		『なんだって？　おもしろい、[n]なら試してみようじゃないか』	
-JP_04	Sailor Pluto	scroll		『いいでしょう、あなたが[n]それをのぞむなら』	
-JP_05	Sailor Jupiter	scroll		『なめてかかると痛い目みるよ』	
-JP_06	Sailor Pluto	scroll		『では、はじめましょう』	
-MC_01	Sailor Neptune	scroll		『たいしたものね、[n]セーラーマーキュリー』	
-MC_02	Sailor Mercury	scroll		『あなた達も戦うのね』	
-MC_03	Sailor Neptune	scroll		『一度あなたとおてあわせ[n]したかったの』	
-MC_04	Sailor Mercury	scroll		『私もよ、勝つ確率は低いけど[n]全力で戦うわ』	
-MC_05	Sailor Uranus	scroll		『勝つか負けるかは、やってみなけ[n]りゃわからないさ』	
+OPHI_01	Sailor Moon	scroll		『ちっ・ちっ・ちょっと～っ！[n]なんで、今さら主役を決め[n]なくっちゃいけないのよ～っっ！！』	W-W-Wait a minute! Why do we have to pick a lead after all this time!?
+OPHI_02	Sailor Chibi Moon	scroll		『そんなの、セーラームーンが、[n]ドジだからに決まってんじゃない』	Because you're a klutz, Sailor Moon. Isn't it obvious?
+OPHI_03	Sailor Moon	scroll		『なんですって！ちびムーン！！』	What did you say, Chibi Moon!?
+OPHI_04	Sailor Venus	scroll		『そうよ！あたしみたいに、もと[n]セーラーＶとして主役を張ってた[n]スーパー・アイドルがいるって[n]言うのに、納得いかないわ！』	She's right! Here I am, a super idol who's already had the starring role as Sailor V! I just can't accept this!
+OPHI_05	Sailor Moon	scroll		『なによ、なによ、あたしのどこが[n]いけないって言うのよぉぉ～っ！』	Oh, come on! What's so wrong with meee!?
+OPHI_06	Sailor Mars	scroll		『・・・まったくあんたっては、いつ[n]までたってもドジで、のろまで、[n]泣き虫なんだからっ・・・少しは[n]頭冷やしなさいよっっ！！』	Honestly, you never change! Always a klutz, a slowpoke and a crybaby... Go cool your head for once!!
+OPHI_07	Sailor Moon	scroll		『☆○△・・・！！！』	Wha... Why, you... Grrr...!!!
+OPHI_08	Sailor Jupiter	scroll		『まあ、このへんで、真の実力者が[n]誰なのか・・・はっきりさせて[n]おくのも悪くないよね』	Well, it might not be a bad idea to settle who's really the strongest here.
+OPHI_09	Sailor Moon	scroll		『そんなぁぁ・・・！』	Oh, nooo...!
+OPHI_10	Sailor Mercury	scroll		『・・・でもね、セーラームーン[n]主役争奪戦って言うけれど、[n]今後の敵に備えるためのいい訓練[n]にもなることだし・・・[n]悪くないことだと思うよ』	But you know, Sailor Moon, they may call it the Battle for the Lead, but it's also good training for facing the enemies to come... I don't think it's a bad idea.
+OPHI_11	Sailor Moon	scroll		『あぁん！セーラーマーキュリー[n]までぇ・・・うわ～ん！[n]ひどい、ひどい！そんなのみんなの[n]陰謀よぉ～！』	Aww! Not you too, Sailor Mercury... Waaah! Meanies! You're all in on it! It's a conspiracy!
+OPHI_12	Sailor Chibi Moon	scroll		『も～、いつまでもぐだぐだ言って[n]るんじゃないの！さあ、みんな[n]準備はい～い？』	Oh, quit your whining already! Okay, everyone, are you ready?
+OPHI_13	Sailor Mars	scroll		『手加減なしでいくから、こころ[n]してかかってらっしゃい！』	I won't be holding back, so brace yourselves and come at me!
+OPHI_14	Sailor Jupiter	scroll		『力くらべだったら、[n]負けないよっ！』	If it's a contest of strength, I'm not losing!
+OPHI_15	Sailor Venus	scroll		『これでこのセーラーヴィーナス[n]ちゃんが、いっきにスター・[n]ダムにのし上がるってわけねっ』	And so, Sailor Venus-chan shoots straight to stardom!
+OPHI_16	Sailor Mercury	scroll		『みんなの実力アップのためにも[n]がんばるわ』	I'll do my best, so that we can all improve.
+OPHI_17	Sailor Moon	scroll		『もういいわよ、みんな、[n]わかったわよぉっっ！！もう、[n]こうなったら、本来の主役の[n]名誉をかけて全力を尽くして[n]戦うわ！！』	Oh, fine! I get it, you guys, I get it!! If that's how it is, I'll fight with all I've got for my honor as the rightful lead!!
+OPHI_18	Sailor Moon	scroll		『・・・でもピンチになったら、[n]助けに来てね、タキシード仮面様』	...But if I get in trouble, come and save me, okay, Tuxedo Mask-sama?
+OPHI_19	Everyone	scroll		『いーかげんにしなさい！！！』	Oh, give it a rest!!!
+MO_01	Sailor Moon	scroll		『なんだかんだいっても[n]やっぱ私が、主役・・・』	Say what you like, I'm still the lead...
+MO_02	Sailor Uranus	scroll		『セーラームーン！！』	Sailor Moon!!
+MO_03	Sailor Moon	scroll		『プルート、ウラヌス、[n]ネプチューン、サターン』	Pluto, Uranus, Neptune, Saturn!
+MO_04	Sailor Uranus	scroll		『どうやら、僕たちは君のこと[n]少しみくびっていたようだな』	Looks like we underestimated you a little.
+MO_05	Sailor Neptune	scroll		『そうね、あなたがここまで[n]勝ち進んでくるなんて』	Indeed. Who would have thought you would make it this far?
+MO_06	Sailor Pluto	scroll		『さすが、プリンセスと言うところ[n]ですか』	That is our Princess for you, I suppose.
+MO_07	Sailor Moon	scroll		『なによなによみんなして～[n]これでも私は主役なんですからね』	Why's everybody ganging up on me? I'm the lead, I'll have you know!
+MO_08	Sailor Neptune	scroll		『主役の力を確かめさせて[n]いただくわ』	Then allow us to test the power of the lead.
+MO_09	Sailor Uranus	scroll		『主役でいたければ僕たちを倒す[n]ことだな』	If you want to stay the lead, you'll have to beat us.
+MO_10	Sailor Saturn	scroll		『勝ちたければ自分を信じること[n]です』	If you wish to win, believe in yourself.
+MO_11	Sailor Moon	scroll		『そんな～』	Aww, no waaay...
+CH_01	Sailor Pluto	scroll		『スモールレディ、よくここまで[n]勝ちぬいてきましたね』	Small Lady, you have done well to win your way this far.
+CH_02	Sailor Saturn	scroll		『すごいわ、ちびムーン』	You were amazing, Chibi Moon.
+CH_03	Sailor Chibi Moon	scroll		『プー！　サターン、どうすこし[n]は見直した？』	Puu! Saturn! So, are you a little impressed with me now?
+CH_04	Sailor Uranus	scroll		『おちびちゃんにしては、上出来[n]だな』	Not bad at all for a little squirt.
+CH_05	Sailor Pluto	scroll		『そのとうりですわ』	Quite so.
+CH_06	Sailor Neptune	scroll		『どうかしら、こんどは、私たち[n]と戦ってみませんこと？』	What do you say? Would you care to fight us next?
+CH_07	Sailor Chibi Moon	scroll		『やる！やる！　でも、私が勝って[n]も文句いいっこ無しだかんね』	Yeah! Let's do it! But no complaining when I win, 'kay?
+CH_08	Sailor Pluto	scroll		『わかっていますよ、[n]スモールレディ』	Of course, Small Lady.
+CH_09	Sailor Uranus	scroll		『お手柔らかにたのむぜ、[n]おちびちゃん』	Go easy on us, squirt.
+VI_01	Sailor Neptune	scroll		『ようやく私たちの出番[n]らしいですわ』	It seems our turn has come at last.
+VI_02	Sailor Uranus	scroll		『待ちくたびれたな』	Got tired of waiting.
+VI_03	Sailor Venus	scroll		『ちょっ・ちょっとあなた達、[n]まさかあたしと戦うなんていわ[n]ないわよねぇ！』	W-Wait, you guys. You're not saying you're going to fight me, are you!?
+VI_04	Sailor Neptune	scroll		『そのとうりですわ』	That is exactly what we are saying.
+VI_05	Sailor Venus	scroll		『ガガーン！　そんな～[n]ヒロインとなるあたしの夢が～[n]あたしの時代が～　　あぁぁ～』	Whaaat!? Nooo... My dream of being the heroine... My era... Aaah...
+VI_06	Sailor Pluto	scroll		『私たちでは、不服ですか？』	Are we not good enough for you?
+VI_07	Sailor Venus	scroll		『そ～いうんじゃなくて』	Th-That's not what I meant...
+VI_08	Sailor Saturn	scroll		『安心してください。[n]てをぬいたりしませんから』	Please do not worry. We will not hold back.
+VI_09	Sailor Venus	scroll		『だからぁ・・・も～[n]こうなったら当たって砕けろよ！』	What I'm saying is... Oh, forget it! It's do or die now!
+VI_10	Sailor Venus	scroll		『ひとりずつお相手してあげるわ！』	I'll take you on one at a time!
+MR_01	Sailor Uranus	scroll		『僕たちも仲間にいれて[n]くれないかな』	Mind letting us in on the fun?
+MR_02	Sailor Mars	scroll		『え～　ウラヌス達も私と戦うの～』	Whaaat? You and the others want to fight me too, Uranus?
+MR_03	Sailor Neptune	scroll		『当然ですわ』	But of course.
+MR_04	Sailor Pluto	scroll		『私たちもセーラー戦士、この[n]戦いに参加する権利があります』	We are Sailor Guardians as well. We have the right to take part in this battle.
+MR_05	Sailor Uranus	scroll		『主役というポストに興味も[n]あるしな』	Besides, I'm curious about this whole "lead" thing.
+MR_06	Sailor Mars	scroll		『え～い　こうなったら[n]みんなまとめて』	Ooh, fine! Then I'll take you all on together...
+MR_07	Sailor Mars	scroll		『火星にかわって、せっかんよ』	In the name of Mars, I'll chastise you!
+JP_01	Sailor Uranus	scroll		『なかなかやるな』	You're pretty good.
+JP_02	Sailor Pluto	scroll		『でも、その程度じゃ主役は[n]つとまりませんわ』	But at that level, you could never serve as the lead.
+JP_03	Sailor Jupiter	scroll		『なんだって？　おもしろい、[n]なら試してみようじゃないか』	What was that? Fine by me! Let's put it to the test!
+JP_04	Sailor Pluto	scroll		『いいでしょう、あなたが[n]それをのぞむなら』	Very well. If that is what you wish.
+JP_05	Sailor Jupiter	scroll		『なめてかかると痛い目みるよ』	Take me lightly and you'll get hurt.
+JP_06	Sailor Pluto	scroll		『では、はじめましょう』	Then let us begin.
+MC_01	Sailor Neptune	scroll		『たいしたものね、[n]セーラーマーキュリー』	Very impressive, Sailor Mercury.
+MC_02	Sailor Mercury	scroll		『あなた達も戦うのね』	So all of you will be fighting, too.
+MC_03	Sailor Neptune	scroll		『一度あなたとおてあわせ[n]したかったの』	I have always wanted to match skills with you.
+MC_04	Sailor Mercury	scroll		『私もよ、勝つ確率は低いけど[n]全力で戦うわ』	So have I. My odds of winning are low, but I'll fight with all my might.
+MC_05	Sailor Uranus	scroll		『勝つか負けるかは、やってみなけ[n]りゃわからないさ』	Win or lose, you never know until you try.

@@ -65,8 +65,17 @@ Mercury ...), CONGRATULATION!! (win movies; "CONGRATULATIONS" would need footage
 - **Not decoded:** the fighter frames `CD/*/*.C` and `CD/CB/UMA.B`. Nothing in the fights seen so far shows lettering
   on them. Check again in the phase 8 fights.
 
-## Phase 6 needs
+## The redraws
 
-- The logo: official English is "Sailor Moon SuperS" (D5: redraw, since an official English version exists).
-- G3 is six different logos to draw, not copies of one.
-- Copies: G17/G18, G21 (three files). A redraw must hit each.
+All rows are redrawn by `tools/gfx.py` (wording: `script/graphics.tsv`); `python -X utf8 tools/gfx.py work/gfx/en` writes a
+before / after PNG of each. What the pictures needed:
+
+- **Title (G1-G3):** two 16-bit halves of one 640x240 screen, so a pixel is half as wide as high. The background under the logo
+  is filled from above and below, then evened out. The official English is "Sailor Moon SuperS" (D5); SuperS was English already.
+- **Title menu (G4-G7):** five 32x32 quads a word, two letters on each: at most ten letters.
+- **Calls (G22, G23):** the three files share one grid of 32-pixel rows, so Artemis's English calls are copied into the others.
+  The first 268 rows (palettes, status bar) stay each file's own.
+- **Credits (G19):** pages 6 and 11 have their palette in another order.
+- **CUSTOMIZE:** the U is made of the O of the same word.
+- **Opening movie (G24):** frames 354-401 (numbers in the sector headers; ffmpeg's index + 1). `tools/mdec.py` recodes only the
+  macroblocks under the logo; every other one keeps its coded values, and each frame stays in its own sectors.

@@ -1,0 +1,610 @@
+"""gfx.py: the text drawn as graphics, redrawn in English over the original files (rows G1-G24 of docs/re/graphics.md).
+
+    python -X utf8 tools/gfx.py OUTDIR      # before / after PNGs of every redrawn picture
+
+The wording is in script/graphics.tsv. `files()` gives build.py the changed files; each keeps its size."""
+import re
+import struct
+import sys
+from functools import lru_cache
+from pathlib import Path
+
+import numpy as np
+from PIL import Image, ImageDraw, ImageFont
+
+import disc
+import mdec
+import script
+
+FONTS = disc.ROOT / "fonts"
+
+
+@lru_cache(None)
+def words():
+    return {r["id"]: r["en"] for r in script.read("graphics.tsv")}
+
+
+# ---- pictures
+
+class Picture:
+    """An uncompressed picture inside a file: `px` holds palette numbers, `pal` the colours."""
+
+    def __init__(self, data, start, w, h, bpp, clut):
+        self.data, self.start, self.bpp = data, start, bpp
+        raw = np.frombuffer(bytes(data[start:start + w * h * bpp // 8]), np.uint8)
+        self.px = (raw if bpp == 8 else np.stack([raw & 15, raw >> 4], 1).reshape(-1)).reshape(h, w).copy()
+        self.pal = np.array([[c << 3 & 0xF8, c >> 2 & 0xF8, c >> 7 & 0xF8] for c in clut], int)
+        self.old = self.px.copy()
+
+    def store(self):
+        p = self.px.reshape(-1)
+        raw = (p if self.bpp == 8 else p[::2] | p[1::2] << 4).astype(np.uint8).tobytes()
+        self.data[self.start:self.start + len(raw)] = raw
+
+    def rgb(self, px=None):
+        return self.pal[self.px if px is None else px].astype(np.uint8)
+
+
+class File:
+    def __init__(self, name):
+        self.name, self.original = name, disc.read(name)
+        self.data, self.pictures = bytearray(self.original), []
+
+    def tim(self, offset):
+        t = next(t for t in disc.tims(self.original[offset:]) if t[0] == 0)
+        return self.picture(offset + t[8] - len(t[7]), t[4], t[5], t[1], t[6])
+
+    def picture(self, *where):
+        self.pictures.append(Picture(self.data, *where))
+        return self.pictures[-1]
+
+    def bytes(self):
+        for p in self.pictures:
+            p.store()
+        assert len(self.data) == len(self.original), self.name
+        return bytes(self.data)
+
+
+class Screen:
+    """A 640x240 title: two 16-bit pictures side by side. `px` holds colours, three numbers a pixel."""
+    HALVES = (0x214, 0, 384), (0x2D228, 384, 256)
+
+    def __init__(self, data):
+        self.data, self.start = data, 0x200
+        raw = np.concatenate([np.frombuffer(bytes(data), "<u2", w * 240, o).reshape(240, w) for o, _, w in self.HALVES], 1).astype(int)
+        self.px = np.stack([(raw >> s & 31) << 3 for s in (0, 5, 10)], -1)
+        self.old = self.px.copy()
+
+    def store(self):
+        raw = (self.px >> 3 << (0, 5, 10)).sum(-1).astype("<u2")
+        for o, x, w in self.HALVES:
+            self.data[o:o + w * 480] = raw[:, x:x + w].tobytes()
+
+    def rgb(self, px=None):
+        return (self.px if px is None else px).astype(np.uint8)
+
+
+# ---- lettering: boolean masks
+
+@lru_cache(None)
+def bdf(name):
+    glyphs, code = {}, None
+    lines = iter((FONTS / f"{name}.bdf").read_text(encoding="latin-1").splitlines())
+    for line in lines:
+        key, *arg = line.split() or [""]
+        if key == "ENCODING":
+            code = int(arg[0])
+        elif key == "DWIDTH":
+            advance = int(arg[0])
+        elif key == "BBX":
+            w, h, x, y = map(int, arg)
+        elif key == "BITMAP":
+            bits = [bin(int(r, 16) | 1 << len(r) * 4)[3:3 + w] for r in (next(lines) for _ in range(h))]
+            glyphs[code] = advance, x, h + y, np.array([[c == "1" for c in b] for b in bits], bool).reshape(h, w)
+    return glyphs
+
+
+def pixel(name, text, track=0):
+    """Text in a bitmap font. The mask starts at the first ink column and at the top of the tall letters."""
+    glyphs = bdf(name)
+    top = glyphs[ord("l")][2]
+    out, x = np.zeros((top + 5, 20 + sum(glyphs[ord(c)][0] + track for c in text)), bool), 4
+    for c in text:
+        advance, dx, up, g = glyphs[ord(c)]
+        assert up <= top, c
+        out[top - up:top - up + g.shape[0], x + dx:x + dx + g.shape[1]] |= g
+        x += advance + track
+    ink = np.flatnonzero(out.any(0))
+    return out[:np.flatnonzero(out.any(1))[-1] + 1, ink[0]:ink[-1] + 1]
+
+
+def outline(name, text, w, h, gap=0, slant=0.0):
+    """Text in an outline font, stretched so that its capitals are h pixels high and the whole is w wide."""
+    font = ImageFont.truetype(str(FONTS / name), 200)
+    box = font.getbbox("H")
+    big = Image.new("L", (int(font.getlength(text)) + 400 + 200 * len(text), 420))
+    draw, x = ImageDraw.Draw(big), 100
+    for i, c in enumerate(text):       # kerned: a letter starts where the text up to it ends
+        draw.text((x + font.getlength(text[:i + 1]) - font.getlength(c) + i * gap, 100 - box[1]), c, 255, font)
+    if slant:
+        big = big.transform(big.size, Image.AFFINE, (1, slant, -100 * slant, 0, 1, 0), Image.BICUBIC)
+    a = np.asarray(big)
+    ink = np.flatnonzero(a.any(0))
+    high = box[3] - box[1]
+    below = max(0, round((np.flatnonzero(a.any(1))[-1] + 1 - 100 - high) * h / high))
+    piece = big.crop((ink[0], 100, ink[-1] + 1, 100 + round((h + below) * high / h)))
+    return np.asarray(piece.resize((w, h + below), Image.BOX)) > 127
+
+
+def grow(mask, r, square=False):
+    """The mask with a border of r pixels round it (the result is 2r wider and higher)."""
+    out = np.pad(mask, r)
+    for dy in range(-r, r + 1):
+        for dx in range(-r, r + 1):
+            if square or dx * dx + dy * dy <= r * r + 1:
+                out |= np.pad(mask, ((r + dy, r - dy), (r + dx, r - dx)))
+    return out
+
+
+def put(px, mask, x, y, value):
+    """value: a number, or one a mask row."""
+    h, w = mask.shape
+    assert x >= 0 and y >= 0 and x + w <= px.shape[1] and y + h <= px.shape[0], f"text at {x},{y} {w}x{h} outside {px.shape[1]}x{px.shape[0]}"
+    rows = np.broadcast_to(np.asarray(value).reshape(-1, *[1] * (px.ndim - 1)) if np.ndim(value) == 1 and px.ndim == 2 else value, (h, w) + px.shape[2:])
+    px[y:y + h, x:x + w][mask] = rows[mask]
+
+
+def shadowed(px, mask, x, y, ink, shadow, steps=((1, 1), (1, 0), (0, 1))):
+    for dx, dy in steps:
+        put(px, mask, x + dx, y + dy, shadow)
+    put(px, mask, x, y, ink)
+
+
+def centred(mask, x, w):
+    if mask.shape[1] > w:
+        raise ValueError(f"text of {mask.shape[1]} px in a space of {w}")
+    return x + (w - mask.shape[1]) // 2
+
+
+# ---- taking the Japanese away
+
+def rowfill(px, x, y, w, h, ink):
+    """Each row gets its commonest number that is not an ink number: for plates shaded from top to bottom."""
+    for r in range(y, y + h):
+        n = np.bincount(px[r, x:x + w], minlength=256)
+        n[list(ink)] = 0
+        px[r, x:x + w] = n.argmax()
+
+
+def nearest(rgb, pal, allowed):
+    allowed = np.asarray(sorted(allowed))
+    return allowed[((rgb[..., None, :].astype(int) - pal[allowed]) ** 2).sum(-1).argmin(-1)]
+
+
+def silver(p, x, y, w, h, ink):
+    """Letters on a mottled silver plate: each row's ink gets the row's middle silver."""
+    fill = None
+    for r in range(y, y + h):
+        row = p.px[r, x:x + w]
+        mask = np.isin(row, list(ink))
+        rgb = p.rgb(row).astype(int)
+        plate = ~mask & (rgb.min(1) > 140)
+        if plate.sum() > 3:     # else a row of letters from edge to edge: the row above will do
+            fill = nearest(np.median(rgb[plate], 0)[None], p.pal, set(row[plate].tolist()))[0]
+        if fill is not None:
+            row[mask] = fill
+
+
+# ---- the groups
+
+def title(name):        # G1-G3: the logo with the name of the last story winner
+    def draw(f, t):
+        p = Screen(f.data)
+        f.pictures.append(p)
+        old, px = p.old, p.px
+        r, g, b = old[..., 0], old[..., 1], old[..., 2]
+        high, low = old.max(-1), old.min(-1)
+        # Jupiter's letters go down to a dark green; elsewhere darker colours belong to the planet
+        vivid = (high > (88 if name == "TJP" else 190)) & (low < high * 0.3) | (r > 200) & (b > 120) & (r - g > 60)
+
+        def part(mask, x, y, w, h):
+            return mask & np.pad(np.ones((h, w), bool), ((y, 240 - y - h), (x, 640 - x - w)))
+        name_ink = part(vivid, 36, 30, 304, 48) | part(vivid, 340, 30, 35, 30) | part(vivid, 340, 60, 20, 18)
+        magenta = (r > 88) & (b > 88) & (g < 72)
+        ink = name_ink | part(vivid, 66, 12, 184, 18) | part(magenta, 110, 203, 420, 16)
+        ink |= part((low > 200) | (b > r + 20) & (b > 128), 82, 76, 261, 28) | part(low > 190, 330, 36, 40, 34)      # and the sparkle
+        hide = np.zeros((240, 640), bool)
+        for dy in (-1, 0, 1, 2):        # the border of the letters
+            for dx in range(-3, 5):
+                hide |= np.roll(ink, (dy, dx), (0, 1))
+        hide |= part(high < 24, 82, 76, 200, 28)        # the black border of the kana
+        other = part(grow(magenta, 2)[2:-2, 2:-2], 110, 217, 260, 20) & ~hide       # (C) ANGEL 1996 stays, but is no background
+        good, rows = ~hide & ~other, np.arange(240)
+        for x in np.flatnonzero(hide.any(0)):       # pillars and sky run from top to bottom
+            for c in range(3):
+                px[hide[:, x], x, c] = np.interp(rows[hide[:, x]], rows[good[:, x]], old[good[:, x], x, c])
+        soft = px[:110].astype(float)
+        for _ in range(60):     # and even out from side to side
+            mean = (np.roll(soft, 1, 0) + np.roll(soft, -1, 0) + 0.4 * np.roll(soft, 1, 1) + 0.4 * np.roll(soft, -1, 1)) / 2.8
+            soft[hide[:110]] = mean[hide[:110]]
+        px[:110] = soft.astype(int) >> 3 << 3
+
+        def text(m, x, y, colours, edge, wide):
+            """wide: how far the border goes sideways; these pixels are half as wide as high."""
+            for dx in range(-wide + 1, wide):
+                put(px, grow(m, 1, True), x - 1 + dx, y - 1, np.array(edge))
+            for i in range(m.shape[0]):
+                put(px, m[i:i + 1], x, y + i, colours[i * len(colours) // m.shape[0]])
+
+        def middle(mask):
+            return np.median(old[mask], 0).astype(int) >> 3 << 3
+        text(outline("RacingSansOne-Regular.ttf", t["G01_over"], 190, 12), 70, 16, [middle(part(vivid, 70, 14, 176, 15))], (0, 0, 0), 1)
+        word = t[f"G03_{name}"]
+        shades = [middle(name_ink & (rows == y)[:, None]) for y in range(33, 73)]
+        m = outline("RacingSansOne-Regular.ttf", word, min(312, len(word) * 27), 34)
+        text(m, 44, 37, shades, (0, 0, 0), 3)
+        x, y = 44 + m.shape[1], 44      # the sparkle on the last letter
+        for dx in range(-22, 23):
+            for dy in range(-11, 12):
+                across, down = abs(dx) / 2, abs(dy)
+                if min(across, down) < 0.6 or across == down < 6 or across ** 2 + down ** 2 < 8:
+                    px[y + dy, x + dx] = 248
+        text(pixel("ncenB14", t["G01_sub"], 1), 86, 85, [np.array(c) for c in ((168, 176, 224), (128, 136, 200), (96, 96, 168))], (248, 248, 248), 1)
+        text(pixel("helvB12", t["G01_copy"], 2), 113, 206, [np.array((248, 0, 248))], (0, 0, 0), 1)
+    return draw
+
+
+FRONT = {354: 0, 355: 26, 356: 42, 357: 62, 358: 82, 359: 97, 360: 110, 361: 122, 362: 132, 363: 144, 364: 156, 365: 166, 366: 178, 367: 190}
+
+
+class Shot:
+    """One movie frame, for the before / after pictures."""
+
+    def __init__(self, number, old, px):
+        self.start, self.old, self.px = number, old, px
+
+    def rgb(self, px=None):
+        return (self.px if px is None else px).astype(np.uint8)
+
+    def store(self):
+        pass
+
+
+def opening(f, t):      # G24: the logo writes itself from left to right (FRONT: how far it is), shines gold, flashes, and stays
+    movie = mdec.Movie(f.data)
+    final = movie.frame(401).pixels()
+    r, g, b = np.moveaxis(final, -1, 0)
+    area = np.zeros((192, 304), bool)
+    area[54:122, 12:184] = True
+    small = area & (r > 150) & (b > 130) & (g < 170)
+    small[73:] = False
+    big = area & (r > 190) & (b < 110)
+    big[:73], big[:, 183:] = False, False
+    big[97:, 176:] = False      # the S
+    letters = small | big
+    letters[84:112, 160:178] |= r[84:112, 160:178] > 200        # the sparkle
+    old_letters = grow(letters, 2)[2:-2, 2:-2]
+    over = outline("RacingSansOne-Regular.ttf", t["G01_over"], 92, 11)
+    word = outline("RacingSansOne-Regular.ttf", t["G03_TMO"], 156, 34)
+    new = np.zeros((192, 304), bool)
+    put(new, over, 30, 58, True)
+    put(new, word, 16, 79, True)
+    columns = np.arange(304)
+    for number in range(354, 402):
+        frame = movie.frame(number)
+        old = frame.pixels()
+        front = FRONT.get(number, 999)
+        hide = (old_letters if number > 389 else grow(letters, 4)[4:-4, 4:-4] & (columns < 183)) & (columns < front + 14)     # gold is thicker
+        if number <= 367:       # the letters being written glow far beyond their edge
+            bright = area & (old.max(-1) > 225) & (old.sum(-1) > 480) & (columns < front + 26)
+            hide |= area & grow(bright, 4)[4:-4, 4:-4]
+        rgb = old.copy()
+        box = np.s_[40:136, :200]       # hide lies inside
+        part, hole = rgb[box], hide[box]
+
+        def around(a):
+            return np.roll(a, 1, 0) + np.roll(a, -1, 0) + np.roll(a, 1, 1) + np.roll(a, -1, 1)
+        total, seen, filled = np.where(hole[..., None], 0, part), (~hole).astype(float), ~hole
+        for _ in range(70):     # ever wider blurs; each hole pixel takes the first that reaches it
+            total, seen = (around(total) + total) / 5, (around(seen) + seen) / 5
+            now = ~filled & (seen > 1e-6)
+            part[now] = total[now] / seen[now][:, None]
+            filled |= now
+        assert filled.all(), number
+        for _ in range(12):
+            part[hole] = around(part)[hole] / 4
+        glow_ = np.array((255, 255, 190.0))
+        if number <= 367:       # the light the letters are written with
+            tip = new * np.clip(1 - np.abs(columns - front + 14) / 14, 0, 1)
+            for _ in range(9):
+                tip = (around(tip) + tip) / 5
+            tip = np.minimum(tip * 1.3, 1)[..., None]
+            rgb = rgb * (1 - tip) + glow_ * tip
+        clean, drawn_ = rgb.copy(), new & (columns < front)
+        if not 385 <= number <= 389:
+            shade = (grow(new, 1, True)[1:-1, 1:-1] & (columns < front - 26)) & ~drawn_
+            rgb[shade] *= 0.45
+        for rows, source, y0, y1 in ((range(56, 73), small, 58, 71), (range(74, 122), big, 74, 119)):
+            settled = source & (columns < front - 24)
+            for y in rows:
+                line = drawn_[y]
+                if not line.any():
+                    continue
+                spot = min(max(y, y0 + 1), y1 - 1) if source is small else min(74 + (y - 79) * 45 // 34, y1 - 1)
+                from_ = settled[max(spot - 1, 0):spot + 2]
+                colour = np.median(old[max(spot - 1, 0):spot + 2][from_], 0) if from_.sum() > 5 else glow_
+                rgb[y, line] = colour
+                fresh = np.clip((columns - (front - 24)) / 12, 0, 1)[line, None]
+                rgb[y, line] = rgb[y, line] * (1 - fresh) + glow_ * fresh
+        solid = np.clip((front - columns) / 10, 0, 1)[:, None]      # the tip fades out
+        rgb = rgb * solid + clean * (1 - solid)
+        if number >= 390:
+            for dy in range(-7, 8):
+                for dx in range(-7, 8):
+                    if not dx * dy or abs(dx) == abs(dy) < 4 or dx * dx + dy * dy < 5:
+                        rgb[84 + dy, 170 + dx] = 250
+        changed = np.abs(rgb - old).max(-1) > 1
+        numbers = {i for i, x, y in frame.places() if changed[y:y + 16, x:x + 16].any()}
+        before = [list(mb) for mb in frame.blocks]
+        for drop in range(12):
+            frame.blocks = [list(mb) for mb in before]
+            frame.replace(rgb, numbers, drop)
+            if movie.store(number, frame.encode()):
+                break
+        else:
+            raise ValueError(f"no room for frame {number}")
+        f.pictures.append(Shot(number, old, frame.pixels()))
+
+
+def title_menu(f, t):      # G4-G7: five 32x32 letters a word, each on its own quad with about 4 pixels between them
+    first = [f.tim(o) for o in range(0, 0x2D00, 0x240)]
+    seen = np.stack([p.px for p in first])
+    shade = [np.bincount(seen[:, r][seen[:, r] != 15], minlength=16).argmax() for r in range(32)]
+    shade[:3], shade[29:] = [shade[3]] * 3, [shade[28]] * 3
+    for word in range(4):
+        text = t[f"G{word + 4:02}"].ljust(10)
+        for i, p in enumerate(first[word * 5:word * 5 + 5]):
+            p.px[:] = 15
+            for x, c in zip((1, 17), text[i * 2:i * 2 + 2]):
+                if c != " ":
+                    m = outline("RussoOne-Regular.ttf", c, 6 if c == "I" else 13, 26)
+                    put(p.px, m, x + (13 - m.shape[1]) // 2, 3, shade[3:29])
+
+
+def options(f, t):
+    p = f.tim(0xDEC0)       # G8
+    rowfill(p.px, 11, 28, 116, 17, (0xA, 0xD, 0xE, 1, 5, 8, 2, 0xF, 4, 3))
+    for i in range(3):
+        p.px[i * 24 + 4:i * 24 + 21, 11:127] = p.px[28:45, 11:12]      # the second plate's shades: least hidden
+        m = pixel("helvB12", t[f"G08_{i + 1}"])
+        x = centred(m, 11, 114)
+        put(p.px, m, x - 1, i * 24 + 7, 1)
+        shadowed(p.px, m, x, i * 24 + 7, 0xA, 0xE)
+    p = f.tim(0xF580)       # G9
+    for i, w in enumerate((124, 62)):
+        rowfill(p.px, 5, i * 24 + 2, w - 7, 12, (6, 0xE, 0xF, 1, 4))
+        m = pixel("helvB12", t[f"G09_{i + 1}"])
+        shadowed(p.px, m, centred(m, 5, w - 11), i * 24 + 4, 6, 0xE)
+    p = f.tim(0x8A80)       # G10
+    p.px[16:192, 0:184] = 0
+    for i, (x, y) in enumerate([(0, 16), (0, 40), (0, 64), (0, 88), (0, 112), (0, 128), (0, 144), (0, 160), (0, 176),
+                                (96, 16), (96, 32), (96, 48), (96, 72), (96, 88), (96, 104), (96, 120), (96, 136), (96, 152), (96, 168)]):
+        put(p.px, pixel("helvB12", t[f"G10_{i + 1:02}"].rstrip(":")), x + 1, y + 3, 1)
+        if t[f"G10_{i + 1:02}"].endswith(":"):
+            put(p.px, pixel("helvB12", ":"), x + (75 if y < 144 else 87), y + 3, 1)
+    help_screen(f.tim(0x10C40), f.tim(0x1FE60), t)
+
+
+def help_screen(a, b, t):       # G11: one picture of 320x240 in two halves, each with its own palette
+    rgb = np.concatenate([a.rgb(), b.rgb()], 1).astype(int)
+    old = rgb.copy()
+
+    def plate(x, y, w, h, keep):
+        """keep: columns of the same plate that show no letter."""
+        rgb[y:y + h, x:x + w] = np.median(old[y:y + h, list(keep)], 1).astype(int)[:, None]
+
+    def text(name, words_, x, y, colour, w=0):
+        m = pixel(name, words_)
+        put(rgb, m, centred(m, x, w) if w else x, y, np.array(colour))
+    dark = {"A": (24, 0, 88), "B": (40, 40, 0), "C": (0, 32, 72), "S": (72, 24, 0)}
+    for k, x, y, w in (("B", 25, 20, 72), ("A", 15, 70, 72), ("S", 223, 20, 72), ("C", 233, 70, 72)):
+        plate(x, y, w, 15, (x - 1, x + w))
+        text("helvB12", t[f"G11_{k}"], x, y + 3, dark[k], w)
+    for k, x, y, w in (("B", 32, 39, 75), ("A", 19, 90, 75), ("S", 212, 39, 76), ("C", 225, 90, 76)):
+        plate(x, y, w, 23, (x - 1, x - 1))
+        for i, line in enumerate(t[f"G11_{k}2"].split("[n]")):
+            text("helvB10", line, x + 3, y + 1 + i * 11, dark[k])
+    # the patterned background repeats every 80 x 64 pixels
+    letters = np.zeros((240, 320), bool)
+    for x, y, w, h in ((10, 124, 68, 20), (101, 135, 10, 8), (187, 124, 67, 20), (277, 135, 10, 8), (8, 152, 304, 82)):
+        letters[y:y + h, x:x + w] = True
+    back = np.zeros((64, 80, 3), int)
+    clean = ~letters & (old[..., 0] <= 24) & (old[..., 2] <= 24)
+    for y in range(64):
+        for x in range(80):
+            ys, xs = np.mgrid[y:240:64, x:320:80]
+            ok = clean[ys, xs]
+            back[y, x] = np.median(old[ys, xs][ok], 0) if ok.any() else 0
+    ys, xs = np.nonzero(letters)
+    rgb[ys, xs] = back[ys % 64, xs % 80]
+    for key, right, comma in (("G11_light", 74, 103), ("G11_heavy", 250, 279)):
+        text("helvB14", t[key], right - pixel("helvB14", t[key]).shape[1], 128, (248, 208, 144))
+        text("helvB14", ",", comma, 128, (248, 208, 144))
+    for i, line in enumerate(t["G11_help"].split("[n]")):
+        text("helvB14", line, 8, 160 + i * 24, (248, 248, 0), 304)
+    changed = (rgb != old).any(-1)
+    for p, x in ((a, 0), (b, 256)):
+        part = changed[:, x:x + p.px.shape[1]]
+        p.px[part] = nearest(rgb[:, x:x + p.px.shape[1]][part], p.pal, set(np.unique(p.old).tolist()))
+
+
+def glow(p, text, box, shades, edge):
+    """G12, G13: letters shaded from top to bottom with a dark glow. shades: top to bottom; edge: inside to outside."""
+    p.px[:] = 0
+    x, y, w, h = box
+    m = outline("RussoOne-Regular.ttf", text, w, h, slant=0.12)
+    for r in range(len(edge), 0, -1):
+        put(p.px, grow(m, r), x - r, y - r, edge[r - 1])
+    put(p.px, m, x, y, [shades[min(i * len(shades) // h, len(shades) - 1)] for i in range(m.shape[0])])
+
+
+def select(f, t):
+    glow(f.tim(0x5400), t["G12"], (3, 4, 65, 14), (1, 2, 3, 4, 5, 7, 8), (0xC, 0xD, 0xE))
+    glow(f.tim(0x57A0), t["G13"], (3, 4, 48, 14), (1, 2, 3, 4, 5, 7, 8), (0xC, 0xD, 0xE))
+    p = f.tim(0x6E00)       # G14
+    ink = (0xD7, 0xF3, 0xFF)
+    for i in range(8):
+        y = round(5.7 + i * 14.5)
+        silver(p, 9, y - 3, 47, 15, ink)
+        m = pixel("helvB10", t[f"G14_{i + 1}"])
+        x = centred(m, 9, 46)
+        put(p.px, m, x - 1, y, 0xFF)
+        shadowed(p.px, m, x, y, 0xD7, 0xF3)
+    for offset, key in ((0x9020, "G15"), (0x9260, "G16")):
+        p = f.tim(offset)
+        rowfill(p.px, 6, 3, 51, 10, (7, 0xC, 0xE, 0xF))
+        m = pixel("helvB10", t[key])
+        shadowed(p.px, m, centred(m, 5, 53), 4, 7, 0xE)
+    customize(f.tim(0x3540), f.tim(0x3D00))
+
+
+def customize(p, right):
+    """ABILITY CASTOMIZE SYSTEM: the original's spelling mistake. The A becomes a U made of the O's lower half and sides."""
+    o = np.concatenate([p.old, right.old], 1)[:, [*range(149, 158), *range(160, 165)]]
+    o[3:10] = o[10]
+    o[2] = [0xE, 8, 6, 5, 5, 6, 9, 0xD, 0xD, 9, 2, 2, 4, 7]
+    o[1] = [0xE, 0xB, 9, 8, 8, 9, 0xB, 0xD, 0xD, 0xB, 6, 6, 7, 0xA]
+    o[0] = p.old[0, 100]
+    px = p.px[1:22, 109:124]
+    px[:] = 0xE
+    p.px[1:22, 109:123] = o[1:22]
+
+
+def plates(offset):
+    def draw(f, t):     # G17, G18
+        p = f.tim(offset)
+        for i in range(10):
+            x, y = i % 2 * 128, i // 2 * 40
+            rowfill(p.px, x + 11, y + 16, 106, 9, (4, 2, 1))
+            text = t[f"G17_{i + 1:02}"]
+            m = pixel("helvB08", text, 1 if len(text) < 20 else 0)
+            shadowed(p.px, m, centred(m, x + 10, 107), y + 16, 4, 2, ((1, 1),))
+    return draw
+
+
+def credits(f, t):      # G19
+    pages = [f.tim(0x200 + i * 0x9640) for i in range(14)]
+    inks = []
+    for p in pages:     # two pages have their palette in another order
+        inks.append(int(p.pal[:, 1].argmax()))
+        p.px[:] = np.bincount(p.old.reshape(-1)).argmax()
+    for key, text in t.items():
+        if key.startswith("stf"):
+            page, kind, y = key[3:].split("_")
+            px, y, ink = pages[int(page) - 1].px, int(y) + 2, inks[int(page) - 1]
+            font = "helvB12" if kind == "h" else "helvR12"
+            if kind == "p":
+                left, right = (pixel(font, s) if s else None for s in text.split("|"))
+                put(px, left, 150 - left.shape[1], y, ink)
+                if right is not None:
+                    put(px, right, 170, y, ink)
+            else:
+                m = pixel(font, text)
+                put(px, m, centred(m, 8, 304), y, ink)
+
+
+MOVES = {       # file: the x where each move's button word starts
+    "PCB": (153, 153, 160, 175), "PJP": (155, 183, 153, 177), "PMC": (151, 193, 149, 180), "PMN": (158, 190, 160, 176), "PMZ": (150, 186, 148, 186),
+    "PNE": (123, 129, 186), "PPU": (152, 152, 188), "PST": (182, 151, 173), "PUR": (151, 151, 176), "PVI": (142, 142, 142, 181)}
+
+
+def moves(name):
+    def draw(f, t):     # G20
+        p = f.picture(512, 256, 256, 8, struct.unpack_from("<256H", f.original))
+        px, starts = p.px, MOVES[name]
+        near = lambda x, y, w, h, rgb: int(nearest(np.array(rgb), p.pal, set(np.unique(p.old[y:y + h, x:x + w]).tolist())))
+        blue = np.bincount(p.old[24:220, 20:236].reshape(-1)).argmax()
+        white, black = near(12, 24, 160, 22, (248, 248, 248)), near(12, 24, 160, 22, (0, 0, 0))
+        yellow, pink = near(starts[0], 48, 40, 22, (248, 240, 80)), near(starts[0], 48, 40, 22, (232, 0, 160))
+        dark = np.flatnonzero((np.ptp(p.pal, 1) < 40) | (p.pal.sum(1) < 200) | (p.pal[:, 2] > p.pal[:, 0]))
+        rowfill(px, 74, 3, 112, 17, dark.tolist())      # the banner is yellow, the letters are black, white and grey
+        m = pixel("helvB12", t[f"{name}_name"])
+        shadowed(px, m, centred(m, 64, 128), 7, white, black, ((1, 1), (1, 0), (0, 1), (-1, 0), (0, -1)))
+        px[22:51, 186:246] = blue       # (facing right)
+        for i, line in enumerate(t["G20_right"].split("[n]")):
+            put(px, pixel("helvB10", line), 202, 25 + i * 11, white)
+        step = 48 if len(starts) == 4 else 56
+        bare = np.frombuffer(disc.read("SC/PNE.T"), np.uint8, 65536, 512).reshape(256, 256)[200:226, 224:246]
+        frame = bare != bare[0, 0]      # the corner of the frame; no text over it in Neptune's
+        for i, x in enumerate(starts):
+            y = 24 + i * step
+            px[y:y + 22, 10:246 if i else 186] = blue
+            shadowed(px, pixel("helvB14", t[f"{name}_{i + 1}"]), 13, y + 5, white, black)
+            y += 23 if step == 48 else 26
+            area = p.old[y:y + 24]
+            x = min((c for c in range(x - 7, x + 5) if (area[:, c] == blue).all()), key=lambda c: abs(c - x))
+            low = y + (25 if step == 48 else 28)
+            px[y - 2:low, x:248] = blue
+            px[200:226, 224:246][frame] = p.old[200:226, 224:246][frame]
+            spots = [(x + 3, t[f"{name}_{i + 1}b"])]
+            if f"{name}_{i + 1}a" in t:     # a condition in front of the arrows
+                end = next(c for c in range(125, 145) if (area[:, c] == blue).all())
+                px[y - 2:low, 40:end] = blue
+                spots.append((end - 48, t[f"{name}_{i + 1}a"]))
+            for x, text in spots:
+                lines = text.split("[n]")
+                masks = [(pixel("helvB14", text), y + 6)] if len(lines) == 1 else [(pixel("helvB10", s), y + 2 + k * 11) for k, s in enumerate(lines)]
+                for m, top in masks:
+                    put(px, grow(m, 1, True), x - 1, top - 1, pink)
+                for m, top in masks:
+                    put(px, m, x, top, yellow)
+    return draw
+
+
+def fight(f, t):        # G21-G23: palettes in 12 rows, 256 rows of status bar, 5 rows of calls, 10 names; 32 lines each
+    clut = struct.unpack_from("<16H", f.original, 256)
+    p = f.picture(268 * 128, 256, 480, 4, clut)
+    english = disc.read("SC/AR.H")
+    p.data[268 * 128:428 * 128] = english[268 * 128:428 * 128]
+    p.__init__(p.data, 268 * 128, 256, 480, 4, clut)
+    shades = [2] * 2 + [8] * 3 + [5] * 4 + [3] * 6 + [7] * 5
+    for i in range(10):
+        text, y = t[f"G21_{i + 1:02}"].upper(), 160 + i * 32
+        p.px[y:y + 32] = 0
+        w = min(236, round(len(text) * 15.5))
+        m = outline("RussoOne-Regular.ttf", text, w, 20, gap=22)
+        x = centred(m, 0, 256)
+        put(p.px, grow(m, 3), x - 2, y + 4, 6)
+        put(p.px, grow(m, 3), x - 3, y + 3, 4)
+        put(p.px, grow(m, 2), x - 2, y + 4, 1)
+        put(p.px, m, x, y + 6, shades[1:] + [7])
+
+
+GROUPS = {**{f"DM/TI/{n}.M": title(n) for n in ("TMO", "TCH", "TJP", "TMC", "TMR", "TVI")}, "MV/SLOP.STR": opening, "DM/TI/TS.M": title_menu, "DM/OP.M": options, "DM/SLS.M": select, "DM/SLV.M": plates(0x1640), "DM/ED.M": plates(0x200),
+          "DM/STF.M": credits, **{f"SC/{n}.T": moves(n) for n in MOVES}, **{f"SC/{n}.H": fight for n in ("AR", "LN", "TK")}}
+
+
+@lru_cache(None)
+def drawn():
+    out = []
+    for name, draw in GROUPS.items():
+        f = File(name)
+        draw(f, words())
+        out.append(f)
+    return out
+
+
+def files():
+    """{path on the disc: bytes}"""
+    return {f.name: f.bytes() for f in drawn()}
+
+
+if __name__ == "__main__":
+    if len(sys.argv) != 2:
+        sys.exit(__doc__)
+    target = Path(sys.argv[1])
+    target.mkdir(parents=True, exist_ok=True)
+    for f in drawn():
+        for p in f.pictures:
+            both = np.concatenate([p.rgb(p.old), p.rgb()], 1 if p.px.shape[0] > p.px.shape[1] / 2 else 0)
+            Image.fromarray(both).save(target / f"{re.sub('[/.]', '_', f.name)}_{p.start:x}.png")

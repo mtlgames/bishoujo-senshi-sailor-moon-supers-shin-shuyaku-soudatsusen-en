@@ -2,7 +2,8 @@
 
 Updated at the end of every session. Keep it to what the next session needs; history is in git.
 
-- **Phase:** 6. Translate, not started. Last build: 2026-12-23, marker text in all 311 rows, smoke passes, patch about 105 KB.
+- **Phase:** 7. Insert, fit, check: not started. Last build: 2026-12-23 in phase 5, marker text in all 311 rows; the English text and
+  the redrawn graphics have not been built or seen in the emulator yet.
 - **Done:**
   - Phase 0 (2026-12-23): repo wired, tools fetched, dump hashes recorded, original boots headless to the title menu
     (`tools/routes/boot.txt`), pad input and Lua work.
@@ -23,20 +24,22 @@ Updated at the end of every session. Keep it to what the next session needs; his
   - Phase 5 (2026-12-23): English text engine (`patch/subs.c`, `tools/subs.py`, `docs/re/subs.md`): voice subtitles, the scrolling
     movies redrawn at run time, victory-movie subtitles, report card in a proportional font. Nine boxes measured
     (`docs/boxes.tsv`, shots by `tools/torture.py`); `tools/subs.py check` is the width gate, `tests/test_subs.py` the engine's tests.
+  - Phase 6 (2026-12-23): all 443 rows of `card.tsv`, `movies.tsv`, `voice.tsv` are English, reviewed twice (batches and the 8
+    story chapters, no Critical / Important open); `glossary.md`, `docs/style-reference.md`, `docs/synopsis.md` written. All graphics
+    rows G1-G24 are redrawn by `tools/gfx.py` from `script/graphics.tsv`, the opening movie's logo through `tools/mdec.py`
+    (`docs/re/graphics.md` "The redraws", `tests/test_gfx.py`). Reviews run with `tools/review.py`.
 - **What the game turned out to be:** almost no string text. 81 report-card lines; 7 movies with dialogue drawn into the video;
   about 24 groups of text drawn as graphics, all uncompressed; and the story talk around each fight, which is speech only (162
   lines, plus 55 won / lost, continue and win-movie lines).
 - **Found in phase 2:** the title takes the name of the last story winner, so there are **six different logos** to redraw, not one
   (`graphics.md` G3). The move list shows on pause in practice mode only. The report card comes after every won story fight.
-- **Next (phase 6):** fill `glossary.md` first (still the template), then write English into the `en` column of `script/*.tsv`. A row
-  with an empty `en` shows a marker in the game, so what is left is easy to see. Limits for translators are pixels, not letters, so
-  the `max` column stays empty: `python -X utf8 tools/subs.py fit <box> "text"` answers for one line (box names and sizes: `BOXES`
-  in `tools/subs.py`). A `result` row must fit three layouts, the tightest being `draw`: 304 px x 2 lines, and 172 px x 5 lines.
-  `card` rows need exactly two `[n]`; elsewhere the engine wraps. A scrolling movie also has a total height; the check names it.
-  `tools/batches.py`, the phase's check, is not there yet: copy it from the skill. The transcripts came from speech
-  recognition: doubtful ones need a second listen (`docs/re/voice.md`).
-- **Later (phase 7):** redraw the graphics text G1-G24; `build.py` patches only `HIRO.B` and `ENDI.B` so far. The name plates in
-  the talk screens are part of it.
+- **Next (phase 7):** put the redraws into the build: `gfx.files()` gives `{path on the disc: bytes}`, all the size of the original, but
+  `build.py`'s `edited()` knows only root files (`HIRO.B`, `ENDI.B`), not paths such as `DM/OP.M`. For `MV/SLOP.STR` check that
+  mkpsxiso makes new EDC / ECC for the changed sectors (`tools/mdec.py` leaves the old ones). Then build, boot, and look at each
+  graphics screen (`tools/scenes.py`) and at the opening movie. Set the phase's check in `status.json` to one command that also runs
+  the skill's `romdiff.py`. Not seen in the game yet: title halves joining at x 384, the menu words on their 3D quads.
+- **Limits for text edits:** pixels, not letters: `python -X utf8 tools/subs.py fit <box> "text"`. A `result` row must fit three
+  layouts, the tightest being `draw`: 304 px x 2 lines, and 172 px x 5 lines. `card` rows need exactly two `[n]`.
 - **Open bugs:** none.
 - **Not verified:** the text engine on real hardware. Keyboard input in the PCSX-Redux window (needs window focus, not tried).
   Fighter frames (`CD/*/*.C`) are not decoded; no lettering seen on them. Whether the standard edition (SLPS-00262) has the
