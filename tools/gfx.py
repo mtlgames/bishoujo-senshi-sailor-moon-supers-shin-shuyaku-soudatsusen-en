@@ -181,18 +181,21 @@ def nearest(rgb, pal, allowed):
     return allowed[((rgb[..., None, :].astype(int) - pal[allowed]) ** 2).sum(-1).argmin(-1)]
 
 
-def silver(p, x, y, w, h, ink):
-    """Letters on a mottled silver plate: each row's ink gets the row's middle silver."""
-    fill = None
-    for r in range(y, y + h):
-        row = p.px[r, x:x + w]
-        mask = np.isin(row, list(ink))
-        rgb = p.rgb(row).astype(int)
-        plate = ~mask & (rgb.min(1) > 140)
-        if plate.sum() > 3:     # else a row of letters from edge to edge: the row above will do
-            fill = nearest(np.median(rgb[plate], 0)[None], p.pal, set(row[plate].tolist()))[0]
-        if fill is not None:
-            row[mask] = fill
+def unveil(p, x, y, w, h, period, ink):
+    """Letters on art that repeats every `period` rows: the nearest copy with no letter there gives the pixel. What every
+    copy hides is blended from its left and right."""
+    px = p.px[y:y + h, x:x + w]
+    shown = ~np.isin(px, ink)
+    known, old = shown.copy(), px.copy()
+    for r, c in zip(*np.nonzero(~shown)):
+        copies = [k for k in range(r % period, h, period) if shown[k, c]]
+        if copies:
+            px[r, c], known[r, c] = old[min(copies, key=lambda k: abs(k - r)), c], True
+    for row, good in zip(px, known):
+        if not good.all():
+            rgb = p.rgb(row)
+            blend = [np.interp(np.flatnonzero(~good), np.flatnonzero(good), rgb[good, c]) for c in range(3)]
+            row[~good] = nearest(np.stack(blend, 1), p.pal, set(row[good].tolist()))
 
 
 # ---- the groups
@@ -373,9 +376,9 @@ def title_menu(f, t):      # G4-G7: five 32x32 letters a word, each on its own q
 
 def options(f, t):
     p = f.tim(0xDEC0)       # G8
-    rowfill(p.px, 11, 28, 116, 17, (0xA, 0xD, 0xE, 1, 5, 8, 2, 0xF, 4, 3))
+    rowfill(p.px, 11, 28, 117, 17, (0xA, 0xD, 0xE, 1, 5, 8, 2, 0xF, 4, 3))
     for i in range(3):
-        p.px[i * 24 + 4:i * 24 + 21, 11:127] = p.px[28:45, 11:12]      # the second plate's shades: least hidden
+        p.px[i * 24 + 4:i * 24 + 21, 11:128] = p.px[28:45, 11:12]      # the second plate's shades: least hidden
         m = pixel("helvB12", t[f"G08_{i + 1}"])
         x = centred(m, 11, 114)
         put(p.px, m, x - 1, i * 24 + 7, 1)
@@ -451,18 +454,17 @@ def glow(p, text, box, shades, edge):
 def select(f, t):
     glow(f.tim(0x5400), t["G12"], (3, 4, 65, 14), (1, 2, 3, 4, 5, 7, 8), (0xC, 0xD, 0xE))
     glow(f.tim(0x57A0), t["G13"], (3, 4, 48, 14), (1, 2, 3, 4, 5, 7, 8), (0xC, 0xD, 0xE))
-    p = f.tim(0x6E00)       # G14
-    ink = (0xD7, 0xF3, 0xFF)
+    p = f.tim(0x6E00)       # G14: eight plates, drawn as four times the same pair; the words run into the frames
+    unveil(p, 10, 4, 46, 113, 29, (0xD7, 0xF3, 0xFF))
     for i in range(8):
         y = round(5.7 + i * 14.5)
-        silver(p, 9, y - 3, 47, 15, ink)
-        m = pixel("helvB10", t[f"G14_{i + 1}"])
+        m =pixel("helvB10", t[f"G14_{i + 1}"])
         x = centred(m, 9, 46)
         put(p.px, m, x - 1, y, 0xFF)
         shadowed(p.px, m, x, y, 0xD7, 0xF3)
     for offset, key in ((0x9020, "G15"), (0x9260, "G16")):
         p = f.tim(offset)
-        rowfill(p.px, 6, 3, 51, 10, (7, 0xC, 0xE, 0xF))
+        rowfill(p.px, 6, 3, 51, 11, (7, 0xC, 0xE, 0xF))
         m = pixel("helvB10", t[key])
         shadowed(p.px, m, centred(m, 5, 53), 4, 7, 0xE)
     customize(f.tim(0x3540), f.tim(0x3D00))
@@ -487,7 +489,7 @@ def plates(offset):
             x, y = i % 2 * 128, i // 2 * 40
             rowfill(p.px, x + 11, y + 16, 106, 9, (4, 2, 1))
             text = t[f"G17_{i + 1:02}"]
-            m = pixel("helvB08", text, 1 if len(text) < 20 else 0)
+            m = pixel("helvB08", text, 1) if len(text) < 20 else pixel("helvB08", text.replace(" ", "  "))
             shadowed(p.px, m, centred(m, x + 10, 107), y + 16, 4, 2, ((1, 1),))
     return draw
 
@@ -528,14 +530,15 @@ def moves(name):
         yellow, pink = near(starts[0], 48, 40, 22, (248, 240, 80)), near(starts[0], 48, 40, 22, (232, 0, 160))
         dark = np.flatnonzero((np.ptp(p.pal, 1) < 40) | (p.pal.sum(1) < 200) | (p.pal[:, 2] > p.pal[:, 0]))
         rowfill(px, 74, 3, 112, 17, dark.tolist())      # the banner is yellow, the letters are black, white and grey
+        rowfill(px, 82, 20, 96, 1, dark.tolist())       # its lower edge, between the leaves: Mercury's name runs into it
         m = pixel("helvB12", t[f"{name}_name"])
         shadowed(px, m, centred(m, 64, 128), 7, white, black, ((1, 1), (1, 0), (0, 1), (-1, 0), (0, -1)))
         px[22:51, 186:246] = blue       # (facing right)
         for i, line in enumerate(t["G20_right"].split("[n]")):
             put(px, pixel("helvB10", line), 202, 25 + i * 11, white)
         step = 48 if len(starts) == 4 else 56
-        bare = np.frombuffer(disc.read("SC/PNE.T"), np.uint8, 65536, 512).reshape(256, 256)[200:226, 224:246]
-        frame = bare != bare[0, 0]      # the corner of the frame; no text over it in Neptune's
+        bare = np.frombuffer(disc.read("SC/PNE.T"), np.uint8, 65536, 512).reshape(256, 256)[190:226, 224:248]
+        frame = bare != bare[0, 0]      # the corner of the frame, the same in every list; no text over it in Neptune's
         for i, x in enumerate(starts):
             y = 24 + i * step
             px[y:y + 22, 10:246 if i else 186] = blue
@@ -544,8 +547,8 @@ def moves(name):
             area = p.old[y:y + 24]
             x = min((c for c in range(x - 7, x + 5) if (area[:, c] == blue).all()), key=lambda c: abs(c - x))
             low = y + (25 if step == 48 else 28)
-            px[y - 2:low, x:248] = blue
-            px[200:226, 224:246][frame] = p.old[200:226, 224:246][frame]
+            px[y - 2:low, x:248 if i else 246] = blue       # a leaf of the frame is beside the first
+            px[190:226, 224:248][frame] = bare[frame]
             spots = [(x + 3, t[f"{name}_{i + 1}b"])]
             if f"{name}_{i + 1}a" in t:     # a condition in front of the arrows
                 end = next(c for c in range(125, 145) if (area[:, c] == blue).all())
@@ -564,9 +567,10 @@ def moves(name):
 def fight(f, t):        # G21-G23: palettes in 12 rows, 256 rows of status bar, 5 rows of calls, 10 names; 32 lines each
     clut = struct.unpack_from("<16H", f.original, 256)
     p = f.picture(268 * 128, 256, 480, 4, clut)
-    english = disc.read("SC/AR.H")
+    english, old = disc.read("SC/AR.H"), p.old
     p.data[268 * 128:428 * 128] = english[268 * 128:428 * 128]
     p.__init__(p.data, 268 * 128, 256, 480, 4, clut)
+    p.old = old     # for the before / after picture
     shades = [2] * 2 + [8] * 3 + [5] * 4 + [3] * 6 + [7] * 5
     for i in range(10):
         text, y = t[f"G21_{i + 1:02}"].upper(), 160 + i * 32

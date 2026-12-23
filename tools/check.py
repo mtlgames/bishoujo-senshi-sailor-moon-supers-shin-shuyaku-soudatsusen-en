@@ -4,7 +4,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-STEPS = (["-m", "unittest", "discover", "-s", "tests", "-t", "."],)
+STEPS = (["-m", "unittest", "discover", "-s", "tests", "-t", "."], ["tools/batches.py", "check"])
 
 for step in STEPS:
     r = subprocess.run([sys.executable, "-X", "utf8", *step], cwd=ROOT)

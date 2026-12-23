@@ -76,6 +76,10 @@ before / after PNG of each. What the pictures needed:
 - **Calls (G22, G23):** the three files share one grid of 32-pixel rows, so Artemis's English calls are copied into the others.
   The first 268 rows (palettes, status bar) stay each file's own.
 - **Credits (G19):** pages 6 and 11 have their palette in another order.
+- **Ability plates (G14):** the art repeats every 29 rows (two plates), so another copy gives the pixels a word hid.
+- **Move lists (G20):** one frame and one palette in all ten; the lower right corner comes from Neptune's, where no word lies on it.
+- **Old ink:** `tests/test_gfx.py` draws every paletted picture with the new lettering off and fails on what is left of the old. The
+  title logos and the movie have no such test: look at their before / after pictures.
 - **CUSTOMIZE:** the U is made of the O of the same word.
 - **Opening movie (G24):** frames 354-401 (numbers in the sector headers; ffmpeg's index + 1). `tools/mdec.py` recodes only the
   macroblocks under the logo; every other one keeps its coded values, and each frame stays in its own sectors.

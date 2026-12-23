@@ -2,9 +2,13 @@
 import sys
 import unittest
 from pathlib import Path
+from unittest import mock
+
+import numpy as np
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.append(str(ROOT / "tools"))
+import batches
 import disc
 import gfx
 import mdec
@@ -31,6 +35,79 @@ class Graphics(unittest.TestCase):
             self.assertEqual(len(data), len(disc.read(name)), name)
             self.assertNotEqual(data, disc.read(name), name)
         self.assertEqual([r["id"] for r in script.read("graphics.tsv") if not r["en"]], [])
+
+    def cleared(self, name):
+        """The file's pictures with the new lettering switched off."""
+        f = gfx.File(name)
+        with mock.patch.object(gfx, "put"):
+            gfx.GROUPS[name](f, gfx.words())
+        return f.pictures
+
+    def left(self, p, ink):
+        """[(x, y)] of old ink that is still there and touches, through ink, a pixel that was cleared."""
+        gone = ink & (p.px != p.old)
+        self.assertTrue(gone.any())
+        seen = gone
+        while True:
+            more = gfx.grow(seen, 1, True)[1:-1, 1:-1] & ink
+            if (more == seen).all():
+                return [(int(x), int(y)) for y, x in zip(*np.nonzero(seen & ~gone))]
+            seen = more
+
+    def test_no_old_ink_on_the_plates(self):
+        """The title logos and the movie (photos, no ink colours) are not covered: look at tools/gfx.py's pictures."""
+        frame = {("DM/SLS.M", 4): [(3, 3), (4, 3), (5, 3), (3, 4), (3, 5)]}     # the shadow in its corner, touched by the word's
+        for name, inks in {"DM/OP.M": {0: (0xA, 0xD, 0xE, 1, 5, 8), 1: (6, 0xE)},
+                           "DM/SLS.M": {2: (0xD7, 0xF3, 0xFF), 3: (7, 0xC, 0xE), 4: (7, 0xC, 0xE)},
+                           "DM/SLV.M": {0: (4, 2)}, "DM/ED.M": {0: (4, 2)}}.items():
+            pictures = self.cleared(name)
+            for i, ink in inks.items():
+                p = pictures[i]
+                self.assertEqual(self.left(p, np.isin(p.old, ink)), frame.get((name, i), []), (name, i))
+
+    def test_no_old_ink_on_the_help_screen(self):
+        for p in self.cleared("DM/OP.M")[3:]:
+            dark = p.rgb(p.old).astype(int).sum(-1) < 200
+            dark[124:] = False
+            self.assertEqual(self.left(p, dark), [])        # brown and blue letters on the plates
+            self.assertFalse((p.rgb()[148:, :, 0] > 60).any())      # yellow ones on the green pattern
+
+    def test_no_old_ink_on_flat_pictures(self):
+        for name, numbers in (("DM/TI/TS.M", range(20)), ("DM/SLS.M", (0, 1)), ("DM/STF.M", range(14))):
+            pictures = self.cleared(name)
+            for i in numbers:
+                self.assertEqual(np.ptp(pictures[i].px), 0, (name, i))
+        self.assertFalse(self.cleared("DM/OP.M")[2].px[16:].any())
+        for name in ("SC/AR.H", "SC/LN.H", "SC/TK.H"):
+            self.assertFalse(self.cleared(name)[0].px[160:].any(), name)
+
+    def test_no_old_ink_in_the_move_lists(self):
+        """All ten share one frame, whatever the words were; only arrows differ from it, and an arrow is over 100 pixels."""
+        lists = {n: self.cleared(f"SC/{n}.T")[0] for n in gfx.MOVES}
+        bare = lists["PNE"].px.copy()
+        bare[44:190, 12:224] = 255      # where Neptune's arrows are
+        banner = np.zeros(bare.shape, bool)
+        banner[3:21, 74:186] = True     # a flat colour a row, not the same in every list
+        for name, p in lists.items():
+            rgb = p.rgb().astype(int)
+            self.assertFalse((banner & (np.ptp(rgb, -1) < 40)).any(), name)     # black, white and grey were the letters
+            todo = (p.px != bare) & ~banner
+            while todo.any():
+                seen = np.zeros_like(todo)
+                seen[tuple(np.argwhere(todo)[0])] = True
+                size = 0
+                while seen.sum() > size:
+                    size = seen.sum()
+                    seen = gfx.grow(seen, 1, True)[1:-1, 1:-1] & todo
+                self.assertGreater(size, 100, (name, np.argwhere(seen)[0].tolist()))
+                todo &= ~seen
+
+
+class Gate(unittest.TestCase):
+    def test_lint_wants_every_graphics_row(self):
+        rows = script.read("graphics.tsv")
+        self.assertTrue(all(batches.needs_english(r | {"en": ""}) for r in rows))
+        self.assertFalse(any(batches.needs_english(r) for r in rows))
 
 
 if __name__ == "__main__":

@@ -11,7 +11,8 @@
                                                           (default: the work/review/ one FILE is named after, as
                                                           fix_b012.tsv for b012.txt; `--since none` turns it off)
     python -X utf8 tools/batches.py lint                  whole script: check, and every JP line has English or a
-                                                          script/keep_jp.txt line "id reason" (the one-command check)
+                                                          script/keep_jp.txt line "id reason"; then the story-pass gate
+                                                          (the phase 6 check; the pre-commit check runs `check`)
     python -X utf8 tools/batches.py pairs bNNN ... --out FILE [--lang2 FIELD]   reviewer pairs file, +-2 context lines;
                                                           --lang2 also lists each entry's FIELD (the existing translation)
     python -X utf8 tools/batches.py chapters [--synopsis docs/synopsis.md] [--out work/qa/story/chapters]
@@ -29,6 +30,7 @@ import fnmatch
 import hashlib
 import json
 import re
+import subprocess
 import sys
 from collections import Counter
 from pathlib import Path
@@ -115,6 +117,8 @@ def write_doc(path, doc):
 def needs_english(entry):
     """Only JP holding Japanese is "untranslated": codes and blanks ("[color][var][end]", 40 rows in tybo) or text
     already in English ("THE END") would be re-queued forever and fail lint. Add this game's non-text kinds here."""
+    if entry.get("box") == "gfx":  # every row of graphics.tsv is drawn by tools/gfx.py
+        return not entry.get("en")
     return (bool(JAPANESE.search(TOKEN.sub("", entry.get("jp") or ""))) and not entry.get("en")
             and bool(subs.groups(entry)))  # menu calls, countdown, unused lines are not subtitled (D12)
 
@@ -510,6 +514,18 @@ def chapters(synopsis, out):
     return 1 if lost or not written else 0
 
 
+def story_gate():
+    """Every chapter, as the script reads now, has a story-pass verdict. A clone has no work/ and skips this."""
+    manifest = ROOT / "work/qa/story/manifest.tsv"
+    if not manifest.exists():
+        print(f"story pass not checked: no {manifest}")
+        return 0
+    from skill import SCRIPTS  # here: it exits when the skill is not installed
+    gate = [sys.executable, "-X", "utf8", f"{SCRIPTS}/qa_gate.py", "check", str(manifest), str(manifest.parent / "verdicts")]
+    # written again first: a line changed since the review changes its chapter's hash
+    return chapters(ROOT / "docs/synopsis.md", manifest.parent / "chapters") or subprocess.run(gate, cwd=ROOT).returncode
+
+
 def fit(text, box=None, key=None):
     """Dry run for translators: width per line against the limit of an entry in that box; with key, that entry's
     own limit and every check problems() runs (codes, glossary, stub against its JP), as check would see it."""
@@ -607,8 +623,10 @@ def main(argv):
     if over:
         overflow(ROOT / over, [r for b in names for r in read_out(b)] if names else
                  [(i, e.get("en", "")) for i, e in entries.items()], entries)
-    if cmd == "lint" or cmd == "check" and not names:
-        return check_all(entries, terms_, cmd == "lint")
+    if cmd == "lint":
+        return check_all(entries, terms_, True) or story_gate()
+    if cmd == "check" and not names:
+        return check_all(entries, terms_, False)
     if cmd not in ("check", "merge") or not names:
         sys.exit(__doc__)
     failed = 0

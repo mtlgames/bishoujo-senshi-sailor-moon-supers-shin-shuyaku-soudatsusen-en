@@ -24,10 +24,12 @@ Updated at the end of every session. Keep it to what the next session needs; his
   - Phase 5 (2026-12-23): English text engine (`patch/subs.c`, `tools/subs.py`, `docs/re/subs.md`): voice subtitles, the scrolling
     movies redrawn at run time, victory-movie subtitles, report card in a proportional font. Nine boxes measured
     (`docs/boxes.tsv`, shots by `tools/torture.py`); `tools/subs.py check` is the width gate, `tests/test_subs.py` the engine's tests.
-  - Phase 6 (2026-12-23): all 443 rows of `card.tsv`, `movies.tsv`, `voice.tsv` are English, reviewed twice (batches and the 8
-    story chapters, no Critical / Important open); `glossary.md`, `docs/style-reference.md`, `docs/synopsis.md` written. All graphics
+  - Phase 6 (2026-12-23): all 311 subtitled rows of `card.tsv`, `movies.tsv`, `voice.tsv` are English (132 rows of `voice.tsv` are
+    not subtitled, D12), reviewed twice (batches and the 8 story chapters, no Critical / Important open); `glossary.md`, `docs/style-reference.md`, `docs/synopsis.md` written. All graphics
     rows G1-G24 are redrawn by `tools/gfx.py` from `script/graphics.tsv`, the opening movie's logo through `tools/mdec.py`
-    (`docs/re/graphics.md` "The redraws", `tests/test_gfx.py`). Reviews run with `tools/review.py`.
+    (`docs/re/graphics.md` "The redraws", `tests/test_gfx.py`). Reviews run with `tools/review.py`. After the harness's review: old
+    ink and clipped frames fixed (G8, G14, G16, G20) and tested; `batches.py lint` also wants every graphics row and a story verdict
+    for each chapter as the script reads now, so a changed line needs its chapter reviewed again.
 - **What the game turned out to be:** almost no string text. 81 report-card lines; 7 movies with dialogue drawn into the video;
   about 24 groups of text drawn as graphics, all uncompressed; and the story talk around each fight, which is speech only (162
   lines, plus 55 won / lost, continue and win-movie lines).
@@ -37,7 +39,7 @@ Updated at the end of every session. Keep it to what the next session needs; his
   `build.py`'s `edited()` knows only root files (`HIRO.B`, `ENDI.B`), not paths such as `DM/OP.M`. For `MV/SLOP.STR` check that
   mkpsxiso makes new EDC / ECC for the changed sectors (`tools/mdec.py` leaves the old ones). Then build, boot, and look at each
   graphics screen (`tools/scenes.py`) and at the opening movie. Set the phase's check in `status.json` to one command that also runs
-  the skill's `romdiff.py`. Not seen in the game yet: title halves joining at x 384, the menu words on their 3D quads.
+  the skill's `romdiff.py`, `batches.py lint` (story gate) and `tests/test_gfx.py`. Two lines of `docs/polish.md` are open. Not seen in the game yet: title halves joining at x 384, the menu words on their 3D quads.
 - **Limits for text edits:** pixels, not letters: `python -X utf8 tools/subs.py fit <box> "text"`. A `result` row must fit three
   layouts, the tightest being `draw`: 304 px x 2 lines, and 172 px x 5 lines. `card` rows need exactly two `[n]`.
 - **Open bugs:** none.
