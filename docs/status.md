@@ -2,7 +2,7 @@
 
 Updated at the end of every session. Keep it to what the next session needs; history is in git.
 
-- **Phase:** 9. Release: done, not published. `release/SailorMoonSuperS_EN_v1.0.zip` (gitignored; patch 1.2 MB + README) comes out of
+- **Phase:** 9. Release: v1.0 published 2026-12-24 on GitHub Releases, after the owner played the build. `release/SailorMoonSuperS_EN_v1.0.zip` (gitignored; patch 1.2 MB + README) comes out of
   `python -X utf8 tools/release.py --version 1.0 --force`, which passes every gate. Build of 2026-12-23: Track 01 SHA-1
   `a29126dd657032bec3ed55abddcfad6fbbbf4170`.
 - **Done:**
@@ -52,7 +52,8 @@ Updated at the end of every session. Keep it to what the next session needs; his
 - **Found in phase 2:** the title takes the name of the last story winner, so there are **six different logos** to redraw, not one
   (`graphics.md` G3). The move list shows on pause in practice mode only. The report card comes after every won story fight
   and after a win against the computer in versus.
-- **Next:** the owner plays the build and decides on publishing (D9). After any change to text, code or graphics: how to re-tour is in
+- **Next:** player bug reports (GitHub issues). `build/`, downloaded tools and most of `work/` were cleaned after publishing:
+  fetch the tools again (AGENTS.md "Paths") before building. After any change to text, code or graphics: how to re-tour is in
   `docs/re/debug.md` "The QA tour"; then `tools/release.py` again.
 - **Limits for text edits:** pixels, not letters: `python -X utf8 tools/subs.py fit <box> "text"`. The `result` rows of bank `08` must
   fit 172 px x 2 lines (`draw`), those of bank `07` 172 px x 5 lines. `card` rows need exactly two `[n]`.
