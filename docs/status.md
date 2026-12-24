@@ -52,8 +52,8 @@ Updated at the end of every session. Keep it to what the next session needs; his
 - **Found in phase 2:** the title takes the name of the last story winner, so there are **six different logos** to redraw, not one
   (`graphics.md` G3). The move list shows on pause in practice mode only. The report card comes after every won story fight
   and after a win against the computer in versus.
-- **Next:** player bug reports (GitHub issues). `build/`, downloaded tools and most of `work/` were cleaned after publishing:
-  fetch the tools again (AGENTS.md "Paths") before building. After any change to text, code or graphics: how to re-tour is in
+- **Next:** player bug reports (GitHub issues). `tools/clean.py` ran after publishing: `build/`, most of `work/` and
+  `tools/{pcsx,armips,xdelta3}` are gone. Fetch those (AGENTS.md "Paths") and run `tools/disc.py extract` before building. After any change to text, code or graphics: how to re-tour is in
   `docs/re/debug.md` "The QA tour"; then `tools/release.py` again.
 - **Limits for text edits:** pixels, not letters: `python -X utf8 tools/subs.py fit <box> "text"`. The `result` rows of bank `08` must
   fit 172 px x 2 lines (`draw`), those of bank `07` 172 px x 5 lines. `card` rows need exactly two `[n]`.
